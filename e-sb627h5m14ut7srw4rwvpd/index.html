@@ -114,6 +114,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gd);border-color
  <button type="button" class="big" data-go="list">📦 الموديلات: تعديل، إخفاء، حذف، تمييز</button>
  <button type="button" class="big" data-go="order">↕️ ترتيب الموديلات بالقسم</button>
  <button type="button" class="big" data-go="texts">✏️ النصوص ورقم الواتساب</button>
+ <button type="button" class="big" data-go="pdfs">📄 روابط كتالوجات PDF</button>
  <button type="button" class="big pri" data-go="orders">🧾 الطلبيات <span id="ord-badge"></span></button>
  <button type="button" class="big" data-go="customers">👥 العملاء</button>
  <p class="mu" id="home-info"></p>
@@ -208,8 +209,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gd);border-color
  <button type="button" class="big pri" id="t-save">💾 حفظ النصوص</button>
 </section>
 
+<section id="v-pdfs" class="hide">
+ <h1>📄 روابط كتالوجات PDF</h1>
+ <p class="mu">غيّر رابط أي قسم (رابط Google Drive عام بدون أسعار)، أو اتركه فاضي لإخفاء زر التحميل عن القسم.</p>
+ <div id="pdf-fields"></div>
+ <button type="button" class="big pri" id="pdf-save">💾 حفظ روابط الكتالوجات</button>
+</section>
+
 <div id="toast" class="hide" role="status" aria-live="polite"><div id="toast-m"></div><div class="x" id="toast-x"></div></div>
 </main>
-<script src="app.js?v=202611071422"></script>
+<script src="app.js?v=202611291620"></script>
 </body>
 </html>

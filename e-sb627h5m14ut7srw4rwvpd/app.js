@@ -150,6 +150,7 @@ function go(v){
  else if(v==="list"){fillCatSelect($("l-cat"),true);renderList(true);show("list")}
  else if(v==="order"){fillCatSelect($("o-cat"),false);loadOrder();show("order")}
  else if(v==="texts"){fillTexts();show("texts")}
+ else if(v==="pdfs"){fillPdfs();show("pdfs")}
  else if(v==="pw"){show("pw")}
  else if(v==="orders"){show("orders");loadOrders()}
  else if(v==="customers"){show("customers");if(OD)renderCustomers();else loadOrders()}
@@ -455,4 +456,30 @@ $("ord-csv").onclick=function(){dl("/admin/orders.csv","dressingo-orders.csv")};
 /* ---------- boot ---------- */
 if(token)start();else show("login");
 window.__dz={get D(){return D}};
+
+/* ---------- catalog PDF links ---------- */
+function fillPdfs(){
+ var box=$("pdf-fields");box.innerHTML="";
+ var map=(D&&D.site&&D.site.catalog_pdfs)||{};
+ cats().forEach(function(c){
+  var lb=el("label",{"for":"pdf-"+c.key,text:c.title});
+  var inp=el("input",{id:"pdf-"+c.key,"data-ck":c.key,dir:"ltr",type:"url",placeholder:"https://drive.google.com/file/d/.../view"});
+  inp.value=map[c.key]||"";
+  box.appendChild(lb);box.appendChild(inp);
+ });
+}
+$("pdf-save").onclick=function(){
+ var out={};
+ document.querySelectorAll("#pdf-fields input[data-ck]").forEach(function(inp){
+  var u=inp.value.trim();
+  if(u&&!/^https?:\/\//i.test(u))u="https://"+u;
+  out[inp.getAttribute("data-ck")]=u;
+ });
+ save("Editor: update catalog PDF links",function(d){
+  d.site.catalog_pdfs=out;
+  var files={};files[SITE_PATH]=JSON.stringify(d.site,null,1)+"\n";
+  return {files:files,site:d.site};
+ }).then(function(){go("home");toastKeep()}).catch(fail);
+};
+
 })();

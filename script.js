@@ -219,6 +219,8 @@ function get(p){return fetch(p,{cache:"no-cache"}).then(function(r){if(!r.ok)thr
 function applySite(s){
  if(!s)return;
  fixSite(s);
+ try{var gp=document.getElementById("grid"),pb=document.querySelector(".pdf-dl-btn");if(gp&&pb&&s.catalog_pdfs&&gp.dataset.cat){var pu=(s.catalog_pdfs[gp.dataset.cat]||"").trim();if(pu){pb.href=pu;pb.style.display="inline-flex"}else{pb.style.display="none"}}}catch(e){}
+
  if(s.wa&&/^\d{8,15}$/.test(s.wa)){
   var old=WA,oldD=WAD;WA=s.wa;WAD=s.wa_display||("+"+s.wa);
   document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.href=a.getAttribute("href").replace(/wa\.me\/\d+/,"wa.me/"+WA);if(a.textContent.trim()===oldD)a.textContent=WAD});
