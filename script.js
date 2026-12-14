@@ -177,13 +177,15 @@ function homeSearch(cat){var f=document.getElementById("hsearch"),sec=document.g
  var ms=((cat&&cat.models)||[]).filter(function(m){return !m.off&&cats[m.cat]});
  function norm(s){return String(s||"").toUpperCase().replace(/[\s\-_.]+/g,"")}
  function run(v,push){var n=norm(v);if(!n){sec.hidden=true;return}
-  var hit=ms.filter(function(m){return norm(m.c).indexOf(n)>-1||norm(m.id).indexOf(n)>-1});
+  var nq=nrm(v);
+  var hit=ms.filter(function(m){return norm(m.c).indexOf(n)>-1||norm(m.id).indexOf(n)>-1||(nq&&nameHit(m,nq,(cats[m.cat]||{}).title))});
   hit.sort(function(a,b){return (norm(a.c)===n?0:1)-(norm(b.c)===n?0:1)});
   document.getElementById("srch-h").textContent=hit.length?("نتائج «"+v+"»: "+hit.length+" موديل"+(hit.length>24?" (أول 24)":"")):("ما في نتائج لـ «"+v+"»");
   document.getElementById("srch-grid").innerHTML=hit.slice(0,24).map(function(m){return card(m,(cats[m.cat]||{}).title||"",m.g)}).join("");
   sec.hidden=false;try{cUI()}catch(e){}
   if(push){try{history.replaceState(null,"","?q="+encodeURIComponent(v)+"#srch-res")}catch(e){}}
   try{sec.scrollIntoView()}catch(e){}}
+ try{inp.setAttribute("placeholder","ابحث بالكود أو باسم القسم، مثلاً 4210-2");inp.setAttribute("dir","auto")}catch(e){}
  f.addEventListener("submit",function(e){e.preventDefault();run(inp.value.trim(),true)});
  try{var q0=new URLSearchParams(location.search).get("q");if(q0){inp.value=q0;run(q0,false)}}catch(e){}
 }
@@ -252,19 +254,21 @@ function applyCatalog(d){
   buildFilters(ms);
  }
  var tiles=document.querySelectorAll(".tiles .tile");
- tiles.forEach(function(t){var k=(t.getAttribute("href")||"").replace(".html",""),ms=vis.filter(function(m){return m.cat===k});var sm=t.querySelector("small");if(sm)sm.textContent=ms.length+" موديل";var im=t.querySelector("img");if(im&&ms[0]&&ms[0].img)im.src=ms[0].img[0]});
+ tiles.forEach(function(t){var k=(t.getAttribute("href")||"").replace(".html","");if(k==="kids"){t.remove();return}var ms=vis.filter(function(m){return m.cat===k});var sm=t.querySelector("small");if(sm)sm.textContent=ms.length+" موديل";var im=t.querySelector("img");if(im&&ms[0]&&ms[0].img)im.src=ms[0].img[0]});
  var fb=document.querySelector(".hero .facts li b");if(fb)fb.textContent=vis.length;
  var nr=document.getElementById("new-rail");
- if(nr){var out=[];(d.cats||[]).forEach(function(c){vis.filter(function(m){return m.cat===c.key&&!m.f}).slice(0,2).forEach(function(m){out.push([m,c])})});
+ if(nr){var out=[];(d.cats||[]).forEach(function(c){if(c.key==="kids")return;vis.filter(function(m){return m.cat===c.key&&!m.f}).slice(0,2).forEach(function(m){out.push([m,c])})});
   nr.innerHTML=out.map(function(x){var h=card(x[0],x[1].title),l='<p class="cat-l">'+esc(x[1].title)+'</p>';return '<div class="nw">'+(h.indexOf(l)>=0?h.replace(l,'<a class="cat-l nw-l" href="'+esc(x[1].key)+'.html">'+esc(x[1].title)+' ‹</a>'):h)+'</div>'}).join("");
   var ns=nr.closest(".newin");if(ns)ns.hidden=!out.length}
  var fg=document.querySelector(".feat .grid");
- if(fg){var fs=vis.filter(function(m){return m.f});if(fs.length)fg.innerHTML=fs.map(function(m){return card(m,(cats[m.cat]||{}).title||"")}).join("");fg.closest(".feat").hidden=!fs.length}
+ if(fg){var fs=vis.filter(function(m){return m.f&&m.cat!=="kids"});if(fs.length)fg.innerHTML=fs.map(function(m){return card(m,(cats[m.cat]||{}).title||"")}).join("");fg.closest(".feat").hidden=!fs.length}
 }
 function buildFilters(ms){
  var tl=document.querySelector(".tools");if(!tl)return;
  var fo=fabOpts(ms),nb=ms.filter(big).length,box=document.getElementById("fx"),pre=!!box;if(!box){box=document.createElement("div");box.id="fx";box.className="fx"}var h="";
  if(fo.length>=2)h+='<label class="fx-sel"><span class="vh">القماش</span><select id="f-fab"><option value="">كل الأقمشة</option>'+fo.map(function(f){return '<option value="'+esc(f[0])+'">'+esc(f[0])+(isDef(f[0])?' · غالباً':'')+' ('+f[1]+')</option>'}).join("")+'</select></label>';
+ var so=sizeOpts(ms);
+ if(so.length>=2)h+='<span class="szf" role="group" aria-label="تصفية حسب المقاس" style="display:contents"><button type="button" class="fchip szb" data-sz="" aria-pressed="true">كل المقاسات</button>'+so.map(function(x){return '<button type="button" class="fchip szb" data-sz="'+esc(x)+'" aria-pressed="false">'+esc(x)+'</button>'}).join("")+'</span>';
  if(nb>=2&&nb<ms.length)h+='<button type="button" class="fchip" id="f-big" aria-pressed="false">مقاسات كبيرة 3XL+ ('+nb+')</button>';
  var nn=ms.filter(function(m){return m.new}).length;if(nn>=1&&nn<ms.length)h+='<button type="button" class="fchip" id="f-new" aria-pressed="false">جديد 🆕 ('+nn+')</button>';
  h+='<span class="fx-n" id="f-n" aria-live="polite"></span>';
@@ -272,6 +276,7 @@ function buildFilters(ms){
  var sel=document.getElementById("f-fab");if(sel)sel.addEventListener("change",filt);
  var bb=document.getElementById("f-big");if(bb)bb.addEventListener("click",function(){bb.setAttribute("aria-pressed",bb.getAttribute("aria-pressed")==="true"?"false":"true");filt()});
  var bn=document.getElementById("f-new");if(bn)bn.addEventListener("click",function(){bn.setAttribute("aria-pressed",bn.getAttribute("aria-pressed")==="true"?"false":"true");filt()});
+ box.querySelectorAll(".szb").forEach(function(b){b.addEventListener("click",function(){box.querySelectorAll(".szb").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});filt()})});
 }
 document.addEventListener("click",function(e){
  var b=e.target.closest(".add");
@@ -303,18 +308,46 @@ var op=document.getElementById("lb-open");if(op&&dlg)op.addEventListener("click"
 var cl=document.getElementById("sheet-close");if(cl)cl.addEventListener("click",closeSheet);
 var cr=document.getElementById("sheet-clear");if(cr)cr.addEventListener("click",function(){list=[];save(list);render();closeSheet()});
 var q=document.getElementById("q");
+/* v15: the kids section (2 models) stays reachable by its link, but the home page no longer advertises it. */
+try{document.querySelectorAll('.tiles .tile[href="kids.html"]').forEach(function(t){t.remove()})}catch(e){}
 /* v12: the grid shows 24 models, «عرض المزيد» adds 24 more; search and chips filter the full list. */
 var PAGE=24,GRID=null;
-function fState(){var v=q?q.value.trim().toUpperCase().replace(/[\s\-]+/g,""):"";var on=document.querySelector(".chip.on");
- var fs=document.getElementById("f-fab"),bg=document.getElementById("f-big"),nw=document.getElementById("f-new");
- return {v:v,ln:on?on.dataset.line:"",fv:fs?fs.value:"",bv:!!(bg&&bg.getAttribute("aria-pressed")==="true"),nv:!!(nw&&nw.getAttribute("aria-pressed")==="true")}}
-function fMatch(m,s){return (!s.v||String(m.c).toUpperCase().replace(/[\s\-]+/g,"").indexOf(s.v)>-1)&&(!s.ln||m.g===s.ln)&&(!s.fv||fabF(m)===s.fv)&&(!s.bv||big(m))&&(!s.nv||!!m.new)}
+/* v15: the search box matches the model code or the section/model name (accents, alef and ta-marbuta folded). */
+function nrm(s){return String(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064a").replace(/\s+/g," ").trim()}
+/* v15: a name search forgives the Arabic plural/ending (بيجامه ↔ بيجامات) and matches word by word. */
+function stemW(w){return w.replace(/(ات|ون|ين|ها|ه)$/,"")}
+function nameHit(m,vn,t){var hay=nrm([(m.g||""),m.c,t||""].join(" "));
+ if(hay.indexOf(vn)>-1)return true;
+ var qw=vn.split(" ").filter(Boolean),hw=hay.split(" ").map(stemW),i,j;
+ for(i=0;i<qw.length;i++){var q=stemW(qw[i]),ok=false;for(j=0;j<hw.length;j++){if(hw[j].indexOf(q)===0||(hw[j]&&q.indexOf(hw[j])===0)){ok=true;break}}if(!ok)return false}
+ return qw.length>0}
+/* v15: the sizes a model really has, as clean tokens: S, M, L, XL, XXL, 2XL–8XL, and numeric 34–56. */
+var SIZE_ORD={XS:0,S:1,M:2,L:3,XL:4,XXL:5,"2XL":6,"3XL":7,"4XL":8,"5XL":9,"6XL":10,"7XL":11,"8XL":12};
+function sizeToks(m){if(!m.sizes)return[];return String(m.sizes).toUpperCase().split(/[\-\u2013\/,\s\u00b7]+/).map(function(x){return x.replace(/[^A-Z0-9]/g,"")}).filter(function(x){return x&&(SIZE_ORD.hasOwnProperty(x)||(/^\d{2}$/.test(x)&&+x>=34&&+x<=56))})}
+function sizeOpts(ms){var o={};ms.forEach(function(m){sizeToks(m).forEach(function(x){o[x]=1})});
+ return Object.keys(o).sort(function(a,b){var A=SIZE_ORD.hasOwnProperty(a)?SIZE_ORD[a]:100+parseInt(a,10),B=SIZE_ORD.hasOwnProperty(b)?SIZE_ORD[b]:100+parseInt(b,10);return A-B})}
+function fState(){var raw=q?q.value:"",v=raw.trim().toUpperCase().replace(/[\s\-]+/g,""),vn=nrm(raw),on=document.querySelector(".chip.on");
+ var fs=document.getElementById("f-fab"),bg=document.getElementById("f-big"),nw=document.getElementById("f-new"),sz=document.querySelector(".szb[aria-pressed='true']");
+ return {v:v,vn:vn,ln:on?on.dataset.line:"",fv:fs?fs.value:"",sz:sz?sz.dataset.sz:"",bv:!!(bg&&bg.getAttribute("aria-pressed")==="true"),nv:!!(nw&&nw.getAttribute("aria-pressed")==="true")}}
+function fMatch(m,s){
+ if(s.ln&&m.g!==s.ln)return false;
+ if(s.fv&&fabF(m)!==s.fv)return false;
+ if(s.bv&&!big(m))return false;
+ if(s.nv&&!m.new)return false;
+ if(s.sz&&sizeToks(m).indexOf(s.sz)<0)return false;
+ if(!s.v)return true;
+ if(String(m.c).toUpperCase().replace(/[\s\-]+/g,"").indexOf(s.v)>-1)return true;
+ if(String(m.id||"").toUpperCase().replace(/[\s\-]+/g,"").indexOf(s.v)>-1)return true;
+ return !!s.vn&&nameHit(m,s.vn)}
+/* v15: the first photos in view load eagerly, the rest stay lazy; width/height stay on every img. */
+function eagerFirst(root){if(!root)return;var im=root.querySelectorAll("img");for(var i=0;i<im.length;i++){var e=im[i];if(i<2){e.setAttribute("loading","eager");e.setAttribute("fetchpriority","high")}else{e.setAttribute("loading","lazy");e.removeAttribute("fetchpriority")}}}
 function drawGrid(more){var grid=document.getElementById("grid");if(!grid||!GRID)return;
  var s=fState(),list=GRID.ms.filter(function(m){return fMatch(m,s)}),all=GRID.ms.length;
  if(more){var from=grid.querySelectorAll(".card").length;grid.insertAdjacentHTML("beforeend",list.slice(from,GRID.n).map(function(m){return card(m,GRID.t,m.g)}).join(""))}
  else{var want=list.slice(0,GRID.n),have=grid.querySelectorAll(".card"),same=have.length===want.length;
   if(same)for(var i=0;i<want.length;i++){if(have[i].dataset.code!==String(want[i].c)||have[i].dataset.line!==String(want[i].g||"")){same=false;break}}
   if(!same)grid.innerHTML=want.map(function(m){return card(m,GRID.t,m.g)}).join("")}
+ try{eagerFirst(grid)}catch(e){}
  var fn=document.getElementById("f-n");if(fn)fn.textContent=list.length<all?list.length+" من "+all+" موديل":"";
  var em=document.getElementById("empty");if(em)em.hidden=list.length>0;
  var mw=document.getElementById("more-w");
@@ -324,7 +357,8 @@ function drawGrid(more){var grid=document.getElementById("grid");if(!grid||!GRID
  try{cUI()}catch(e){}}
 function filt(){if(GRID){GRID.n=PAGE;drawGrid()}}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("#more-btn");if(!b||!GRID)return;GRID.n+=PAGE;drawGrid(true)});
-if(q)q.addEventListener("input",filt);
+if(q){q.addEventListener("input",filt);q.setAttribute("placeholder","ابحث بالكود أو باسم القسم…");q.setAttribute("dir","auto")}
+var em0=document.getElementById("empty");if(em0)em0.textContent="ما في موديل بهالكود أو الاسم. جرّب كلمة تانية أو اسألنا على واتساب.";
 window.addEventListener("storage",function(){list=load();buyer=loadB();render()});
 var lo=document.getElementById("lb-open");if(lo&&!document.getElementById("lb-t"))lo.innerHTML='<span class="lb-n" id="lb-n">0</span><span id="lb-t"> موديل بالقائمة</span>';
 var cnv=document.querySelector(".catnav [aria-current]");if(cnv){var nv=cnv.parentNode;try{nv.scrollLeft=cnv.offsetLeft-(nv.clientWidth-cnv.offsetWidth)/2}catch(e){}}
