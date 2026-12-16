@@ -90,3 +90,11 @@ document.addEventListener("visibilitychange",function(){
 });
 window.addEventListener("pagehide",function(){ if(visStart){base+=(Date.now()-visStart)/1000;visStart=0} S.sec=Math.round(base); save(); if(document.visibilityState!=="hidden") send("end") });
 })();
+/* Dressingo — يشغّل lang.js (لغة الزائر + تثبيت الموقع PWA) بكل الصفحات بدون تعديل الـHTML. */
+(function(){try{
+var cs=document.currentScript, base=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/dressingo/';
+if(window.__dgLangLoaded||document.getElementById('dgLang'))return;
+window.__dgLangLoaded=1;
+var s=document.createElement('script');s.src=base+'lang.js?v=1';s.async=true;
+(document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
