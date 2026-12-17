@@ -1,6 +1,6 @@
 /* Dressingo — «شو بدك؟» نافذة الخدمات الجاهزة بصفحة الرئيسية.
    بتحقن الـCSS والـHTML بصفحة الرئيسية بس، بدون تعديل أي ملف HTML (نفس طريقة lang.js).
-   البطاقات: الكتالوج العام (PDF) · قائمة الأسعار (Excel) · الشحن لبلدك · المقاسات والسيري · اطلب على واتساب · وصل جديد. */
+   البطاقات: الكتالوج (PDF بلا أسعار — الكامل أو قسم) · الأسعار (Excel — الكاملة أو قسم) · الشحن لبلدك · المقاسات والسيري · اطلب على واتساب · وصل جديد. */
 (function () {
 'use strict';
 try {
@@ -34,26 +34,73 @@ details.svc-x[open] .svc-a::after{content:"↑"}
 .svc-txt p{margin:0 0 6px}
 .svc-txt p:last-child{margin:0}
 .svc-txt b{color:var(--ink)}
+.svc-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.svc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--card);color:var(--ink);text-decoration:none;font-size:var(--f-s);font-weight:700;line-height:1.45;transition:border-color .15s,background .15s}
+.svc-row>span:first-child{flex:1;min-width:0}
+.svc-row small{display:block;color:var(--mu);font-size:var(--f-xs);font-weight:400;margin-top:2px}
+.svc-row:hover{border-color:var(--gd);background:var(--gd-soft)}
+.svc-dl{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--gd-soft);color:var(--gd-ink);font-weight:800;font-size:var(--f-xs);white-space:nowrap}
+.svc-row:hover .svc-dl{background:var(--gd);color:#fff}
+.svc-all{border-color:var(--gd)}
 @media (max-width:379px){.svc-c{padding:14px 12px 12px}.svc-c b{font-size:15.5px}.svc-i{width:42px;height:42px}}
 @media (min-width:760px){.svc-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.svc-c{padding:20px 18px 16px}}
 @media (min-width:980px){.svc{padding-top:60px}}`;
+
+  var DRIVE = 'https://drive.google.com/uc?export=download&id=';
+  var FULL_CAT = '16oxm4HDiIEJ3PBWC22Dq0vjMv5Ri-hDx';
+  var FULL_PRICES = '1WTXizkPBtqXpX5_yVQqjWW-IIvontwSd';
+  var CATS = [
+    {n:'بيجامات نسائي', c:'217', pdf:'1hl5Zd4l4pb8pFtuXlEhT8dEFrS09J-we', xls:'1njxyS6qnIM0JMrpIf7nHZtnb-tY_8m7K'},
+    {n:'بيجامات رجالي', c:'78', pdf:'1gG7gd_aMbE1Ma1XzJkL0C2sz0hcJkwlg', xls:'1nao3uG5MqqQdgajQeIXwcMX7RO8WBdJR'},
+    {n:'أطقم وفساتين', c:'63', pdf:'1u2ZLxdnWaZNWcPzsFDkRm3KFT3ufVVsR', xls:'1Od8hmHJzB0FNTJPoTGISSt_3gOzBI_BN'},
+    {n:'أطقم نوم وروبات ستان', c:'68', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
+    {n:'أطقم ستان', c:'176', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
+    {n:'لانجري', c:'47', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
+    {n:'جوارب', c:'48', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1rgcqfCy0rgU0c4gSWnnfldMCBp0t69h5', sp:1},
+    {n:'داخلي نسائي', c:'220', pdf:'1Na9h0JeyymGgwWaOgLBA1MOossbEysk3', xls:'1MIJLctElNULgrAxSSFg_OeRebnXUfQhl'},
+    {n:'داخلي رجالي', c:'113', pdf:'1bRNeX2mUxscWa0aM1YoBc78ujlLq2bzO', xls:'1EGK38rVx1xJFfAjiEjQFRB59Vcdm0_kb'},
+    {n:'سيريات مكسورة', c:'138', pdf:'1cf4di7R_GAJxsZjJphmSx7D7eXGZxAwP', xls:'1CwsdfnZ8VqM2LG2U8dg3XFIA6XuWJayI'},
+    {n:'أطفال حراري', c:'2', pdf:'1fTgAnoAAs6rCum2Qj51XoJkaoQLhlobr', xls:'1nMdl3i10kWr-DDsqjIB5-8qH--CAALQX'}
+  ];
+  function opts(kind) {
+    return CATS.map(function (x) {
+      var id = kind === 'pdf' ? x.pdf : x.xls;
+      var dl = kind === 'pdf' ? 'PDF' : 'Excel';
+      var meta = x.c + ' موديل — ' + (kind === 'pdf'
+        ? (x.sp ? 'داخل كتالوج اللانجري والستان (PDF)' : 'PDF بلا أسعار')
+        : (x.sx ? 'ضمن ملف أسعار اللانجري والستان (291 موديل)' : 'Excel'));
+      return '<a class="svc-row" href="' + DRIVE + id + '" target="_blank" rel="noopener"><span>' + x.n + '<small>' + meta + '</small></span><span class="svc-dl">' + dl + '</span></a>';
+    }).join('');
+  }
 
   var HTML = `<section class="svc" id="svc" aria-labelledby="svc-h">
  <h2 id="svc-h">شو بدك؟</h2>
  <p class="muted">خدمات جاهزة بضغطة — الملف أو الصفحة توصلك على طول بلا ما تستنى رد.</p>
  <div class="svc-g">
-  <a class="svc-c" href="https://drive.google.com/uc?export=download&amp;id=16oxm4HDiIEJ3PBWC22Dq0vjMv5Ri-hDx" target="_blank" rel="noopener">
-   <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-   <b>الكتالوج العام</b>
-   <span class="svc-d">1,170 موديل بصورها وأكوادها ومقاساتها — PDF بلا أسعار (9MB)</span>
-   <span class="svc-a">تحميل PDF</span>
-  </a>
-  <a class="svc-c" href="https://drive.google.com/uc?export=download&amp;id=1WTXizkPBtqXpX5_yVQqjWW-IIvontwSd" target="_blank" rel="noopener">
-   <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
-   <b>قائمة الأسعار</b>
-   <span class="svc-d">أسعار الجملة بالدولار للقطعة، والجوارب بالدزينة — Excel</span>
-   <span class="svc-a">تحميل Excel</span>
-  </a>
+  <details class="svc-c svc-x">
+   <summary>
+    <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+    <b>الكتالوج</b>
+    <span class="svc-d">PDF بلا أسعار — الكتالوج الكامل أو كتالوج قسمك</span>
+    <span class="svc-a">اختر القسم</span>
+   </summary>
+   <div class="svc-opts">
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>1,170 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
+    ${opts('pdf')}
+   </div>
+  </details>
+  <details class="svc-c svc-x">
+   <summary>
+    <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+    <b>الأسعار</b>
+    <span class="svc-d">Excel بأسعار الجملة — القائمة الكاملة أو أسعار قسمك</span>
+    <span class="svc-a">اختر القسم</span>
+   </summary>
+   <div class="svc-opts">
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}" target="_blank" rel="noopener"><span>القائمة الكاملة<small>1,170 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
+    ${opts('xls')}
+   </div>
+  </details>
   <a class="svc-c" href="shipping.html">
    <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span>
    <b>الشحن لبلدك</b>
