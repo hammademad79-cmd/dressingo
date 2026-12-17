@@ -1,0 +1,30 @@
+name: Model pages
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/model-pages.yml'
+      - 'tools/generate_model_pages.py'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate static model pages and sitemap
+        run: python3 tools/generate_model_pages.py
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "توليد صفحات الموديلات الثابتة وتحديث sitemap وتحسين العناوين والأوصاف"
+            git push
+          fi
