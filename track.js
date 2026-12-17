@@ -98,3 +98,13 @@ window.__dgLangLoaded=1;
 var s=document.createElement('script');s.src=base+'lang.js?v=1';s.async=true;
 (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
+
+/* Dressingo — نافذة الخدمات الجاهزة «شو بدك؟» بصفحة الرئيسية (بتنحمّل svc.js بدون تعديل الـHTML). */
+(function(){try{
+if(!document.getElementById('cats')||!document.querySelector('.hero'))return;
+var cs=document.currentScript, base=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/dressingo/';
+if(window.__dgSvcLoaded||document.getElementById('svc'))return;
+window.__dgSvcLoaded=1;
+var s=document.createElement('script');s.src=base+'svc.js?v=1';s.async=true;
+(document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
