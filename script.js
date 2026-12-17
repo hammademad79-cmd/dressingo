@@ -145,17 +145,18 @@ function modelPage(cat){
  var id="";try{id=new URLSearchParams(location.search).get("c")||""}catch(e){}
  var ms=(cat&&cat.models)||[],cats={};(cat&&cat.cats||[]).forEach(function(c){cats[c.key]=c});
  var m=ms.filter(function(x){return x.id===id&&!x.off})[0]||ms.filter(function(x){return String(x.c).toUpperCase()===String(id).toUpperCase()&&!x.off})[0];
+ if(m&&/(^|\/)model\.html$/.test(location.pathname)){try{location.replace("model/"+encodeURIComponent(String(m.c).toLowerCase())+".html");return}catch(e){}}
  if(!m){box.innerHTML='<h1 class="mp-h">ما لقينا هالموديل</h1><p>يمكن انشال من الكتالوج. ابعتلنا الكود على واتساب أو <a href="index.html">ارجع للكتالوج</a>.</p><p><a class="btn-wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+WAI+' اسألنا على واتساب</a></p>';return}
  var c=cats[m.cat]||{title:"",key:m.cat},t=c.title||"",im=m.img||[],w=m.w||480,h=m.h||600;
  document.title="كود "+m.c+" — "+t+" جملة | Dressingo Toptan";
- try{var ln=document.querySelector('link[rel="canonical"]');if(!ln){ln=document.createElement("link");ln.rel="canonical";document.head.appendChild(ln)}ln.href=location.origin+location.pathname+"?c="+encodeURIComponent(m.id)}catch(e){}
+ try{var ln=document.querySelector('link[rel="canonical"]');if(!ln){ln=document.createElement("link");ln.rel="canonical";document.head.appendChild(ln)}ln.href=location.origin+location.pathname.replace(/model\.html$/,"")+"model/"+encodeURIComponent(String(m.c).toLowerCase())+".html"}catch(e){}
  var cr=document.getElementById("mp-crumb");if(cr)cr.innerHTML='<a href="index.html">الرئيسية</a> ‹ <a href="'+esc(c.key)+'.html">'+esc(t)+'</a> ‹ كود <span dir="ltr">'+esc(m.c)+'</span>';
  var dl="";function row(k,v,ltr){if(v)dl+='<div><dt>'+k+'</dt><dd'+(ltr?' dir="ltr"':'')+'>'+esc(v)+'</dd></div>'}
  row("المقاسات",m.sizes,1);
  var st=serTxt(m);if(st)row("السيري",m.cat==="socks"?st:st+"، قطعة من كل مقاس");
  row("القماش",m.fabric);row("الألوان",m.colors);
  if(!m.sizes&&m.cat!=="socks")row("المقاسات","اسأل على واتساب");
- var link="";try{link=location.origin+location.pathname+"?c="+encodeURIComponent(m.id)}catch(e){}
+ var link="";try{link=location.origin+location.pathname.replace(/model\.html$/,"")+"model/"+encodeURIComponent(String(m.c).toLowerCase())+".html"}catch(e){}
  var wtx="مرحباً Dressingo 👋\nبدي سعر الجملة لهالموديل: كود "+m.c+(t?" ("+t+")":"")+(m.new?" 🆕 موديل جديد":"")+(link?"\n"+link:"");
  var on=cHas(m.id);
  var rel=ms.filter(function(x){return x.id!==m.id&&!x.off&&x.cat===m.cat&&x.g===m.g}).slice(0,6);
@@ -194,7 +195,7 @@ function waCard(m,t){var tx="مرحباً Dressingo 👋\nبدي سعر الجم
 function serN(m){return m.sizes?String(m.sizes).split(/[\-–\/,\s]+/).filter(Boolean).length:0}
 function serTxt(m){if(m.cat==="socks")return "دزينة (12 قطعة)";var n=serN(m);if(!n)return "";return n===1?"قطعة واحدة":n===2?"قطعتين":n+" قطع"}
 function serLine(m){var t=serTxt(m);return t?'<li><span>السيري</span><b>'+t+'</b></li>':""}
-function mUrl(m){return (/\/blog\//.test(location.pathname)?"../":"")+"model.html?c="+encodeURIComponent(m.id||"")}
+function mUrl(m){return (/\/blog\//.test(location.pathname)?"../":"")+"model/"+encodeURIComponent(String(m.c||"").toLowerCase())+".html"}
 function card(m,t,sub){
  var c=esc(m.c),tt=esc(t),lb=esc(sub||t),w=m.w||480,h=m.h||600,im=m.img||[],sw="",me="";
  if(im.length>1){var th=Math.floor(40*h/w);sw='<div class="sw" role="group" aria-label="صور أخرى">'+im.map(function(s,i){return '<button type="button" class="sw-b'+(i?'':' on')+'" data-src="'+esc(s)+'" aria-label="صورة '+(i+1)+'"><img src="'+esc(s)+'" alt="" loading="lazy" decoding="async" width="40" height="'+th+'"></button>'}).join("")+'</div>'}
