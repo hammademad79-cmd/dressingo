@@ -18,6 +18,8 @@ jobs:
           curl -fsSL -o /tmp/NotoSans.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf' || true
           curl -fsSL -o /tmp/DroidKufi-Bold.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/droidkufi/DroidKufi-Bold.ttf' || true
           ls -la /tmp/NotoSans.ttf /tmp/DroidKufi-Bold.ttf || true
+      - name: Prepare sidebar
+        run: mv tools/sidebar.png tools/cards778_sidebar.png
       - name: Convert 778 models to unified cards
         env:
           FONT_LATIN: /tmp/NotoSans.ttf
