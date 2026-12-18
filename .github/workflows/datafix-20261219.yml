@@ -1,0 +1,29 @@
+name: Site data fix 2026-12-19
+on:
+  push:
+    paths:
+      - '.github/workflows/datafix-20261219.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply data fix and rebuild model pages
+        run: python3 tools/datafix_20261219.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f tools/datafix_20261219.py .github/workflows/datafix-20261219.yml
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "الكتالوج: وحدة 345 للقطعة · المجموعة 236 مصنع 1 · مقاسات v19 · 166 قماش من الماستر"
+            git push
+          fi
