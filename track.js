@@ -110,7 +110,7 @@ var s=document.createElement('script');s.src=base+'svc.js?v=3';s.async=true;
 }catch(e){}})();
 
 /* Dressingo — الأسعار على صفحة الموديل، تقسيم الطلب حسب المصنع، حاسبة السلة، وإكمال الكرتونة.
-   كل شي بينحقن من هون: شريحة المجموعة، بلوك السعر، الكرتونة التقديرية، السلة، والمقترحات. */
+   كل شي بينحقن من هون: شريحة المصنع، بلوك السعر، الكرتونة التقديرية، السلة، والمقترحات. */
 (function(){
 "use strict";
 var CKEY="dt_cart_v1";
@@ -131,8 +131,11 @@ function buildMap(d){
  if(d&&d.carton){var c=d.carton;if(typeof c==="number"){RANGE={min:c,max:c,note:""}}else if(typeof c==="object"){RANGE={min:+c.min||50,max:+c.max||80,note:c.note||RANGE.note}}}
 }
 function gKey(code,id){var k=String(code||"").trim().toUpperCase();if(MAP[k])return MAP[k];var j=String(id||"").trim().toUpperCase();if(MAP[j])return MAP[j];return "x:"+k}
+var L2N={"أ":1,"ب":2,"ج":3,"د":4,"ه":5,"و":6,"ز":7,"ح":8};
 function letter(k){return (DATA&&DATA.groups&&DATA.groups[k])||"—"}
-function label(k){return "المجموعة "+letter(k)}
+/* v16: buyers read «مصنع 1 · مصنع 2 …»; the letter stays the key inside the files */
+function gnum(k){return L2N[letter(k)]||0}
+function label(k){var n=gnum(k);return n?("مصنع "+n):"مصنع —"}
 function sizeN(m){return m&&m.sizes?String(m.sizes).split(/[\-–\/,\s]+/).filter(Boolean).length:0}
 function units(m){if(!m)return 0;if(m.n!=null&&+m.n>0)return +m.n;if(m.cat==="socks")return 1;return sizeN(m)}
 function pk(m){return (m&&+m.pk)||1}
@@ -175,7 +178,7 @@ function mUrl(m){return (/\/blog\//.test(location.pathname)?"../":"")+"model/"+e
 
 function injectCSS(){
  if(document.getElementById("dg-gcss"))return;
- var ln=document.createElement("link");ln.id="dg-gcss";ln.rel="stylesheet";ln.href=BASE+"data/dg.css?v=1";
+ var ln=document.createElement("link");ln.id="dg-gcss";ln.rel="stylesheet";ln.href=BASE+"data/dg.css?v=2";
  (document.head||document.documentElement).appendChild(ln);
 }
 function tagModel(){
@@ -188,17 +191,28 @@ function modelCartonHTML(m){
  var k=gKey(m.c,m.id),L=letter(k);if(L==="—")return "";
  var pcs=0;cartItems().forEach(function(x){if(gKey(x.c,x.id)===k)pcs+=pieces(x.m,x.q)});
  var s=stat(pcs),lo=RANGE.min,hi=RANGE.max;
- return '<div class="mp-carton"><div class="mp-ch"><b>كرتونة المجموعة '+esc(L)+': '+pcs+' قطعة</b><span class="mp-chip">تقديري</span></div>'+
+ return '<div class="mp-carton"><div class="mp-ch"><b>كرتونة '+esc(label(k))+' — '+pcs+' قطعة</b><span class="mp-chip">تقديري</span></div>'+
   '<p class="mp-cp">تقريباً من '+lo+' إلى '+hi+' قطعة للكرتونة — يزيد أو ينقص حسب القطعة'+(RANGE.note?' · '+esc(RANGE.note):'')+'</p>'+
   '<div class="cg-bar mp-cbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+hi+'" aria-valuenow="'+Math.min(pcs,hi)+'"><i style="width:'+s.pct+'%"></i></div>'+
   '<p class="mp-cs">'+esc(s.text)+'</p></div>';
+}
+var NEWKEEP=null;
+function newKeep(){
+ if(NEWKEEP)return NEWKEEP;
+ var per={};(MODELS||[]).forEach(function(m){if(m&&m.new){per[m.cat]=per[m.cat]||[];per[m.cat].push(m)}});
+ NEWKEEP={};Object.keys(per).forEach(function(k){per[k].slice(-3).forEach(function(m){NEWKEEP[m.id]=1})});
+ return NEWKEEP;
+}
+function fixBadge(m){
+ var b=document.querySelector("#model-page .nbadge.in,#mp-body .nbadge.in");if(!b)return;
+ if(m&&newKeep()[m.id]){b.textContent="جديد"}else{b.parentNode&&b.parentNode.removeChild(b)}
 }
 function enhanceModel(){
  var page=document.getElementById("model-page")||document.getElementById("mp-body");if(!page)return;
  var el=page.querySelector(".cart-add[data-code]")||page.querySelector("h1 span[dir='ltr']");
  var code=el?String(el.getAttribute("data-code")||el.textContent||"").trim():"";if(!code)return;
  var m=BYCODE[code.toUpperCase()];if(!m)return;
- tagModel();
+ tagModel();fixBadge(m);
  var gEl=page.querySelector(".mp-g");if(gEl&&m.g){var ct=(CATS[m.cat]||{}).title||"";gEl.textContent=m.g+(ct&&ct!==m.g?" · "+ct:"")}
  var dl=page.querySelector(".mp-dl");
  if(dl){
@@ -211,16 +225,16 @@ function enhanceModel(){
   if(!hasSeri&&units(m)>1){var d2=document.createElement("div");d2.innerHTML='<dt>السيري</dt><dd></dd>';d2.querySelector("dd").textContent=seriLine(m);dl.appendChild(d2)}
  }
  var t=page.querySelector(".mp-terms");if(t)t.textContent=TERMS;
- if(!page.querySelector(".mp-price")){var pr=document.createElement("div");pr.innerHTML=priceHTML(m);var anchor=dl||page.querySelector(".mp-act");if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(pr.firstElementChild,anchor)}
+ if(!page.querySelector(".mp-price")){var pr=document.createElement("div");pr.innerHTML=priceHTML(m);var gEl2=page.querySelector(".mp-g");var anchor=(gEl2&&gEl2.parentNode)?gEl2:(dl||page.querySelector(".mp-act"));anchor.parentNode.insertBefore(pr.firstElementChild,anchor.nextSibling)}
  if(!page.querySelector(".mp-carton")){var ch=modelCartonHTML(m);if(ch){var cw=document.createElement("div");cw.innerHTML=ch;var ct2=page.querySelector(".mp-terms");if(ct2&&ct2.parentNode)ct2.parentNode.insertBefore(cw.firstElementChild,ct2.nextSibling)}}
- if(!page.querySelector(".mp-gnote")){var L=letter(gKey(m.c,m.id));if(L!=="—"){var gn=document.createElement("p");gn.className="mp-gnote";gn.textContent="موديلات المجموعة "+L+" بتتجمّع بكرتونة واحدة · ما تنخلط مع مجموعة تانية";var ct3=page.querySelector(".mp-terms");if(ct3&&ct3.parentNode)ct3.parentNode.insertBefore(gn,ct3.nextSibling)}}
+ if(!page.querySelector(".mp-gnote")){var L=letter(gKey(m.c,m.id));if(L!=="—"){var gn=document.createElement("p");gn.className="mp-gnote";gn.textContent="موديلات المصنع "+gnum(gKey(m.c,m.id))+" بتتجمّع بكرتونة واحدة · ما تنخلط مع مصنع تاني";var ct3=page.querySelector(".mp-terms");if(ct3&&ct3.parentNode)ct3.parentNode.insertBefore(gn,ct3.nextSibling)}}
  var imgs=page.querySelector(".mp-imgs");if(imgs&&(!m.img||!m.img.length)&&!imgs.querySelector(".mp-noimg")){imgs.innerHTML=noimgHTML(m)}
 }
 function showWarn(gs){
  try{if(document.getElementById("g-ov"))return;
   var ov=document.createElement("div");ov.id="g-ov";ov.className="g-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
   var chips=gs.map(function(g){var s=g.st;return '<div class="g-chip'+(s.done?' done':'')+'"><b>'+esc(label(g.key))+'</b><span>'+esc(s.text)+'</span><div class="cg-bar"><i style="width:'+s.pct+'%"></i></div></div>'}).join("");
-  ov.innerHTML='<div class="g-sheet"><div class="g-ico" aria-hidden="true">!</div><p class="g-k">تنبيه الطلب</p><h2 class="g-h">كل مجموعة كرتونة لحال — ما منخلط بين المصانع</h2><p class="g-p">اخترت من أكثر من مجموعة. كل مجموعة بتنحسب كرتونة لحالها.</p><div class="g-chips">'+chips+'</div><button type="button" class="g-ok" id="g-ok">تمام</button><p class="g-note">بتقدر تكمّل الناقص من نفس المجموعة أو تبعت طلبك متل ما هو.</p></div>';
+  ov.innerHTML='<div class="g-sheet"><div class="g-ico" aria-hidden="true">!</div><p class="g-k">تنبيه الطلب</p><h2 class="g-h">كل مصنع كرتونة لحال — ما منخلط بين المصانع</h2><p class="g-p">اخترت من أكثر من مصنع. كل مصنع بينحسب كرتونة لحالها.</p><div class="g-chips">'+chips+'</div><button type="button" class="g-ok" id="g-ok">تمام</button><p class="g-note">بتقدر تكمّل الناقص من نفس المصنع أو تبعت طلبك متل ما هو.</p></div>';
   document.body.appendChild(ov);
   ov.addEventListener("click",function(e){if(e.target===ov||e.target.id==="g-ok")ov.remove()});
  }catch(e){}
@@ -287,7 +301,7 @@ function suggestHTML(gs,it){
   var cands=MODELS.filter(function(m){return m.p!=null&&m.img&&m.img.length&&!inCart[m.id]&&gKey(m.c,m.id)===g.key});
   cands.sort(function(a,b){var ia=MW.indexOf(a.c),ib=MW.indexOf(b.c);if(ia<0)ia=99;if(ib<0)ib=99;if(ia!==ib)return ia-ib;return String(a.c).localeCompare(String(b.c),"en",{numeric:true})});
   cands=cands.slice(0,3);if(!cands.length)return;
-  out+='<section class="cs-sec"><h3>أكمل الكرتونة — '+esc(label(g.key))+'</h3><p class="cs-sub">ناقص من '+(RANGE.min-g.pcs)+' إلى '+(RANGE.max-g.pcs)+' قطعة تقريباً — اقتراحات من نفس المجموعة (العدد تقديري)</p>';
+  out+='<section class="cs-sec"><h3>أكمل الكرتونة — '+esc(label(g.key))+'</h3><p class="cs-sub">ناقص من '+(RANGE.min-g.pcs)+' إلى '+(RANGE.max-g.pcs)+' قطعة تقريباً — اقتراحات من نفس المصنع (العدد تقديري)</p>';
   cands.forEach(function(m,idx){
    var pps=seriPcs(m),n=units(m),q=Math.max(1,Math.ceil(needMin/pps)),ui=unitInfo(m);
    var pl=fmt(m.p)+" "+ui.note+(n>1?" · السيري ("+Math.round(n*pk(m))+" قطع) "+fmt(m.p*n):"");
@@ -336,7 +350,7 @@ function initCart(){
   var it=cartItems();
   if(!it.length){var empty='<li class="cart-empty">السلة فاضية. افتح أي قسم واضغط «أضف للسلة» تحت الموديل اللي بيعجبك.</li>';if(box.innerHTML!==empty)box.innerHTML=empty;extra.innerHTML=mwHTML();headerCount(0);return}
   var gs=groupsOf(it),h="";
-  if(gs.length>1)h+='<li class="cart-gwarn">⚠️ كل مجموعة كرتونة لحال — ما منخلط بين المصانع</li>';
+  if(gs.length>1)h+='<li class="cart-gwarn"><svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/><path d="M12 9.5v4.2M12 16.6v.1"/></svg> كل مصنع كرتونة لحال — ما منخلط بين المصانع</li>';
   gs.forEach(function(g){var s=g.st;
    h+='<li class="cart-group'+(s.done?' done':'')+(s.mid?' mid':'')+'" data-g="'+esc(g.key)+'">'+
     '<div class="cg-head"><span class="cg-tag">'+esc(label(g.key))+'</span><span class="cg-stat">'+esc(s.text)+'</span></div>'+

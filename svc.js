@@ -10,10 +10,19 @@ try {
 
   var CSS = `/* نافذة الخدمات الجاهزة «شو بدك؟» — بلا تعديل على styles.css */
 .svc{max-width:var(--wrap);margin:0 auto;padding:44px var(--gut) 8px}
-.svc>h2{display:flex;align-items:center;gap:12px;font-size:var(--f-h2);line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:-.2px}
+.svc>h2{display:flex;align-items:center;gap:12px;font-size:var(--f-h2);line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:0}
 .svc>h2::before{content:"";width:6px;height:.95em;border-radius:3px;background:var(--gd);flex:none}
 .svc>.muted{margin:0 0 4px;font-size:var(--f-b);max-width:660px}
-.svc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.svc-big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 6px}
+.svc-bigc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--bk);color:#fff;border:1px solid #3a352b;border-radius:var(--r);padding:18px 16px;text-decoration:none;min-height:112px;justify-content:center}
+.svc-bigc:hover{background:#161511;border-color:var(--gd)}
+.svc-bigc .svc-bigi{color:var(--gd2);display:block;margin-bottom:2px}
+.svc-bigc b{font-size:18px;font-weight:800;line-height:1.35;color:#fff}
+.svc-bigc small{font-size:12.5px;color:#cfc6b5;line-height:1.5}
+.svc-bigi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc-more{font-size:13px;color:var(--mu);margin:4px 0 0}
+@media (max-width:420px){.svc-big{grid-template-columns:1fr}}
+.svc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .svc-c{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--sh1);transition:border-color .15s,transform .15s,box-shadow .15s;min-height:150px}
 .svc-c:hover{border-color:var(--gd);box-shadow:var(--sh2);transform:translateY(-2px)}
 .svc-i{width:46px;height:46px;border-radius:13px;background:var(--gd-soft);color:var(--gd-ink);display:grid;place-items:center;margin:0 0 4px;flex:none}
@@ -88,6 +97,11 @@ details.svc-x[open] .svc-a::after{content:"↑"}
   var HTML = `<section class="svc" id="svc" aria-labelledby="svc-h">
  <h2 id="svc-h">شو بدك؟</h2>
  <p class="muted">خدمات جاهزة بضغطة — الملف أو الصفحة توصلك على طول بلا ما تستنى رد.</p>
+ <div class="svc-big">
+  <a class="svc-bigc" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span class="svc-bigi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><b>الكتالوج الكامل</b><small>1,187 موديل بكل الأقسام · PDF بلا أسعار</small></a>
+  <a class="svc-bigc" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span class="svc-bigi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11M3 14.5h18"/></svg></span><b>قائمة الأسعار</b><small>1,187 موديل بكل الأقسام · Excel بأسعار الجملة</small></a>
+ </div>
+ <p class="svc-more">وبعدها: أي قسم بملف جاهز، الشحن، المقاسات، أو اسألنا على واتساب.</p>
  <div class="svc-g">
   <details class="svc-c svc-x">
    <summary>
