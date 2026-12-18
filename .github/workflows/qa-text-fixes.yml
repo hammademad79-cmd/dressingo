@@ -1,0 +1,66 @@
+name: QA text fixes
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-text-fixes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply text fixes
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          def rd(p): return open(p, encoding='utf-8').read()
+          def wr(p, s): open(p, 'w', encoding='utf-8').write(s)
+          cats = ['women','men','modest','sets','shorts','lingerie','women_underwear','men_underwear','socks','kids','broken_series']
+          old_t1 = '<li><b>الحد الأدنى للطلب:</b> كرتون واحد (تقريباً 50–80 قطعة) أو 30 كيلو وما فوق.</li>'
+          new_t1 = '<li><b>الحد الأدنى للطلب:</b> كرتونة واحدة — تقديري تقريباً من 50 إلى 80 قطعة (يزيد أو ينقص حسب القطعة — ممكن يوصل 20 لفساتين الأعراس) أو 30 كيلو وما فوق.</li>'
+          old_t2 = '<li><b>السعر:</b> للقطعة الواحدة، والجرابات بالدزينة (12 قطعة).</li>'
+          new_t2 = '<li><b>السعر:</b> للقطعة أو للطقم حسب الموديل (مكتوب على صفحة كل موديل)، والجوارب بالدزينة (12 زوج).</li>'
+          for k in cats:
+              p = k + '.html'
+              s = rd(p); o = s
+              s = s.replace(old_t1, new_t1).replace(old_t2, new_t2)
+              s = s.replace('جرابات', 'جوارب')
+              if k == 'sets':
+                  s = s.replace('"name":"أطقم بيجامات جملة من', '"name":"أطقم نوم وروبات ستان جملة من')
+                  s = s.replace('"description":"62 موديل أطقم بيجامات', '"description":"68 موديل أطقم نوم وروبات ستان')
+                  s = s.replace('ملابس بيت تركية، اختار الأكواد وابعتها على واتساب.', 'أطقم نوم قطعتين وتلات قطع وروبات ستان نسائية، اختار الأكواد وابعتها على واتساب.')
+                  s = s.replace('"name":"أطقم بيجامات"', '"name":"أطقم نوم وروبات ستان"')
+                  s = s.replace('62 موديل', '68 موديل')
+              if k == 'shorts':
+                  s = s.replace('163 موديل', '176 موديل').replace('173 موديل', '176 موديل')
+              if k == 'lingerie':
+                  s = s.replace('45 موديل', '64 موديل').replace('43 موديل', '64 موديل')
+              if k == 'modest':
+                  s = s.replace('"description":"62 موديل', '"description":"63 موديل')
+              if s != o: wr(p, s)
+          for p in glob.glob('blog/*.html'):
+              s = rd(p); o = s
+              s = s.replace('جرابات', 'جوارب')
+              s = s.replace('أكثر من 750 موديل', '1,187 موديل')
+              s = s.replace('<a href="../sets.html">أطقم بيجامات</a>', '<a href="../sets.html">أطقم نوم وروبات ستان</a>')
+              if p.endswith('order-from-dressingo-whatsapp.html'):
+                  s = s.replace('لا، نرسل الأسعار المحدّثة على واتساب لأنها تتغير مع الموسم والكميات. أرسل الأكواد وسنرد عليك.', 'نعم، الأسعار منشورة على الموقع: سعر الطقم أو القطعة وسعر السيري على صفحة كل موديل، وقائمة الأسعار الكاملة (Excel) موجودة بصفحة «شو بدك؟». الكميات الكبيرة إلها سعر أفضل — اسألنا عالواتساب.')
+                  s = s.replace('<li><b>السعر:</b> يُذكر للقطعة الواحدة.</li>', '<li><b>السعر:</b> للقطعة أو للطقم حسب الموديل (مكتوب على صفحة كل موديل)، والجوارب بالدزينة (12 زوج).</li>')
+                  s = s.replace('<li><b>الحد الأدنى للطلب:</b> كرتون واحد تقريبًا (نحو 50 إلى 80 قطعة) أو 30 كيلو وما فوق.</li>', '<li><b>الحد الأدنى للطلب:</b> كرتونة واحدة — تقديري تقريباً من 50 إلى 80 قطعة (يزيد أو ينقص حسب القطعة — ممكن يوصل 20 لفساتين الأعراس) أو 30 كيلو وما فوق.</li>')
+              if s != o: wr(p, s)
+          os.remove('.github/workflows/qa-text-fixes.yml')
+          print('text fixes applied')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "Pally QA"
+          git config user.email "pally@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "إصلاح أرقام ونصوص الموقع (أعداد الأقسام والـJSON-LD وتوحيد جوارب وفقرة الأسعار) [skip ci]"
+            git push
+          fi
