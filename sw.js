@@ -1,6 +1,6 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v2';
+var V = 'dg-v3';
 var CORE = [
   './', './index.html',
   './women.html', './men.html', './modest.html', './sets.html', './shorts.html',
@@ -10,7 +10,7 @@ var CORE = [
   './blog/choose-pyjamas-homewear-by-season.html', './blog/customs-paperwork-basics.html',
   './blog/import-clothes-from-turkey.html', './blog/order-from-dressingo-whatsapp.html',
   './blog/shipping-istanbul-to-arab-countries.html', './blog/what-is-seri-turkish-wholesale.html',
-  './data/catalog.json',
+  './data/catalog.json', './data/groups.json', './data/prices.json', './data/mn.json', './data/dg.css?v=1',
   './styles.css?v=13', './script.js?v=14', './lang.js?v=1', './track.js?v=2',
   './manifest.webmanifest',
   './img/pwa-192.png', './img/pwa-512.png', './img/logo-mark.svg',

@@ -13,7 +13,7 @@ from urllib.parse import quote_plus
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://hammademad79-cmd.github.io/dressingo"
 WA = "905334491040"
-TODAY = "2026-12-17"
+TODAY = "2026-12-18"
 SCRIPT_V = "14"
 
 WA_ICON = (
@@ -44,7 +44,7 @@ HEADER = """<a class="skip" href="%(self)s#main">تخطَّ إلى المحتو�
 
 FOOTER = """<footer class="foot">
  <div class="foot-in">
-  <div class="foot-col"><div class="foot-brand"><img class="logo" src="img/logo-mark.svg" alt="" width="48" height="48" loading="lazy"><div><b>Dressingo Toptan</b><span>جملة أونلاين من إسطنبول إلى العالم العربي: بيجامات، لانجري، ملابس داخلية، لبس بيت، ملابس حوامل وجرابات.</span></div></div></div>
+  <div class="foot-col"><div class="foot-brand"><img class="logo" src="img/logo-mark.svg" alt="" width="48" height="48" loading="lazy"><div><b>Dressingo Toptan</b><span>جملة أونلاين من إسطنبول إلى العالم العربي: بيجامات، لانجري، ملابس داخلية، لبس بيت، ملابس حوامل وجوارب.</span></div></div></div>
   <div class="foot-col"><h3>الأقسام</h3><nav class="foot-nav" aria-label="الأقسام"><a href="women.html">بيجامات وملابس منزلية نسائية</a><a href="men.html">بيجامات وأطقم رجالي</a><a href="modest.html">أطقم وفساتين نسائية</a><a href="sets.html">أطقم نوم وروبات ستان</a><a href="shorts.html">أطقم ستان</a><a href="lingerie.html">لانجري</a><a href="women_underwear.html">داخلي نسائي</a><a href="men_underwear.html">داخلي رجالي</a><a href="socks.html">جوارب</a><a href="kids.html">أطفال</a><a href="broken_series.html">سيريات مكسورة</a></nav></div>
   <div class="foot-col"><h3>تواصل معنا</h3><ul class="foot-info"><li><span>واتساب:</span><a class="foot-c" href="%(wa_home)s" target="_blank" rel="noopener" dir="ltr">+90 533 449 10 40</a></li><li><span>أوقات الرد:</span><b>كل يوم <span dir="ltr">10:00–21:00</span></b></li><li><span>الموقع:</span><b>إسطنبول، تركيا</b></li></ul><div class="foot-soc"><a href="https://www.instagram.com/dressingo.toptan/" target="_blank" rel="noopener">إنستغرام</a><a href="https://t.me/Dressingo_Toptan" target="_blank" rel="noopener">تلغرام</a><a href="https://www.facebook.com/102001679302800" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.snapchat.com/add/dressingotoptan" target="_blank" rel="noopener">سناب شات</a></div></div>
   <p class="foot-s">© 2026 Dressingo Toptan · جملة أونلاين · إسطنبول، تركيا</p>
@@ -71,11 +71,17 @@ def ser_n(m):
 
 def ser_txt(m):
     if m.get("cat") == "socks":
-        return "دزينة (12 قطعة)"
-    n = ser_n(m)
+        return "دزينة (12 زوج)"
+    n = int(m.get("n") or ser_n(m) or 0)
     if n == 0:
         return ""
-    return "قطعة واحدة" if n == 1 else ("قطعتين" if n == 2 else "%d قطع" % n)
+    if n == 1:
+        return "قطعة واحدة"
+    if n == 2:
+        return "قطعتين"
+    if str(m.get("c") or "").upper().startswith("MN") and n == 6:
+        return "6 قطع"
+    return "%d قطع، قطعة من كل مقاس" % n
 
 
 def trim_desc(s, limit=190):
@@ -110,14 +116,14 @@ def build_page(m, cats, models, by_index):
     if sizes:
         desc_parts.append("المقاسات: %s." % sizes)
     if is_socks:
-        desc_parts.append("البيع بالدزينة (12 قطعة).")
+        desc_parts.append("البيع بالدزينة (12 زوج).")
     if fabric:
         desc_parts.append("القماش: %s." % fabric)
     if colors:
         desc_parts.append("الألوان: %s." % colors)
-    desc_parts.append("اطلب سعر الجملة على واتساب من Dressingo Toptan.")
+    desc_parts.append("السعر منشور على صفحة الموديل — اطلب من Dressingo Toptan على واتساب.")
     desc = trim_desc(" ".join(desc_parts))
-    og_desc = trim_desc("موديل %s — %s من %s جملة من تركيا. %sاطلب السعر على واتساب." % (
+    og_desc = trim_desc("موديل %s — %s من %s جملة من تركيا. %sاطلب على واتساب." % (
         code, group, cat_title, ("المقاسات: %s. " % sizes) if sizes else ""), 170)
 
     dl = ""
@@ -152,7 +158,7 @@ def build_page(m, cats, models, by_index):
                 )
             )
     else:
-        imgs_html = '<p class="muted">ما في صورة لهالموديل لسا.</p>'
+        imgs_html = '<p class="muted">الصورة قريباً</p>'
 
     wa_text = (
         "مرحباً Dressingo 👋\nبدي سعر الجملة لهالموديل: كود %s%s%s\n%s"
@@ -274,7 +280,7 @@ def build_page(m, cats, models, by_index):
  <div class="mp-act"><button type="button" class="cart-add" data-id="%(id)s" data-code="%(code)s" data-cat="%(cat_title)s" aria-pressed="false">+ أضف للسلة</button>
   <a class="btn-wa" href="%(wa_href)s" target="_blank" rel="noopener" data-code="%(code)s">%(wa_icon)s اسأل عن هالموديل</a>
   <button type="button" class="btn-ghost" id="mp-share">شارك الموديل</button></div>
- <p class="mp-terms">الحد الأدنى: كرتون واحد (تقريباً 50–80 قطعة) أو 30 كيلو. السعر للقطعة الواحدة، والجرابات بالدزينة. فيك تخلط موديلات من أقسام مختلفة.</p>
+ <p class="mp-terms">الحد الأدنى: كرتونة واحدة — تقديري تقريباً من 50 إلى 80 قطعة (يزيد أو ينقص حسب القطعة — ممكن يوصل 20 لفساتين الأعراس) أو 30 كيلو. الأسعار بالدولار للقطعة أو للطقم كما هو مكتوب · قابلة للتغيير · الكميات الكبيرة لها سعر أفضل. فيك تخلط موديلات من أقسام مختلفة — وكل مجموعة إلها كرتونة لحال.</p>
 %(rel_section)s
 </div>
 </main>
@@ -357,8 +363,8 @@ def build_sitemap(models, cats):
 
 INDEX_OLD_TITLE = "جملة ملابس تركية من إسطنبول — بيجامات ولانجري بالجملة | Dressingo Toptan"
 INDEX_NEW_TITLE = "Dressingo Toptan | جملة ملابس تركية من إسطنبول — بيجامات ولانجري وملابس داخلية بالجملة"
-INDEX_OLD_DESC = "جملة ملابس تركية من إسطنبول لأصحاب المحلات في العالم العربي: بيجامات، لانجري، ملابس داخلية، لبس بيت، ملابس حوامل وجرابات. اختار الأكواد واطلب على واتساب."
-INDEX_NEW_DESC = "Dressingo Toptan: جملة ملابس تركية من إسطنبول لأصحاب المحلات — بيجامات، لانجري، ملابس داخلية وجرابات بأسعار جملة، توريد مباشر من المصنع. اختار الأكواد واطلب على واتساب."
+INDEX_OLD_DESC = "جملة ملابس تركية من إسطنبول لأصحاب المحلات في العالم العربي: بيجامات، لانجري، ملابس داخلية، لبس بيت، ملابس حوامل وجوارب. اختار الأكواد واطلب على واتساب."
+INDEX_NEW_DESC = "Dressingo Toptan: جملة ملابس تركية من إسطنبول لأصحاب المحلات — بيجامات، لانجري، ملابس داخلية وجوارب بأسعار جملة، توريد مباشر من المصنع. اختار الأكواد واطلب على واتساب."
 
 CAT_PAGES = ["women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "kids", "broken_series"]
 

@@ -55,7 +55,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
     {n:'أطقم وفساتين', c:'63', pdf:'1u2ZLxdnWaZNWcPzsFDkRm3KFT3ufVVsR', xls:'1Od8hmHJzB0FNTJPoTGISSt_3gOzBI_BN'},
     {n:'أطقم نوم وروبات ستان', c:'68', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
     {n:'أطقم ستان', c:'176', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
-    {n:'لانجري', c:'47', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
+    {n:'لانجري', c:'64', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
     {n:'جوارب', c:'48', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1rgcqfCy0rgU0c4gSWnnfldMCBp0t69h5', sp:1},
     {n:'داخلي نسائي', c:'220', pdf:'1Na9h0JeyymGgwWaOgLBA1MOossbEysk3', xls:'1MIJLctElNULgrAxSSFg_OeRebnXUfQhl'},
     {n:'داخلي رجالي', c:'113', pdf:'1bRNeX2mUxscWa0aM1YoBc78ujlLq2bzO', xls:'1EGK38rVx1xJFfAjiEjQFRB59Vcdm0_kb'},
@@ -65,7 +65,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
   function opts(kind) {
     var MERGED = {
       pdf: { '1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN': { n: 'اللانجري والستان والجوارب', c: '339' } },
-      xls: { '1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO': { n: 'اللانجري والستان', c: '291' } }
+      xls: { '1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO': { n: 'اللانجري والستان', c: '308' } }
     };
     var seen = {};
     var rows = [];
@@ -79,7 +79,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
       var dl = kind === 'pdf' ? 'PDF' : 'Excel';
       var meta = cnt + ' موديل — ' + (kind === 'pdf'
         ? (x.sp ? 'داخل كتالوج اللانجري والستان (PDF)' : 'PDF بلا أسعار')
-        : (x.sx ? 'ضمن ملف أسعار اللانجري والستان (291 موديل)' : 'Excel'));
+        : (x.sx ? 'ضمن ملف أسعار اللانجري والستان (308 موديل)' : 'Excel'));
       rows.push('<a class="svc-row" href="' + DRIVE + id + '/view" target="_blank" rel="noopener"><span>' + name + '<small>' + meta + '</small></span><span class="svc-dl">' + dl + '</span></a>');
     });
     return rows.join('');
@@ -97,7 +97,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
     <span class="svc-a">اختر القسم</span>
    </summary>
    <div class="svc-opts">
-    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>1,170 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>1,187 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
     ${opts('pdf')}
    </div>
   </details>
@@ -109,7 +109,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
     <span class="svc-a">اختر القسم</span>
    </summary>
    <div class="svc-opts">
-    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span>القائمة الكاملة<small>1,170 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span>القائمة الكاملة<small>1,187 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
     ${opts('xls')}
    </div>
   </details>
@@ -135,7 +135,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
   <a class="svc-c svc-wa" href="https://wa.me/905334491040?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Dressingo%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9." target="_blank" rel="noopener">
    <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
    <b>اطلب على واتساب</b>
-   <span class="svc-d">ابعت الأكواد أو اسأل عن أي موديل — ومنرد عليك بالأسعار</span>
+   <span class="svc-d">ابعت الأكواد أو اسأل عن أي موديل — ومنرد عليك بالألوان والمقاسات المتوفرة</span>
    <span class="svc-a">افتح واتساب</span>
   </a>
   <a class="svc-c" href="#newin">
