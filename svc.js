@@ -46,7 +46,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
 @media (min-width:760px){.svc-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.svc-c{padding:20px 18px 16px}}
 @media (min-width:980px){.svc{padding-top:60px}}`;
 
-  var DRIVE = 'https://drive.google.com/uc?export=download&id=';
+  var DRIVE = 'https://drive.google.com/file/d/';
   var FULL_CAT = '16oxm4HDiIEJ3PBWC22Dq0vjMv5Ri-hDx';
   var FULL_PRICES = '1WTXizkPBtqXpX5_yVQqjWW-IIvontwSd';
   var CATS = [
@@ -63,14 +63,26 @@ details.svc-x[open] .svc-a::after{content:"↑"}
     {n:'أطفال حراري', c:'2', pdf:'1fTgAnoAAs6rCum2Qj51XoJkaoQLhlobr', xls:'1nMdl3i10kWr-DDsqjIB5-8qH--CAALQX'}
   ];
   function opts(kind) {
-    return CATS.map(function (x) {
+    var MERGED = {
+      pdf: { '1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN': { n: 'اللانجري والستان والجوارب', c: '339' } },
+      xls: { '1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO': { n: 'اللانجري والستان', c: '291' } }
+    };
+    var seen = {};
+    var rows = [];
+    CATS.forEach(function (x) {
       var id = kind === 'pdf' ? x.pdf : x.xls;
+      if (seen[id]) return;
+      seen[id] = 1;
+      var m = (MERGED[kind] || {})[id];
+      var name = m ? m.n : x.n;
+      var cnt = m ? m.c : x.c;
       var dl = kind === 'pdf' ? 'PDF' : 'Excel';
-      var meta = x.c + ' موديل — ' + (kind === 'pdf'
+      var meta = cnt + ' موديل — ' + (kind === 'pdf'
         ? (x.sp ? 'داخل كتالوج اللانجري والستان (PDF)' : 'PDF بلا أسعار')
         : (x.sx ? 'ضمن ملف أسعار اللانجري والستان (291 موديل)' : 'Excel'));
-      return '<a class="svc-row" href="' + DRIVE + id + '" target="_blank" rel="noopener"><span>' + x.n + '<small>' + meta + '</small></span><span class="svc-dl">' + dl + '</span></a>';
-    }).join('');
+      rows.push('<a class="svc-row" href="' + DRIVE + id + '/view" target="_blank" rel="noopener"><span>' + name + '<small>' + meta + '</small></span><span class="svc-dl">' + dl + '</span></a>');
+    });
+    return rows.join('');
   }
 
   var HTML = `<section class="svc" id="svc" aria-labelledby="svc-h">
@@ -85,7 +97,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
     <span class="svc-a">اختر القسم</span>
    </summary>
    <div class="svc-opts">
-    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>1,170 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>1,170 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
     ${opts('pdf')}
    </div>
   </details>
@@ -97,7 +109,7 @@ details.svc-x[open] .svc-a::after{content:"↑"}
     <span class="svc-a">اختر القسم</span>
    </summary>
    <div class="svc-opts">
-    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}" target="_blank" rel="noopener"><span>القائمة الكاملة<small>1,170 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span>القائمة الكاملة<small>1,170 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
     ${opts('xls')}
    </div>
   </details>
@@ -139,9 +151,10 @@ details.svc-x[open] .svc-a::after{content:"↑"}
   (document.head || document.documentElement).appendChild(st);
 
   var hero = document.querySelector('.hero');
+  var anchor = document.querySelector('.feat') || document.querySelector('.newin') || document.querySelector('.cats') || hero;
   var box = document.createElement('div'); box.innerHTML = HTML;
   var sec = box.firstElementChild;
-  if (hero && sec) hero.insertAdjacentElement('afterend', sec);
+  if (anchor && sec) anchor.insertAdjacentElement('afterend', sec);
 
   var ni = document.querySelector('.newin'); if (ni && !ni.id) ni.id = 'newin';
 } catch (e) {}
