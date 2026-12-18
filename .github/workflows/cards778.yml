@@ -1,6 +1,9 @@
 name: Cards 778 conversion
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'tools/cards778_trigger.txt'
 permissions:
   contents: write
 jobs:
