@@ -136,7 +136,7 @@ def build_page(m, cats, models, by_index):
         row("المقاسات", sizes, True)
     st = ser_txt(m)
     if st:
-        row("السيري", st if is_socks else st + "، قطعة من كل مقاس")
+        row("السيري", st)
     if fabric:
         row("القماش", fabric)
     if colors:
@@ -203,7 +203,7 @@ def build_page(m, cats, models, by_index):
         )
 
     crumb_cat = '%s.html' % esc(cat.get("key", ""))
-    new_badge = ' <span class="nbadge in">جديد 🆕</span>' if is_new else ""
+    new_badge = ' <span class="nbadge in">جديد</span>' if is_new else ""
 
     ld = {
         "@context": "https://schema.org",
