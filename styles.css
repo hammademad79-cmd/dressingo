@@ -567,3 +567,8 @@ section h2,.hero h1,.cat-hero h1,.mp-h,.sheet h2,.mp-g,.card .code b{letter-spac
 /* small category-page affordances */
 .pdf-dl-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .note{line-height:1.75}
+/* v16: cart in the header is an icon + a count, not a word */
+.top-cart{position:relative;gap:0;padding:0;width:auto;min-width:44px;justify-content:center}
+.top-cart .cic{width:21px;height:21px;stroke-width:1.9}
+.top-cart .cart-n{position:absolute;top:-5px;inset-inline-end:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--gd);color:#111;font-size:11px;font-weight:800;line-height:18px;text-align:center;display:inline-block}
+.top-cart .cart-n[hidden]{display:none}

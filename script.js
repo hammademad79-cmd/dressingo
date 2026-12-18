@@ -91,7 +91,10 @@ function cWrite(a){CMEM=a;try{localStorage.setItem(CKEY,JSON.stringify(a))}catch
 function cHas(id){return cRead().some(function(x){return x.id===id})}
 function cUrl(a){var ids=(a||cRead()).map(function(x){return x.id});return "cart.html"+(ids.length?"?c="+encodeURIComponent(ids.join(",")).replace(/%2C/g,","):"")}
 function cUI(){var a=cRead();
- document.querySelectorAll(".cart-n").forEach(function(n){n.textContent="\u00a0("+a.length+")";n.hidden=false});
+ document.querySelectorAll("a.top-cart").forEach(function(l){
+  if(!l.querySelector("svg.cic")){l.innerHTML='<svg class="cic ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.3 11.2h11.3l2.2-8.2H6.2"/></svg><b class="cart-n" hidden></b>';l.setAttribute("aria-label","سلة الطلب")}
+ });
+ document.querySelectorAll(".cart-n").forEach(function(n){n.textContent=a.length?String(a.length):"";n.hidden=!a.length});
  document.querySelectorAll("a.top-cart").forEach(function(l){var pre=/\/blog\//.test(location.pathname)?"../":"";l.setAttribute("href",pre+cUrl(a))});
  document.querySelectorAll(".cart-add").forEach(function(b){var on=a.some(function(x){return x.id===b.dataset.id});b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"✓ بالسلة":"+ أضف للسلة"})}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".cart-add");if(!b)return;e.preventDefault();
@@ -334,7 +337,7 @@ var q=document.getElementById("q");
 /* v15: the kids section (2 models) stays reachable by its link, but the home page no longer advertises it. */
 try{document.querySelectorAll('.tiles .tile[href="kids.html"]').forEach(function(t){t.remove()})}catch(e){}
 /* v12: the grid shows 24 models, «عرض المزيد» adds 24 more; search and chips filter the full list. */
-var PAGE=24,GRID=null;
+var PAGE=24,GRID=null,CARDV="16";
 /* v15: the search box matches the model code or the section/model name (accents, alef and ta-marbuta folded). */
 function nrm(s){return String(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064a").replace(/\s+/g," ").trim()}
 /* v15: a name search forgives the Arabic plural/ending (بيجامه ↔ بيجامات) and matches word by word. */
@@ -367,9 +370,9 @@ function eagerFirst(root){if(!root)return;var im=root.querySelectorAll("img");fo
 function drawGrid(more){var grid=document.getElementById("grid");if(!grid||!GRID)return;
  var s=fState(),list=GRID.ms.filter(function(m){return fMatch(m,s)}),all=GRID.ms.length;
  if(more){var from=grid.querySelectorAll(".card").length;grid.insertAdjacentHTML("beforeend",list.slice(from,GRID.n).map(function(m){return card(m,GRID.t,m.g)}).join(""))}
- else{var want=list.slice(0,GRID.n),have=grid.querySelectorAll(".card"),same=have.length===want.length;
+ else{var want=list.slice(0,GRID.n),have=grid.querySelectorAll(".card"),same=have.length===want.length&&grid.getAttribute("data-cv")===CARDV;
   if(same)for(var i=0;i<want.length;i++){if(have[i].dataset.code!==String(want[i].c)||have[i].dataset.line!==String(want[i].g||"")){same=false;break}}
-  if(!same)grid.innerHTML=want.map(function(m){return card(m,GRID.t,m.g)}).join("")}
+  if(!same){grid.innerHTML=want.map(function(m){return card(m,GRID.t,m.g)}).join("");grid.setAttribute("data-cv",CARDV)}}
  try{eagerFirst(grid)}catch(e){}
  var fn=document.getElementById("f-n");if(fn)fn.textContent=list.length<all?list.length+" من "+all+" موديل":"";
  var em=document.getElementById("empty");if(em)em.hidden=list.length>0;
