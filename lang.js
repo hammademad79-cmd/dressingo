@@ -70,15 +70,12 @@
       var done = false;
       var t = setTimeout(function () { if (!done) { done = true; resolve(''); } }, timeoutMs);
       function finish(c) { if (!done) { done = true; clearTimeout(t); resolve(c || ''); } }
-      fetch('https://ipapi.co/country/', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
-        .then(function (txt) { finish(String(txt).trim()); })
-        .catch(function () {
-          fetch('https://country.is/', { cache: 'no-store' })
-            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-            .then(function (j) { finish(j && j.country_code || ''); })
-            .catch(function () { finish(''); });
-        });
+      try {
+        fetch('https://country.is/', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+          .then(function (j) { finish(j && j.country_code || ''); })
+          .catch(function () { finish(''); });
+      } catch (e) { finish(''); }
     });
   }
 
@@ -119,6 +116,7 @@
       'box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer;max-width:calc(100vw - 24px)}' +
       '.dg-inst.on{display:inline-flex}' +
       '.dg-inst-x{background:none;border:0;color:#8a8377;font-size:16px;line-height:1;padding:0 2px;cursor:pointer}' +
+      '.skip{right:8px;top:-80px}.skip:focus{top:0}'+
       '.dg-toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:#111;color:#d4af37;padding:10px 16px;border-radius:10px;z-index:99999;font:14px/1.4 system-ui,-apple-system,sans-serif;max-width:90vw;text-align:center}';
     (document.head || document.documentElement).appendChild(st);
   }
