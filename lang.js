@@ -108,6 +108,8 @@
       '.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,#google_translate_element,.goog-te-gadget{display:none!important}' +
       'body{top:0!important}html{scroll-padding-top:0!important}font{background:transparent!important;box-shadow:none!important}' +
       '.dg-lang{display:inline-flex;align-items:center;margin-inline-start:6px}' +
+      '.catnav .dg-lang{margin:0;flex:none}' +
+      '.catnav .dg-lang select{height:32px;box-sizing:border-box;border-radius:999px;padding:2px 8px;font-size:12px;max-width:104px}' +
       '.dg-lang select{background:#151515;color:#e6c98c;border:1px solid #3a3324;border-radius:8px;padding:4px 6px;font:inherit;font-size:12px;line-height:1.2;max-width:92px}' +
       '.dg-lang select:focus{outline:2px solid #d4af6a;outline-offset:1px}' +
       'html.translated-ltr body{direction:ltr;text-align:left}html.translated-ltr .catnav,html.translated-ltr .top{direction:ltr}' +
@@ -218,7 +220,16 @@
     });
     box.appendChild(sel);
     var cart = host.querySelector('.top-cart');
-    if (cart && cart.parentNode === host) host.insertBefore(box, cart); else host.appendChild(box);
+    var nav = host.querySelector('.catnav');
+    function place() {
+      if (nav && window.matchMedia && window.matchMedia('(max-width:639px)').matches) {
+        if (box.parentNode !== nav) nav.insertBefore(box, nav.firstChild);
+      } else if (cart && cart.parentNode === host) {
+        if (box.parentNode !== host) host.insertBefore(box, cart);
+      } else if (box.parentNode !== host) host.appendChild(box);
+    }
+    place();
+    try { window.addEventListener('resize', place); } catch (e) {}
     var g = document.createElement('div');
     g.id = 'google_translate_element';
     g.setAttribute('aria-hidden', 'true');
@@ -291,16 +302,11 @@
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      showInstall();
     });
     window.addEventListener('appinstalled', function () {
       hideInstall();
       toast(txt(uiLang(desired)).done);
     });
-    // iOS وما في beforeinstallprompt: اعرض الزر بعد شوي
-    if (isIOS()) setTimeout(showInstall, 2500);
-    // أندرويد بلا برومبت (متصفحات غير كروم): زر صغير للإرشاد
-    if (isAndroid()) setTimeout(function () { if (!deferredPrompt) showInstall(); }, 3500);
   }
 
   // إعادة الترجمة بعد ما script.js يرسم كروت جديدة (بحث/فلترة/سلة)
@@ -330,7 +336,6 @@
     injectManifest();
     registerSw();
     mountSwitch();
-    mountInstall();
     var ck = cookieLang();
     pickLang().then(function (lang) {
       // لو الصفحة مترجمة أصلاً بكوكي Google، خلّي المبدّل متوافق
