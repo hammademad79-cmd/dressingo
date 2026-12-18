@@ -321,7 +321,7 @@ function initCart(){
  var wrap=box.closest?box.closest(".cart-box"):null;if(!wrap)wrap=box.parentNode;
  var extra=document.getElementById("cart-extra");
  if(!extra){extra=document.createElement("div");extra.id="cart-extra";if(wrap&&wrap.insertAdjacentElement)wrap.insertAdjacentElement("afterend",extra);else box.parentNode.appendChild(extra)}
- function headerCount(n){document.querySelectorAll(".cart-n").forEach(function(e){e.textContent="\u00a0("+n+")";e.hidden=false})}
+ function headerCount(n){document.querySelectorAll(".cart-n").forEach(function(e){e.textContent=n?String(n):"";e.hidden=!n})}
  function rowHTML(x){
   var m=x.m||{},im=(m.img||[])[0]||"",lt=lineTotal(m,x.q);
   return '<li class="cart-row" data-id="'+esc(x.id)+'">'+(im?'<img src="'+esc(im)+'" alt="" width="64" height="85" loading="lazy">':'<span class="cart-noimg"></span>')+
