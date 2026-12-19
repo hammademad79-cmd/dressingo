@@ -68,10 +68,29 @@
   /* ---------- قاموس مصطلحات Dressingo الثابتة للإنجليزية (بدل ترجمة جوجل الحرفية) ---------- */
   // كل عنصر: [نمط عربي (regex)، البديل الإنجليزي] — الأخص أولاً
   var GLOSSARY = [
-    ['(?:ال)?سيري\\s*دزينة\\s*\\(\\s*12 زوج\\s*\\)', 'series: dozen (12 pairs)'],
-    ['جوارب بامبو نسائية ورجالية', "women's & men's bamboo socks"],
+    ['(\\d+)\\s*قطع،\\s*قطعة من كل مقاس', '$1 pieces, one piece of each size'],
+    ['دزينة\\s*\\(\\s*12 زوج\\s*\\)', 'dozen (12 pairs)'],
+    ['للدزينة\\s*·\\s*12 زوج', 'per dozen · 12 pairs'],
+    ['للطقم\\s*·\\s*قطعتين', 'per set · 2 pieces'],
+    ['للطقم\\s*·\\s*(\\d+)\\s*قطع', 'per set · $1 pieces'],
+    ['سعر الطقم', 'price per set'],
+    ['سعر السيري', 'series price'],
+    ['سعر الدزينة', 'price per dozen'],
+    ['سعر القطعة', 'price per piece'],
+    ['وسيريات مكسورة نسائية ورجالية', 'and broken series for women and men'],
+    ['سيريات مكسورة نسائية ورجالية', 'broken series for women and men'],
+    ['وسيريات مكسورة', 'and broken series'],
+    ['فسيريات مكسورة', 'and broken series'],
     ['سيريات مكسورة', 'broken series'],
+    ['جوارب بامبو نسائية ورجالية', "women's & men's bamboo socks"],
+    ['نسائية ورجالية', 'for women and men'],
     ['قطعة من كل مقاس', 'one piece of each size'],
+    ['قطعة واحدة', '1 piece'],
+    ['قطعتين', '2 pieces'],
+    ['(\\d+)\\s*قطع', '$1 pieces'],
+    ['(\\d+)\\s*زوج', '$1 pairs'],
+    ['كل الأقمشة', 'all fabrics'],
+    ['(?:ال)?قماش', 'fabric'],
     ['جوارب نسائية', "women's socks"],
     ['جوارب رجالية', "men's socks"],
     ['شارك الموديل', 'share model'],
@@ -152,7 +171,10 @@
         sp.textContent = parts[i][1];
         frag.appendChild(sp);
       } else {
-        frag.appendChild(document.createTextNode(parts[i][1]));
+        var tx = parts[i][1];
+        if (i + 1 < parts.length && parts[i + 1][0]) tx = tx.replace(/ $/, '\u00a0');
+        if (i > 0 && parts[i - 1][0]) tx = tx.replace(/^ /, '\u00a0');
+        frag.appendChild(document.createTextNode(tx));
       }
     }
     if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
@@ -215,6 +237,172 @@
     try {
       var els = document.querySelectorAll('input[placeholder],textarea[placeholder]');
       for (var i = 0; i < els.length; i++) fixPlaceholder(els[i], lang);
+    } catch (e) {}
+  }
+
+  /* ---------- نصوص كاملة (فقرات طويلة) — ترجمة إنجليزية ثابتة بدل ما تتقطّع بالتنسيق ---------- */
+  var FULL_EN = {
+    'اضغط «أضف للسلة» تحت كل موديل بدك ياه، وبعدين افتح «السلة» فوق وابعت الطلب، أو ابعته عالواتساب برسالة وحدة فيها كل الأكواد. سعر القطعة وسعر السيري مكتوبين على بطاقة كل موديل، ومنرد عليك بالألوان والمقاسات المتوفرة.':
+      'Tap “Add to cart” under any model you like, then open “Cart” at the top and send the order, or send it on WhatsApp in one message with all the codes. The piece price and the series price are shown on each model card, and we’ll reply with the available colours and sizes.',
+    'الحد الأدنى: كرتونة واحدة — تقديري تقريباً من 50 إلى 80 قطعة (يزيد أو ينقص حسب القطعة — ممكن يوصل 20 لفساتين الأعراس) أو 30 كيلو. الأسعار بالدولار للقطعة أو للطقم كما هو مكتوب · قابلة للتغيير · الكميات الكبيرة لها سعر أفضل. فيك تخلط موديلات من أقسام مختلفة — وكل مجموعة إلها كرتونة لحال.':
+      'Minimum order: one carton — estimated roughly 50 to 80 pieces (more or less depending on the piece — can be as low as 20 for wedding dresses) or 30 kg. Prices are in USD per piece or per set as shown · subject to change · larger quantities get a better price. You can mix models from different sections — each group needs its own carton.'
+  };
+  var FULL_RULES = [
+    [/^موديلات المصنع (\d+) بتتجمّع بكرتونة واحدة · ما تنخلط مع مصنع تاني$/, 'Factory $1 models are packed in one carton · not mixed with another factory']
+  ];
+  function fullEn(txt) {
+    if (FULL_EN[txt]) return FULL_EN[txt];
+    for (var i = 0; i < FULL_RULES.length; i++) if (FULL_RULES[i][0].test(txt)) return txt.replace(FULL_RULES[i][0], FULL_RULES[i][1]);
+    return '';
+  }
+  var FULL_SEL = '.note,.mp-terms,.mp-gnote,.terms li,.steps li';
+  function applyFull(lang) {
+    try {
+      if (lang === 'ar') {
+        var done = document.querySelectorAll('[data-dg-full]');
+        for (var d = 0; d < done.length; d++) {
+          var de = done[d]; de.textContent = de.getAttribute('data-dg-full');
+          de.removeAttribute('data-dg-full'); de.removeAttribute('translate');
+          de.classList.remove('notranslate');
+        }
+        return;
+      }
+      if (lang !== 'en') return;
+      var els = document.querySelectorAll(FULL_SEL);
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.hasAttribute('data-dg-full')) continue;
+        var txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!/[\u0600-\u06FF]/.test(txt)) continue;
+        var en = fullEn(txt);
+        if (!en) continue;
+        el.setAttribute('data-dg-full', txt);
+        el.setAttribute('translate', 'no');
+        el.classList.add('notranslate');
+        el.textContent = en;
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- وصف الصفحة والعنوان بالإنجليزية (جوجل ما بيترجم الميتا) ---------- */
+  var PAGE_META = {
+    'index': { t: 'Dressingo Toptan | Turkish wholesale clothing from Istanbul — wholesale pyjamas, lingerie and underwear', d: 'Dressingo Toptan: Turkish wholesale clothing from Istanbul for shop owners — pyjamas, lingerie, underwear and socks at wholesale prices, supplied direct from the factory. Choose your codes and order on WhatsApp.' },
+    'women': { t: "Women's pyjamas and homewear wholesale from Türkiye | Dressingo Toptan", d: "217 women's pyjama and homewear models wholesale from Türkiye for shop owners. Winter and home pyjamas, nightgowns and maternity wear — sizes up to 4XL — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'men': { t: "Men's pyjamas and sets wholesale from Türkiye | Dressingo Toptan", d: "78 men's pyjama and set models wholesale from Türkiye for shop owners. Cotton, modal and micro-soft pyjamas and men's satin sets — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'modest': { t: "Women's sets and dresses wholesale from Türkiye | Dressingo Toptan", d: "63 women's set and dress models wholesale from Türkiye for shop owners. Two- and three-piece sets, dresses and Turkish tunics — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'sets': { t: 'Satin sleep sets and robes wholesale from Türkiye | Dressingo Toptan', d: "68 satin sleep set and robe models wholesale from Türkiye for shop owners. Two- and three-piece sleep sets and women's satin robes — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'shorts': { t: 'Satin sets wholesale from Türkiye | Dressingo Toptan', d: "176 satin set models wholesale from Türkiye for shop owners. Satin sets, nightgowns and women's satin dresses — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'lingerie': { t: 'Lingerie wholesale from Türkiye | Dressingo Toptan', d: "64 lingerie models wholesale from Türkiye for shop owners. Lingerie, garter belts and lace nightgowns — year-round models — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'women_underwear': { t: "Women's underwear wholesale from Türkiye | Dressingo Toptan", d: "220 women's underwear models wholesale from Türkiye for shop owners. Vests, bodysuits, bras, panties, shapers and women's thermals — Turkish cotton and modal — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'men_underwear': { t: "Men's underwear wholesale from Türkiye | Dressingo Toptan", d: "113 men's underwear models wholesale from Türkiye for shop owners. Boxers, slips, vests, undershirts and men's thermals — Turkish cotton and modal — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'socks': { t: 'Socks wholesale from Türkiye | Dressingo Toptan', d: "48 sock models wholesale from Türkiye for shop owners. Women's and men's bamboo and cotton socks, sold by the dozen (12 pairs) — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'kids': { t: "Kids' clothing wholesale from Türkiye | Dressingo Toptan", d: "2 kids' clothing models wholesale from Türkiye for shop owners. Kids' underwear and thermals made in Türkiye — sizes 4 to 14 years — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+    'broken_series': { t: 'Broken series wholesale from Türkiye | Dressingo Toptan', d: '138 broken series models wholesale from Türkiye for shop owners. Outlet and broken series collection for women and men at special wholesale prices — limited quantities — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul.' },
+    'shipping': { t: 'Shipping to your country from Istanbul: air, land or sea, to your freight forwarder | Dressingo Toptan', d: 'Shipping wholesale orders from Istanbul to Arab countries: we hand your goods to your freight forwarder in Istanbul, or recommend forwarders with good reviews in your country. Air, land or sea, and all times are estimates.' },
+    'cart': { t: 'Cart | Dressingo Toptan', d: 'Wholesale order cart: review the models you chose and send your order to Dressingo Toptan.' },
+    'blog_index': { t: 'Dressingo blog: a guide to importing wholesale clothing from Türkiye for shop owners', d: 'Practical articles for shop owners: how to import clothes from Türkiye, shipping from Istanbul, the series system, customs, and choosing wholesale pyjamas from Türkiye that sell in your shop.' }
+  };
+  var metaOrig = null;
+  function metaKey() {
+    var p = location.pathname.replace(/^\/dressingo\//, '').replace(/^\/+/, '');
+    p = p.replace(/index\.html$/i, '').replace(/\.html$/i, '').replace(/\/+$/, '');
+    if (/^model\//.test(p)) return 'model:' + p.split('/')[1];
+    if (p === 'blog') return 'blog_index';
+    return p || 'index';
+  }
+  function collectMeta() {
+    if (metaOrig) return metaOrig;
+    metaOrig = { title: document.title, items: [] };
+    var els = document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"],meta[name="twitter:title"],meta[name="twitter:description"],meta[property="og:locale"]');
+    for (var i = 0; i < els.length; i++) {
+      var name = els[i].getAttribute('property') || els[i].getAttribute('name') || '';
+      metaOrig.items.push({ el: els[i], key: name, content: els[i].getAttribute('content') || '' });
+    }
+    return metaOrig;
+  }
+  function applyMeta(lang) {
+    try {
+      var o = collectMeta(), tEl = document.querySelector('title'), i, it;
+      if (lang === 'ar') {
+        document.title = o.title;
+        if (tEl) { tEl.removeAttribute('translate'); tEl.classList.remove('notranslate'); }
+        for (i = 0; i < o.items.length; i++) o.items[i].el.setAttribute('content', o.items[i].content);
+        return;
+      }
+      if (lang !== 'en') return;
+      var key = metaKey(), m = PAGE_META[key], enTitle = '', enDesc = '';
+      if (m) { enTitle = m.t; enDesc = m.d; }
+      else if (key.indexOf('model:') === 0) {
+        var code = key.slice(6).toUpperCase();
+        enTitle = 'Code ' + code + ' | Dressingo Toptan';
+        enDesc = 'Code ' + code + ' wholesale from Dressingo Toptan — Turkish wholesale clothing from Istanbul. Details and price on the model page; order on WhatsApp.';
+      }
+      if (!enTitle) return;
+      if (tEl) { tEl.setAttribute('translate', 'no'); tEl.classList.add('notranslate'); }
+      document.title = enTitle;
+      for (i = 0; i < o.items.length; i++) {
+        it = o.items[i];
+        var v = it.key === 'description' ? enDesc : it.key === 'og:description' ? enDesc : it.key === 'og:title' ? enTitle : it.key === 'twitter:title' ? enTitle : it.key === 'twitter:description' ? enDesc : it.key === 'og:locale' ? 'en_US' : '';
+        if (v) it.el.setAttribute('content', v);
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- aria-label بالإنجليزية ---------- */
+  var ARIA_EN = [
+    [/^أضف للمفضلة$/, 'Add to favourites'],
+    [/^شيل من المفضلة$/, 'Remove from favourites'],
+    [/^المفضلة$/, 'Favourites'],
+    [/^سلة الطلب$/, 'Cart'],
+    [/^اطلب على واتساب$/, 'Order on WhatsApp'],
+    [/^أقسام الكتالوج$/, 'Catalogue sections'],
+    [/^Dressingo الصفحة الرئيسية$/, 'Dressingo home page'],
+    [/^تخطَّ إلى المحتوى$/, 'Skip to content'],
+    [/^صور وتفاصيل الكود (.+)$/, 'Photos and details for code $1'],
+    [/^صور أخرى$/, 'More photos'],
+    [/^صورة (\d+)$/, 'Photo $1'],
+    [/^تصفية حسب النوع$/, 'Filter by type'],
+    [/^تصفية حسب المجموعة$/, 'Filter by group'],
+    [/^تصفية حسب المقاس$/, 'Filter by size'],
+    [/^الموديلات$/, 'Models'],
+    [/^إغلاق القائمة$/, 'Close menu'],
+    [/^إغلاق$/, 'Close'],
+    [/^شيل الكود (.+)$/, 'Remove code $1'],
+    [/^سيري أقل للكود (.+)$/, 'Decrease series for code $1'],
+    [/^سيري زيادة للكود (.+)$/, 'Increase series for code $1'],
+    [/^عدد السيريات$/, 'Number of series'],
+    [/^كم سيري للكود (.+)$/, 'How many series for code $1'],
+    [/^ملاحظة للكود (.+) \(اختياري\)$/, 'Note for code $1 (optional)'],
+    [/^استرجاع آخر زيارة$/, 'Restore last visit'],
+    [/^ثبّت الموقع على شاشة التلفون$/, 'Install the site on your phone'],
+    [/^مصنع (\d+)$/, 'Factory $1']
+  ];
+  function ariaEn(v) {
+    for (var i = 0; i < ARIA_EN.length; i++) if (ARIA_EN[i][0].test(v)) return v.replace(ARIA_EN[i][0], ARIA_EN[i][1]);
+    return '';
+  }
+  function applyAria(root, lang) {
+    try {
+      var list = [];
+      if (root && root.nodeType === 1) {
+        if (root.hasAttribute && root.hasAttribute('aria-label')) list.push(root);
+        list = list.concat(root.querySelectorAll('[aria-label]'));
+      } else if (!root || root === document) {
+        list = document.querySelectorAll('[aria-label]');
+      }
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i], cur = el.getAttribute('aria-label') || '';
+        if (lang === 'ar') {
+          var o = el.getAttribute('data-dg-al');
+          if (o != null) { el.setAttribute('aria-label', o); el.removeAttribute('data-dg-al'); }
+          continue;
+        }
+        if (lang !== 'en') continue;
+        if (el.hasAttribute('data-dg-al')) continue;
+        if (!/[\u0600-\u06FF]/.test(cur)) continue;
+        var en = ariaEn(cur);
+        if (en) { el.setAttribute('data-dg-al', cur); el.setAttribute('aria-label', en); }
+      }
     } catch (e) {}
   }
 
@@ -334,11 +522,17 @@
       }
       unwrapGloss();
       applyPlaceholders('ar');
+      applyFull('ar');
+      applyMeta('ar');
+      applyAria(null, 'ar');
       return;
     }
     if (lang === 'en') {
       applyPlaceholders('en');
+      applyMeta('en');
+      applyFull('en');
       glossify(document.body);
+      applyAria(null, 'en');
     } else {
       unwrapGloss();
     }
@@ -492,6 +686,7 @@
         sel.value = desired;
         sel.dispatchEvent(new Event('change'));
       }
+      if (desired === 'en') { applyMeta('en'); applyFull('en'); applyAria(null, 'en'); }
     }, wait);
   }
   function watchDynamic() {
@@ -503,7 +698,10 @@
       for (var i = 0; i < muts.length; i++) {
         var m = muts[i];
         if (m.type === 'attributes') {
-          if (en) fixPlaceholder(m.target, 'en');
+          if (en) {
+            if (m.attributeName === 'aria-label' || m.attributeName === 'placeholder') fixPlaceholder(m.target, 'en');
+            if (m.attributeName === 'aria-label') applyAria(m.target.parentNode || m.target, 'en');
+          }
           continue;
         }
         if (m.type === 'characterData') {
@@ -528,12 +726,13 @@
               if (en && !isSkipped(nd)) glossify(nd);
               arabic = true;
             }
+            if (en) { applyFull('en'); applyAria(nd, 'en'); }
           }
         }
       }
       if (arabic) scheduleRetranslate(900);
     });
-    gmo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder'] });
+    gmo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label'] });
     window.__dgGlossMo = gmo;
   }
 
@@ -548,6 +747,10 @@
       if (ck && ck !== 'ar') lang = ck;
       apply(lang);
       watchDynamic();
+      if (lang === 'en') {
+        setTimeout(function () { if (desired === 'en') { applyMeta('en'); applyFull('en'); applyAria(null, 'en'); } }, 1500);
+        setTimeout(function () { if (desired === 'en') { applyMeta('en'); applyFull('en'); applyAria(null, 'en'); } }, 4000);
+      }
     });
   }
 

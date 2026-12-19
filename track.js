@@ -95,7 +95,7 @@ window.addEventListener("pagehide",function(){ if(visStart){base+=(Date.now()-vi
 var cs=document.currentScript, base=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/dressingo/';
 if(window.__dgLangLoaded||document.getElementById('dgLang'))return;
 window.__dgLangLoaded=1;
-var s=document.createElement('script');s.src=base+'lang.js?v=2';s.async=true;
+var s=document.createElement('script');s.src=base+'lang.js?v=3';s.async=true;
 (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
 
@@ -185,7 +185,7 @@ function tagModel(){
  var h=document.querySelector("#model-page h1.mp-h,#mp-body h1.mp-h");if(!h||h.querySelector(".gtag"))return;
  var sp=h.querySelector('span[dir="ltr"]');if(!sp)return;
  var k=gKey((sp.textContent||"").trim(),"");var el=document.createElement("span");el.className="gtag";el.setAttribute("data-g",k);el.textContent=label(k);
- sp.parentNode.insertBefore(el,sp.nextSibling);
+ sp.parentNode.insertBefore(document.createTextNode(" "),sp.nextSibling);sp.parentNode.insertBefore(el,sp.nextSibling);
 }
 function modelCartonHTML(m){
  var k=gKey(m.c,m.id),L=letter(k);if(L==="—")return "";
@@ -213,9 +213,10 @@ function enhanceModel(){
  var code=el?String(el.getAttribute("data-code")||el.textContent||"").trim():"";if(!code)return;
  var m=BYCODE[code.toUpperCase()];if(!m)return;
  tagModel();fixBadge(m);
- var gEl=page.querySelector(".mp-g");if(gEl&&m.g){var ct=(CATS[m.cat]||{}).title||"";gEl.textContent=m.g+(ct&&ct!==m.g?" · "+ct:"")}
+ var gEl=page.querySelector(".mp-g");if(gEl&&m.g&&!gEl.__dgSet){gEl.__dgSet=1;var ct=(CATS[m.cat]||{}).title||"";gEl.textContent=m.g+(ct&&ct!==m.g?" · "+ct:"")}
  var dl=page.querySelector(".mp-dl");
- if(dl){
+ if(dl&&!dl.getAttribute("data-dg")){
+  dl.setAttribute("data-dg","1");
   var hasSizes=false,hasSeri=false;
   Array.prototype.forEach.call(dl.querySelectorAll("div"),function(d){var dt=d.querySelector("dt"),dd=d.querySelector("dd");if(!dt||!dd)return;var k=dt.textContent.trim();
    if(k==="المقاسات"){hasSizes=true;if(m.sizes&&/اسأل على واتساب/.test(dd.textContent)){dd.textContent=m.sizes;dd.setAttribute("dir","ltr")}}
@@ -224,7 +225,7 @@ function enhanceModel(){
   if(!hasSizes&&m.sizes){var d1=document.createElement("div");d1.innerHTML='<dt>المقاسات</dt><dd dir="ltr"></dd>';d1.querySelector("dd").textContent=m.sizes;dl.insertBefore(d1,dl.firstChild)}
   if(!hasSeri&&units(m)>1){var d2=document.createElement("div");d2.innerHTML='<dt>السيري</dt><dd></dd>';d2.querySelector("dd").textContent=seriLine(m);dl.appendChild(d2)}
  }
- var t=page.querySelector(".mp-terms");if(t)t.textContent=TERMS;
+ var t=page.querySelector(".mp-terms");if(t&&!t.__dgTerms){t.__dgTerms=1;if(t.textContent.replace(/\s+/g," ").trim()!==TERMS)t.textContent=TERMS}
  if(!page.querySelector(".mp-price")){var pr=document.createElement("div");pr.innerHTML=priceHTML(m);var gEl2=page.querySelector(".mp-g");var anchor=(gEl2&&gEl2.parentNode)?gEl2:(dl||page.querySelector(".mp-act"));anchor.parentNode.insertBefore(pr.firstElementChild,anchor.nextSibling)}
  if(!page.querySelector(".mp-carton")){var ch=modelCartonHTML(m);if(ch){var cw=document.createElement("div");cw.innerHTML=ch;var ct2=page.querySelector(".mp-terms");if(ct2&&ct2.parentNode)ct2.parentNode.insertBefore(cw.firstElementChild,ct2.nextSibling)}}
  if(!page.querySelector(".mp-gnote")){var L=letter(gKey(m.c,m.id));if(L!=="—"){var gn=document.createElement("p");gn.className="mp-gnote";gn.textContent="موديلات المصنع "+gnum(gKey(m.c,m.id))+" بتتجمّع بكرتونة واحدة · ما تنخلط مع مصنع تاني";var ct3=page.querySelector(".mp-terms");if(ct3&&ct3.parentNode)ct3.parentNode.insertBefore(gn,ct3.nextSibling)}}
