@@ -392,7 +392,7 @@ function restoreBar(items,opts){
  }else{
   inn.innerHTML='<div class="dg-rest-info"><span class="dg-rest-rt">'+esc(T("سلتك من آخر زيارة","Your cart from last visit"))+'</span><span class="dg-rest-c">'+codesChips(items)+'</span></div>'+
    '<button type="button" class="btn-dark dg-rest-go">'+esc(T("رجّع السلة","Restore cart"))+'</button>'+
-   '<button type="button" class="dg-x" aria-label="'+esc(T("إغلاق","Close"))号码+'">'+XSVG+'</button>';
+   '<button type="button" class="dg-x" aria-label="'+esc(T("إغلاق","Close"))+'">'+XSVG+'</button>';
   inn.querySelector(".dg-rest-go").addEventListener("click",function(){
    var a=cart();
    items.forEach(function(x){if(!a.some(function(y){return y.id===x.id}))a.push({id:x.id,q:Math.max(1,parseInt(x.q,10)||1),c:x.c||"",k:x.k||"",n:x.n||""})});
@@ -467,7 +467,7 @@ function initExit(){
   var desc=useCart?T("جهّزنا رسالة فيها موديلات سلتك — بضغطة بتفتح واتساب وبتنبعت جاهزة.","We prepared a message with your cart items — one tap opens WhatsApp with it ready to send."):T("جهّزنا رسالة فيها الموديلات اللي وقّفت عندها — بضغطة بتفتح واتساب.","We prepared a message with the items you stopped at — one tap opens WhatsApp with it ready.");
   var ov=document.createElement("div");ov.id="dgExit";ov.className="dg-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-labelledby","dgExitH");
   ov.innerHTML='<div class="dg-pop">'+
-   '<button type="button" class="dg-close" aria-label="'+esc(T("إغلاق","Close"))号码+'">'+XSVG+'</button>'+
+   '<button type="button" class="dg-close" aria-label="'+esc(T("إغلاق","Close"))+'">'+XSVG+'</button>'+
    '<h2 id="dgExitH">'+esc(title)+'</h2>'+
    '<p>'+esc(desc)+'</p>'+
    '<ul class="dg-plist">'+rows+'</ul>'+
