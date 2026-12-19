@@ -1,4 +1,4 @@
-name: Dressingo EN QA fixes
+name: Dressingo EN QA fixes 2
 on:
   push:
     paths:
@@ -12,6 +12,311 @@ jobs:
       - uses: actions/checkout@v4
       - name: Apply EN QA fixes
         run: |
-          python3 - <<'PYEOF'
-          import base64, gzip, io
-          b = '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 R+37VLKu3Pf gYzjm CexzXqrH7q9hwf6pXNnLXxWe0lrQFrae jRvH1Wg3PoI5Aj5jgmkIebxbFOk63RmmyPxqZa9blvr1hdJr8Hzj/0Ec4xmFE9IKvxI1woIL4u4JeFI9ujeku lpqihJLuhOsdpIsZAX5vsYx6xDw/rHln9Yix3l/Zg4wrhHcVfdq8k3FvWqxbV2hzI/r iWL Y6dvNYjH8qB9iqNEzVIkFulotmWmMjzz++1PFR6vUHluTu4Tdb8LFjND88ZYwxC+epwVzKoDkDPPc0Ne7pI7NGJydqtJ6nReJIKlb6zr7s6ePb1mq0T+xhPsB+5ZwWaWBDCc5uv72ewHABYuuIbh/sQwDJrvJs07BIfc5YnfzgYj0qUG1KevN2Pn8SUyMFyT0c1L/WyPKufeYecJYULkX8s6ByO1RrVpJ1a5us6qNfwaE+C5Qs8l6E9ook8egppP7uXqMmMV1mqB3dYDVhvmqzVYPtg0Euek40YzWzPKeQJw9uJnOigBmxP17fVpJFePvhatWLjnZGqv0rmYOQXyxaT28GeCpvvxH7KcQ0R1c1H/Krw/TiZzgJZvcrm1L7boVyivbdjuYe1W2EeQ3d2ztXGrV+ZL1EXVfFO1KLxPbKgaCH/XFGdEdvXqp7JX5Jy5vtFtK/lnN0DS9QYwbce72nh/3M1Wum9r7N7Sudqnr6xVqwS2gbDpwvNlZzvqOWawMd+ay0Xkz/VcpGeNE/SfBvuVZ3cizignesb8fVM+wN9o72z20Vqj+sbai ranYR2Vs/tFLTfXGH26vM8vxGy/ziT5heeGornkz8S6u3pjO3KOnvNGN9uHWGOtzY3xZvboJ/4q+O/lGNYxTLYvHLd/8v0z2JsPGVpdBRnPm+vSNSl/bvLFdY7y9vMhk1uoyU2197vWKX BlvfkM3Ld3iy68X1xn1KvMz+yonf3DF1uD99ov6Bc85X/jt/bLF5pVvMl0Sr3HjDZfuQZN7S1U3XbNN3OHaH+bCf97XqrmjbpYjF1og+0Yl8ZcX83Grn+jL8eqP+6Pt36HlrRQl773m/3lt+yXq6tf375xxxuMcxkPRKvwt3iUaPjr7+7bN+H7uKH9nLm0QWo28++87QwWZfpW5qevor709stvwpc rPqK/vVmOF46qjy/fZ/7t/XXm4vffV4KgChdXr8zwHxkhOeS7s0P+V+brQ34zm/wtcQcq4nljqBxx23YzHiZwNZKBe8HlFk+PFtYZMPM6k2XqkrtBB9a3Mmi13rcf+sX3xW69yHUno42f58txxhzPy5CsvwzeqK5uzZf02SSQuXJ13567ifeXvj0bz1d+27vK/HER0RV2CklD6/AJbOU5c4GFOkF77KsXGXfus1a/MLakSedd oJkwh58z0S+ jNubDBvl8iqzsZdM8fZqx9480hgWlj9eepcX6pJxnr/nX5UlJfv2Pux9ZeU4p57TWk49Ly5t9dJFJzDhNAWRHCNWsW4ZtD0UI4TI1v76MsduYhJmtPZzsFcmbW4EV19dd2qQxPqOn3N+fNOkZ/nCep9jxNg9ywgoQf4m0175KmnkZw3d1+NlRvX9pa2t/HFGW5LKJBnGTXd24weLcebTJ6h03BouOvNHRGPUcuxeZZ7tbYI71Fldmm M/IjzZRZ+7yHhW48TDPzmvL7+ZgNA1vD0m5OTLaMB4mI46i0YGj985qjZ2LjL/8z+Zk20W+5VdfMNSv3f+q4TUo1Fv4DihHeTUOHlfn+zPUw8TTD98+WfCT0ZqNZszDXlNqz7ckscZG/BNxtj7Za/p7+NVpJUqYsP738jJfxCEd+zfSuXL+xsI1r90Dfy79csgFUum5V5cXB3o217UFFX+YXu9qY14YKAzmsZWhV+/HnZTl6pm6xR1linlC3mW+HGojT9A+Slf+AsrON39cCWnWv15Xg+ZzRx5pqTLMSL9Oj3MOY0hdXhNZT7eZOaRA3q2HX+85BoSm0WFPfwF4Ctpcl+O3R7veWKur411nbK4L28j0u5uMp5ujY2VM+6OfbhEzwGeo Central6 X/hbHmnaNl9AtIdRxW6+9sXKzV5wUDTsCS7GXYyOgXP TesQA5fNx7WUI7Lgmz8L4u+H FQlbhCqYh/XmY3q+1GQOvzK5Ici+mbJ0x2PBM3aEs5CvZWpRSQ7iWj3KrKtYlfhnPtlni sUE0dr2lS4Aaye+6SjJIii4RH+csa+74y9o7RwSQlHHumb4lP94Cqz2z885Hm6Q5o/hx1PMQ+6pnl3Slh+HwPDy5i4XhIXf/7uE8Mz+cE4evX/nIzb4RSZJzyLCXksnuwWe+zxuuMxxXiHf8iNdCmeMt/vfDDRDJ7e8AR4wXKlw3m00M1xzcvu vAz6Y2cs eLn59ub2eKd4bzl6mI/XxpOFYR3wXTjL/X76af/mE4Nonaxck2Xb41VV98Z5lurq5ZecN67+X767ZYN9JFi i0V/wzng y3LPg1+LpDmJcHDDM5mSy1uuR0613jqI2T1bc2xS bWOJ/FU8sUMr457Lx17m3l6dTXiX6UusDKW5Z/kPJzBzQLTwXr/yk4H50/8h2+79mpTht42DCXo3/33fhtmlZL9P/JH58SjKWyWn2Oe1vv/u/Pzevafk3kG1s8uqfnziRJwj7c4SM6ApX5cyrMJ9OK6LJ14Cmv300 uTGrfqCOun+o5ELf7A7OYE+2fN7Yv/qj8QOcCIe+3Eds4R5dxVh2rffjLfVPtB3z8+RSf77+ pN58eraaBXnS9eHAr3S8Prd qbgLCjjkPWKPcZ3w99/C2sWvYhK6DvbpYk8vrFQiDhvnu3QgpXNDgWpCNVO2zJ/Go9 fX BiNlhI pEFX17cPM+uJTk4PT8afzD99cGQuQvwvXyZCDvX7xZ LG3CAwwkINXfv/j+AjehZWzMAAA'
+          cat > /tmp/apply2.py <<'PYEOF'
+          import io, os, sys
+          ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+          def rd(p): return io.open(os.path.join(ROOT,p), encoding='utf-8').read()
+          def wr(p,s): io.open(os.path.join(ROOT,p),'w',encoding='utf-8').write(s)
+
+          GLOSS = r'''  var GLOSSARY = [
+              ['(\\d+)\\s*قطع،\\s*قطعة من كل مقاس', '$1 pieces, one piece of each size'],
+              ['دزينة\\s*\\(\\s*12 زوج\\s*\\)', 'dozen (12 pairs)'],
+              ['للدزينة\\s*·\\s*12 زوج', 'per dozen · 12 pairs'],
+              ['للطقم\\s*·\\s*قطعتين', 'per set · 2 pieces'],
+              ['للطقم\\s*·\\s*(\\d+)\\s*قطع', 'per set · $1 pieces'],
+              ['سعر الطقم', 'price per set'],
+              ['سعر السيري', 'series price'],
+              ['سعر الدزينة', 'price per dozen'],
+              ['سعر القطعة', 'price per piece'],
+              ['وسيريات مكسورة نسائية ورجالية', 'and broken series for women and men'],
+              ['سيريات مكسورة نسائية ورجالية', 'broken series for women and men'],
+              ['وسيريات مكسورة', 'and broken series'],
+              ['فسيريات مكسورة', 'and broken series'],
+              ['سيريات مكسورة', 'broken series'],
+              ['جوارب بامبو نسائية ورجالية', "women's & men's bamboo socks"],
+              ['نسائية ورجالية', 'for women and men'],
+              ['قطعة من كل مقاس', 'one piece of each size'],
+              ['قطعة واحدة', '1 piece'],
+              ['قطعتين', '2 pieces'],
+              ['(\\d+)\\s*قطع', '$1 pieces'],
+              ['(\\d+)\\s*زوج', '$1 pairs'],
+              ['كل الأقمشة', 'all fabrics'],
+              ['(?:ال)?قماش', 'fabric'],
+              ['جوارب نسائية', "women's socks"],
+              ['جوارب رجالية', "men's socks"],
+              ['شارك الموديل', 'share model'],
+              ['أضف للسلة', 'add to cart'],
+              ['(?:ال)?مصنع\\s*([1-8])', 'factory $1'],
+              ['(?:ال|لل|بال|وال|فال|كال)?سيري(?:ات)?', 'series'],
+              ['(?:ال|لل|بال|وال|فال|كال)?كرتون(?:ة|ات)|(?:ال)?كراتين', 'carton'],
+              ['للطقم|بالطقم|والطقم|فالطقم', 'per set'],
+              ['للقطعة|بالقطعة|والقطعة|فالقطعة', 'per piece'],
+              ['للدزينة|بالدزينة|والدزينة', 'per dozen'],
+              ['(?:ال)?دزينة', 'dozen'],
+              ['الكل', 'all'],
+              ['بحث', 'search'],
+              ['(?:ال)?جوارب', 'socks'],
+              ['سلة الطلب|(?:ال)?سلة', 'cart'],
+              ['(?:ال)?مقاسات', 'sizes']
+            ];'''
+          ADD = r'''  /* ---------- نصوص كاملة (فقرات طويلة) — ترجمة إنجليزية ثابتة بدل ما تتقطّع بالتنسيق ---------- */
+            var FULL_EN = {
+              'اضغط «أضف للسلة» تحت كل موديل بدك ياه، وبعدين افتح «السلة» فوق وابعت الطلب، أو ابعته عالواتساب برسالة وحدة فيها كل الأكواد. سعر القطعة وسعر السيري مكتوبين على بطاقة كل موديل، ومنرد عليك بالألوان والمقاسات المتوفرة.':
+                'Tap “Add to cart” under any model you like, then open “Cart” at the top and send the order, or send it on WhatsApp in one message with all the codes. The piece price and the series price are shown on each model card, and we’ll reply with the available colours and sizes.',
+              'الحد الأدنى: كرتونة واحدة — تقديري تقريباً من 50 إلى 80 قطعة (يزيد أو ينقص حسب القطعة — ممكن يوصل 20 لفساتين الأعراس) أو 30 كيلو. الأسعار بالدولار للقطعة أو للطقم كما هو مكتوب · قابلة للتغيير · الكميات الكبيرة لها سعر أفضل. فيك تخلط موديلات من أقسام مختلفة — وكل مجموعة إلها كرتونة لحال.':
+                'Minimum order: one carton — estimated roughly 50 to 80 pieces (more or less depending on the piece — can be as low as 20 for wedding dresses) or 30 kg. Prices are in USD per piece or per set as shown · subject to change · larger quantities get a better price. You can mix models from different sections — each group needs its own carton.'
+            };
+            var FULL_RULES = [
+              [/^موديلات المصنع (\d+) بتتجمّع بكرتونة واحدة · ما تنخلط مع مصنع تاني$/, 'Factory $1 models are packed in one carton · not mixed with another factory']
+            ];
+            function fullEn(txt) {
+              if (FULL_EN[txt]) return FULL_EN[txt];
+              for (var i = 0; i < FULL_RULES.length; i++) if (FULL_RULES[i][0].test(txt)) return txt.replace(FULL_RULES[i][0], FULL_RULES[i][1]);
+              return '';
+            }
+            var FULL_SEL = '.note,.mp-terms,.mp-gnote,.terms li,.steps li';
+            function applyFull(lang) {
+              try {
+                if (lang === 'ar') {
+                  var done = document.querySelectorAll('[data-dg-full]');
+                  for (var d = 0; d < done.length; d++) {
+                    var de = done[d]; de.textContent = de.getAttribute('data-dg-full');
+                    de.removeAttribute('data-dg-full'); de.removeAttribute('translate');
+                    de.classList.remove('notranslate');
+                  }
+                  return;
+                }
+                if (lang !== 'en') return;
+                var els = document.querySelectorAll(FULL_SEL);
+                for (var i = 0; i < els.length; i++) {
+                  var el = els[i];
+                  if (el.hasAttribute('data-dg-full')) continue;
+                  var txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                  if (!/[\u0600-\u06FF]/.test(txt)) continue;
+                  var en = fullEn(txt);
+                  if (!en) continue;
+                  el.setAttribute('data-dg-full', txt);
+                  el.setAttribute('translate', 'no');
+                  el.classList.add('notranslate');
+                  el.textContent = en;
+                }
+              } catch (e) {}
+            }
+
+            /* ---------- وصف الصفحة والعنوان بالإنجليزية (جوجل ما بيترجم الميتا) ---------- */
+            var PAGE_META = {
+              'index': { t: 'Dressingo Toptan | Turkish wholesale clothing from Istanbul — wholesale pyjamas, lingerie and underwear', d: 'Dressingo Toptan: Turkish wholesale clothing from Istanbul for shop owners — pyjamas, lingerie, underwear and socks at wholesale prices, supplied direct from the factory. Choose your codes and order on WhatsApp.' },
+              'women': { t: "Women's pyjamas and homewear wholesale from Türkiye | Dressingo Toptan", d: "217 women's pyjama and homewear models wholesale from Türkiye for shop owners. Winter and home pyjamas, nightgowns and maternity wear — sizes up to 4XL — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'men': { t: "Men's pyjamas and sets wholesale from Türkiye | Dressingo Toptan", d: "78 men's pyjama and set models wholesale from Türkiye for shop owners. Cotton, modal and micro-soft pyjamas and men's satin sets — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'modest': { t: "Women's sets and dresses wholesale from Türkiye | Dressingo Toptan", d: "63 women's set and dress models wholesale from Türkiye for shop owners. Two- and three-piece sets, dresses and Turkish tunics — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'sets': { t: 'Satin sleep sets and robes wholesale from Türkiye | Dressingo Toptan', d: "68 satin sleep set and robe models wholesale from Türkiye for shop owners. Two- and three-piece sleep sets and women's satin robes — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'shorts': { t: 'Satin sets wholesale from Türkiye | Dressingo Toptan', d: "176 satin set models wholesale from Türkiye for shop owners. Satin sets, nightgowns and women's satin dresses — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'lingerie': { t: 'Lingerie wholesale from Türkiye | Dressingo Toptan', d: "64 lingerie models wholesale from Türkiye for shop owners. Lingerie, garter belts and lace nightgowns — year-round models — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'women_underwear': { t: "Women's underwear wholesale from Türkiye | Dressingo Toptan", d: "220 women's underwear models wholesale from Türkiye for shop owners. Vests, bodysuits, bras, panties, shapers and women's thermals — Turkish cotton and modal — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'men_underwear': { t: "Men's underwear wholesale from Türkiye | Dressingo Toptan", d: "113 men's underwear models wholesale from Türkiye for shop owners. Boxers, slips, vests, undershirts and men's thermals — Turkish cotton and modal — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'socks': { t: 'Socks wholesale from Türkiye | Dressingo Toptan', d: "48 sock models wholesale from Türkiye for shop owners. Women's and men's bamboo and cotton socks, sold by the dozen (12 pairs) — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'kids': { t: "Kids' clothing wholesale from Türkiye | Dressingo Toptan", d: "2 kids' clothing models wholesale from Türkiye for shop owners. Kids' underwear and thermals made in Türkiye — sizes 4 to 14 years — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul." },
+              'broken_series': { t: 'Broken series wholesale from Türkiye | Dressingo Toptan', d: '138 broken series models wholesale from Türkiye for shop owners. Outlet and broken series collection for women and men at special wholesale prices — limited quantities — choose your codes and send them on WhatsApp. Dressingo Toptan — Turkish wholesale clothing from Istanbul.' },
+              'shipping': { t: 'Shipping to your country from Istanbul: air, land or sea, to your freight forwarder | Dressingo Toptan', d: 'Shipping wholesale orders from Istanbul to Arab countries: we hand your goods to your freight forwarder in Istanbul, or recommend forwarders with good reviews in your country. Air, land or sea, and all times are estimates.' },
+              'cart': { t: 'Cart | Dressingo Toptan', d: 'Wholesale order cart: review the models you chose and send your order to Dressingo Toptan.' },
+              'blog_index': { t: 'Dressingo blog: a guide to importing wholesale clothing from Türkiye for shop owners', d: 'Practical articles for shop owners: how to import clothes from Türkiye, shipping from Istanbul, the series system, customs, and choosing wholesale pyjamas from Türkiye that sell in your shop.' }
+            };
+            var metaOrig = null;
+            function metaKey() {
+              var p = location.pathname.replace(/^\/dressingo\//, '').replace(/^\/+/, '');
+              p = p.replace(/index\.html$/i, '').replace(/\.html$/i, '').replace(/\/+$/, '');
+              if (/^model\//.test(p)) return 'model:' + p.split('/')[1];
+              if (p === 'blog') return 'blog_index';
+              return p || 'index';
+            }
+            function collectMeta() {
+              if (metaOrig) return metaOrig;
+              metaOrig = { title: document.title, items: [] };
+              var els = document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"],meta[name="twitter:title"],meta[name="twitter:description"],meta[property="og:locale"]');
+              for (var i = 0; i < els.length; i++) {
+                var name = els[i].getAttribute('property') || els[i].getAttribute('name') || '';
+                metaOrig.items.push({ el: els[i], key: name, content: els[i].getAttribute('content') || '' });
+              }
+              return metaOrig;
+            }
+            function applyMeta(lang) {
+              try {
+                var o = collectMeta(), tEl = document.querySelector('title'), i, it;
+                if (lang === 'ar') {
+                  document.title = o.title;
+                  if (tEl) { tEl.removeAttribute('translate'); tEl.classList.remove('notranslate'); }
+                  for (i = 0; i < o.items.length; i++) o.items[i].el.setAttribute('content', o.items[i].content);
+                  return;
+                }
+                if (lang !== 'en') return;
+                var key = metaKey(), m = PAGE_META[key], enTitle = '', enDesc = '';
+                if (m) { enTitle = m.t; enDesc = m.d; }
+                else if (key.indexOf('model:') === 0) {
+                  var code = key.slice(6).toUpperCase();
+                  enTitle = 'Code ' + code + ' | Dressingo Toptan';
+                  enDesc = 'Code ' + code + ' wholesale from Dressingo Toptan — Turkish wholesale clothing from Istanbul. Details and price on the model page; order on WhatsApp.';
+                }
+                if (!enTitle) return;
+                if (tEl) { tEl.setAttribute('translate', 'no'); tEl.classList.add('notranslate'); }
+                document.title = enTitle;
+                for (i = 0; i < o.items.length; i++) {
+                  it = o.items[i];
+                  var v = it.key === 'description' ? enDesc : it.key === 'og:description' ? enDesc : it.key === 'og:title' ? enTitle : it.key === 'twitter:title' ? enTitle : it.key === 'twitter:description' ? enDesc : it.key === 'og:locale' ? 'en_US' : '';
+                  if (v) it.el.setAttribute('content', v);
+                }
+              } catch (e) {}
+            }
+
+            /* ---------- aria-label بالإنجليزية ---------- */
+            var ARIA_EN = [
+              [/^أضف للمفضلة$/, 'Add to favourites'],
+              [/^شيل من المفضلة$/, 'Remove from favourites'],
+              [/^المفضلة$/, 'Favourites'],
+              [/^سلة الطلب$/, 'Cart'],
+              [/^اطلب على واتساب$/, 'Order on WhatsApp'],
+              [/^أقسام الكتالوج$/, 'Catalogue sections'],
+              [/^Dressingo الصفحة الرئيسية$/, 'Dressingo home page'],
+              [/^تخطَّ إلى المحتوى$/, 'Skip to content'],
+              [/^صور وتفاصيل الكود (.+)$/, 'Photos and details for code $1'],
+              [/^صور أخرى$/, 'More photos'],
+              [/^صورة (\d+)$/, 'Photo $1'],
+              [/^تصفية حسب النوع$/, 'Filter by type'],
+              [/^تصفية حسب المجموعة$/, 'Filter by group'],
+              [/^تصفية حسب المقاس$/, 'Filter by size'],
+              [/^الموديلات$/, 'Models'],
+              [/^إغلاق القائمة$/, 'Close menu'],
+              [/^إغلاق$/, 'Close'],
+              [/^شيل الكود (.+)$/, 'Remove code $1'],
+              [/^سيري أقل للكود (.+)$/, 'Decrease series for code $1'],
+              [/^سيري زيادة للكود (.+)$/, 'Increase series for code $1'],
+              [/^عدد السيريات$/, 'Number of series'],
+              [/^كم سيري للكود (.+)$/, 'How many series for code $1'],
+              [/^ملاحظة للكود (.+) \(اختياري\)$/, 'Note for code $1 (optional)'],
+              [/^استرجاع آخر زيارة$/, 'Restore last visit'],
+              [/^ثبّت الموقع على شاشة التلفون$/, 'Install the site on your phone'],
+              [/^مصنع (\d+)$/, 'Factory $1']
+            ];
+            function ariaEn(v) {
+              for (var i = 0; i < ARIA_EN.length; i++) if (ARIA_EN[i][0].test(v)) return v.replace(ARIA_EN[i][0], ARIA_EN[i][1]);
+              return '';
+            }
+            function applyAria(root, lang) {
+              try {
+                var list = [];
+                if (root && root.nodeType === 1) {
+                  if (root.hasAttribute && root.hasAttribute('aria-label')) list.push(root);
+                  list = list.concat(root.querySelectorAll('[aria-label]'));
+                } else if (!root || root === document) {
+                  list = document.querySelectorAll('[aria-label]');
+                }
+                for (var i = 0; i < list.length; i++) {
+                  var el = list[i], cur = el.getAttribute('aria-label') || '';
+                  if (lang === 'ar') {
+                    var o = el.getAttribute('data-dg-al');
+                    if (o != null) { el.setAttribute('aria-label', o); el.removeAttribute('data-dg-al'); }
+                    continue;
+                  }
+                  if (lang !== 'en') continue;
+                  if (el.hasAttribute('data-dg-al')) continue;
+                  if (!/[\u0600-\u06FF]/.test(cur)) continue;
+                  var en = ariaEn(cur);
+                  if (en) { el.setAttribute('data-dg-al', cur); el.setAttribute('aria-label', en); }
+                }
+              } catch (e) {}
+            }
+
+          '''
+
+          s = rd('lang.js')
+          a = s.index('  var GLOSSARY = [')
+          b = s.index('  ];', a) + len('  ];')
+          s = s[:a] + GLOSS + s[b:]
+
+          old = "        frag.appendChild(document.createTextNode(parts[i][1]));"
+          new = "        var tx = parts[i][1];\n        if (i + 1 < parts.length && parts[i + 1][0]) tx = tx.replace(/ $/, '\\u00a0');\n        if (i > 0 && parts[i - 1][0]) tx = tx.replace(/^ /, '\\u00a0');\n        frag.appendChild(document.createTextNode(tx));"
+          assert old in s, 'nb span'
+          s = s.replace(old, new, 1)
+
+          anchor = '  function geoCountry(timeoutMs) {'
+          assert anchor in s, 'geo anchor'
+          if 'applyMeta' not in s:
+              s = s.replace(anchor, ADD + anchor, 1)
+
+          o = "      applyPlaceholders('ar');\n      return;"
+          n = "      applyPlaceholders('ar');\n      applyFull('ar');\n      applyMeta('ar');\n      applyAria(null, 'ar');\n      return;"
+          assert o in s, 'apply ar'
+          s = s.replace(o, n, 1)
+          o = "      applyPlaceholders('en');\n      glossify(document.body);"
+          n = "      applyPlaceholders('en');\n      applyMeta('en');\n      applyFull('en');\n      glossify(document.body);\n      applyAria(null, 'en');"
+          assert o in s, 'apply en'
+          s = s.replace(o, n, 1)
+
+          o = "        if (m.type === 'attributes') {\n          if (en) fixPlaceholder(m.target, 'en');\n          continue;\n        }"
+          n = "        if (m.type === 'attributes') {\n          if (en) {\n            if (m.attributeName === 'aria-label' || m.attributeName === 'placeholder') fixPlaceholder(m.target, 'en');\n            if (m.attributeName === 'aria-label') applyAria(m.target.parentNode || m.target, 'en');\n          }\n          continue;\n        }"
+          assert o in s, 'mo attr'
+          s = s.replace(o, n, 1)
+
+          o = "            if (/[\\u0600-\\u06FF]/.test(nd.textContent || '')) {\n              if (en && !isSkipped(nd)) glossify(nd);\n              arabic = true;\n            }\n          }"
+          n = "            if (/[\\u0600-\\u06FF]/.test(nd.textContent || '')) {\n              if (en && !isSkipped(nd)) glossify(nd);\n              arabic = true;\n            }\n            if (en) { applyFull('en'); applyAria(nd, 'en'); }\n          }"
+          assert o in s, 'mo added'
+          s = s.replace(o, n, 1)
+
+          o = "attributeFilter: ['placeholder']"
+          assert o in s, 'filter'
+          s = s.replace(o, "attributeFilter: ['placeholder', 'aria-label']", 1)
+
+          o = "        sel.value = desired;\n        sel.dispatchEvent(new Event('change'));\n      }\n    }, wait);"
+          n = "        sel.value = desired;\n        sel.dispatchEvent(new Event('change'));\n      }\n      if (desired === 'en') { applyMeta('en'); applyFull('en'); applyAria(null, 'en'); }\n    }, wait);"
+          assert o in s, 'sched'
+          s = s.replace(o, n, 1)
+
+          o = "      apply(lang);\n      watchDynamic();"
+          n = "      apply(lang);\n      watchDynamic();\n      if (lang === 'en') {\n        setTimeout(function () { if (desired === 'en') { applyMeta('en'); applyFull('en'); applyAria(null, 'en'); } }, 1500);\n        setTimeout(function () { if (desired === 'en') { applyMeta('en'); applyFull('en'); applyAria(null, 'en'); } }, 4000);\n      }"
+          assert o in s, 'boot'
+          s = s.replace(o, n, 1)
+          wr('lang.js', s)
+
+          t = rd('track.js')
+          o = ' var dl=page.querySelector(".mp-dl");\n if(dl){\n'
+          n = ' var dl=page.querySelector(".mp-dl");\n if(dl&&!dl.getAttribute("data-dg")){\n  dl.setAttribute("data-dg","1");\n'
+          assert o in t, 'dl'
+          t = t.replace(o, n, 1)
+          o = ' sp.parentNode.insertBefore(el,sp.nextSibling);'
+          assert o in t, 'tag'
+          t = t.replace(o, ' sp.parentNode.insertBefore(document.createTextNode(" "),sp.nextSibling);sp.parentNode.insertBefore(el,sp.nextSibling);', 1)
+          o = ' var t=page.querySelector(".mp-terms");if(t)t.textContent=TERMS;'
+          n = ' var t=page.querySelector(".mp-terms");if(t&&!t.__dgTerms){t.__dgTerms=1;if(t.textContent.replace(/\\s+/g," ").trim()!==TERMS)t.textContent=TERMS}'
+          assert o in t, 'terms'
+          t = t.replace(o, n, 1)
+          o = 'var gEl=page.querySelector(".mp-g");if(gEl&&m.g){var ct='
+          n = 'var gEl=page.querySelector(".mp-g");if(gEl&&m.g&&!gEl.__dgSet){gEl.__dgSet=1;var ct='
+          assert o in t, 'mpg'
+          t = t.replace(o, n, 1)
+          assert "s.src=base+'lang.js?v=2';" in t, 'lang v'
+          t = t.replace("s.src=base+'lang.js?v=2';", "s.src=base+'lang.js?v=3';")
+          wr('track.js', t)
+
+          w = rd('sw.js')
+          assert "var V = 'dg-v9';" in w, 'sw v'
+          w = w.replace("var V = 'dg-v9';", "var V = 'dg-v10';")
+          assert "'./lang.js?v=2'" in w, 'sw lang'
+          w = w.replace("'./lang.js?v=2'", "'./lang.js?v=3'")
+          wr('sw.js', w)
+          print('patched')
+          PYEOF
+          python3 /tmp/apply2.py .
+          node --check lang.js
+          node --check track.js
+          python3 -c "import hashlib;[print(f,hashlib.sha256(open(f,'rb').read()).hexdigest()) for f in ['lang.js','track.js','sw.js']]"
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f .github/workflows/en-qa-fix.yml
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "English QA fixes: EN meta/title, glossary phrases & spacing, aria labels, model dl duplication"
+            git push
+          fi
