@@ -18,6 +18,7 @@ function pv(n){return PREVIEW==="all"||PREVIEW.indexOf(n)>=0}
 function isEn(){return /^en/i.test(document.documentElement.lang||"")}
 function T(a,e){return isEn()?e:a}
 var XSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+var XBTN='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#f3ece0"/><path d="M14.5 14.5 29.5 29.5M29.5 14.5 14.5 29.5" fill="none" stroke="#1b1915" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function now(){return Date.now()}
 function gt(k,d){try{var v=LS.getItem(k);return v==null?d:v}catch(e){return d}}
 function st(k,v){try{LS.setItem(k,v)}catch(e){}}
@@ -60,8 +61,9 @@ function injectCss(){
  ".dg-pop *{box-sizing:border-box}",
  ".dg-pop h2{margin:0 0 6px;font-size:19px;line-height:1.45;font-weight:800;padding-inline-end:52px;color:#1b1915;letter-spacing:0}",
  ".dg-pop p{margin:0 0 16px;color:#4a443a;font-size:14px;line-height:1.65;font-weight:500}",
- ".dg-close{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:#f3ece0;color:#1b1915;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}",
- ".dg-close svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}",
+ ".dg-close{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#1b1915;cursor:pointer;display:block;padding:0;line-height:0;overflow:visible;-webkit-tap-highlight-color:transparent}",
+ ".dg-close svg{width:44px;height:44px;display:block;border-radius:50%}",
+ ".dg-close:focus-visible{outline:2px solid #d4af6a;outline-offset:2px}",
  ".dg-plist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}",
  ".dg-plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:#faf6ee;border:1px solid #e7dfd0;border-radius:12px;padding:10px 12px;min-height:60px}",
  ".dg-plist .dg-pi{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;text-align:start}",
@@ -105,13 +107,32 @@ function injectCss(){
  ".dg-favlist .dg-fr{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #e7dfd0;background:#fff;color:#1b1915;font-size:20px;cursor:pointer;line-height:1;padding:0}",
  ".dg-fav-empty{color:#6b6458;font-size:14px;padding:8px 0}",
  ".dg-favact{display:grid;gap:8px}",
- ".dg-pwa{display:none;align-items:center;gap:10px;width:100%;box-sizing:border-box;background:#151515;color:#e6c98c;border-bottom:1px solid #c9a86a;padding:6px 14px 6px 8px;min-height:56px;font:700 13.5px/1.4 Tajawal,'Segoe UI',Tahoma,sans-serif;cursor:pointer}",
- "html[dir='ltr'] .dg-pwa{padding:6px 8px 6px 14px}",
- ".dg-pwa.on{display:flex}",
- ".dg-pwa>svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
- ".dg-pwa .dg-pwa-t{flex:1 1 auto;min-width:0;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
- ".dg-pwa .dg-pwa-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#e6c98c;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}",
- ".dg-pwa .dg-pwa-x svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}",
+ ".dg-hbtn{flex:none;width:40px;height:40px;min-width:40px;min-height:40px;border-radius:50%;border:1.5px solid #d4af6a;background:transparent;color:#e6c98c;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box}",
+ ".dg-hbtn svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}",
+ "@media(min-width:640px){.dg-hbtn{width:44px;height:44px;min-width:44px;min-height:44px}}",
+ ".top #dgLang{display:none!important}",
+ ".top{border-bottom:1px solid #2e2a22!important}",
+ ".catnav{-webkit-mask-image:none!important;mask-image:none!important;padding-bottom:10px}",
+ ".dg-drov{position:fixed;inset:0;z-index:99995;background:rgba(11,11,11,.6);opacity:0;transition:opacity .2s ease}",
+ ".dg-drov.on{opacity:1}",
+ ".dg-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(320px,86vw);z-index:99996;background:#0f0e0c;color:#f3ece0;box-shadow:0 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .22s ease;font-family:Tajawal,'Segoe UI',Tahoma,Arial,sans-serif;box-sizing:border-box;visibility:hidden}",
+ "html[dir='rtl'] .dg-drawer{transform:translateX(-102%)}",
+ ".dg-drawer.on{transform:translateX(0)!important;visibility:visible}",
+ ".dg-drawer *{box-sizing:border-box}",
+ ".dg-dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid #2e2a22}",
+ ".dg-dhead b{font-size:17px;font-weight:800;color:#e6c98c;letter-spacing:.2px}",
+ ".dg-dclose{flex:none;width:44px;height:44px;border:0;background:transparent;padding:0;cursor:pointer;display:block;line-height:0;border-radius:50%;-webkit-tap-highlight-color:transparent}",
+ ".dg-dclose svg{width:44px;height:44px;display:block;border-radius:50%}",
+ ".dg-dclose circle{fill:#211f1b}",
+ ".dg-dclose path{stroke:#e6c98c}",
+ ".dg-dbody{flex:1 1 auto;overflow:auto;padding:10px 12px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}",
+ ".dg-dlab{font-size:12px;font-weight:700;color:#b5ad9e;letter-spacing:.6px;margin:10px 6px 2px}",
+ ".dg-ditem{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid #2e2a22;background:#161512;color:#f3ece0;text-decoration:none;font:700 15px/1.3 Tajawal,'Segoe UI',Tahoma,Arial,sans-serif;text-align:start;cursor:pointer}",
+ ".dg-ditem:hover,.dg-ditem:active{border-color:#c9a86a;background:#1d1b17}",
+ ".dg-ditem svg{width:20px;height:20px;flex:none;fill:none;stroke:#e6c98c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
+ ".dg-ditem span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+ ".dg-ditem .dg-darw{width:16px;height:16px;stroke:#b5ad9e}",
+ ".dg-ditem[hidden]{display:none!important}",
  ".dg-cats{max-width:1200px;margin:0 auto;padding:40px 16px 8px;font-family:Tajawal,'Segoe UI',Tahoma,Arial,sans-serif}",
  ".dg-cats .dg-cbox{background:#fff;border:1px solid #e7dfd0;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(27,25,21,.05),0 2px 8px rgba(27,25,21,.05)}",
  ".dg-cats h2{font-size:clamp(22px,5vw,28px);margin:0 0 6px;display:flex;align-items:center;gap:10px;line-height:1.35;color:#1b1915;font-weight:800;letter-spacing:0}",
@@ -276,7 +297,7 @@ function favSheet(){
  if(!ov){
   ov=document.createElement("div");ov.id="dgFavSheet";ov.className="dg-ov";ov.hidden=true;
   ov.innerHTML='<div class="dg-pop" role="dialog" aria-modal="true" aria-labelledby="dgFavH">'+
-   '<button type="button" class="dg-close" aria-label="'+esc(T("إغلاق","Close"))+'">'+XSVG+'</button>'+
+   '<button type="button" class="dg-close" aria-label="'+esc(T("إغلاق","Close"))+'"'>'+XBTN+'</button>'+
    '<h2 id="dgFavH">المفضلة</h2>'+
    '<ul class="dg-favlist"></ul>'+
    '<div class="dg-favact">'+
@@ -387,12 +408,12 @@ function restoreBar(items,opts){
   var ft=T("عندك "+opts.n+" موديل بالمفضلة من آخر زيارة","You have "+opts.n+" saved item"+(opts.n===1?"":"s")+" in favorites");
   inn.innerHTML='<div class="dg-rest-info"><span class="dg-rest-rt">'+esc(ft)+'</span></div>'+
    '<button type="button" class="btn-dark dg-rest-go">'+esc(T("شوف المفضلة","Show favorites"))+'</button>'+
-   '<button type="button" class="dg-x" aria-label="'+esc(T("إغلاق","Close"))+'">'+XSVG+'</button>';
+   '<button type="button" class="dg-x" aria-label="'+esc(T("إغلاق","Close"))+'"'>'+XSVG+'</button>';
   inn.querySelector(".dg-rest-go").addEventListener("click",function(){bar.parentNode&&bar.parentNode.removeChild(bar);openFavSheet()});
  }else{
   inn.innerHTML='<div class="dg-rest-info"><span class="dg-rest-rt">'+esc(T("سلتك من آخر زيارة","Your cart from last visit"))+'</span><span class="dg-rest-c">'+codesChips(items)+'</span></div>'+
    '<button type="button" class="btn-dark dg-rest-go">'+esc(T("رجّع السلة","Restore cart"))+'</button>'+
-   '<button type="button" class="dg-x" aria-label="'+esc(T("إغلاق","Close"))+'">'+XSVG+'</button>';
+   '<button type="button" class="dg-x" aria-label="'+esc(T("إغلاق","Close"))+'"'>'+XSVG+'</button>';
   inn.querySelector(".dg-rest-go").addEventListener("click",function(){
    var a=cart();
    items.forEach(function(x){if(!a.some(function(y){return y.id===x.id}))a.push({id:x.id,q:Math.max(1,parseInt(x.q,10)||1),c:x.c||"",k:x.k||"",n:x.n||""})});
@@ -449,6 +470,7 @@ function initExit(){
   if(!c.length&&!v.length&&!demo)return;
   if(!c.length&&!v.length&&demo){c=[{id:"s-723",q:1,c:"723",k:"أطقم نوم وروبات ستان"},{id:"s-529",q:2,c:"529",k:""}]}
   if(!c.length&&isHome())return;                      /* الرئيسية بلا سلة: بلا نافذة */
+  var wz=0;void wz;
   shown=true;if(!demo)ss("dg_exit","1");
   var useCart=c.length>0;
   var tx=useCart?cartMsg():viewedMsg();
@@ -467,7 +489,7 @@ function initExit(){
   var desc=useCart?T("جهّزنا رسالة فيها موديلات سلتك — بضغطة بتفتح واتساب وبتنبعت جاهزة.","We prepared a message with your cart items — one tap opens WhatsApp with it ready to send."):T("جهّزنا رسالة فيها الموديلات اللي وقّفت عندها — بضغطة بتفتح واتساب.","We prepared a message with the items you stopped at — one tap opens WhatsApp with it ready.");
   var ov=document.createElement("div");ov.id="dgExit";ov.className="dg-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-labelledby","dgExitH");
   ov.innerHTML='<div class="dg-pop">'+
-   '<button type="button" class="dg-close" aria-label="'+esc(T("إغلاق","Close"))+'">'+XSVG+'</button>'+
+   '<button type="button" class="dg-close" aria-label="'+esc(T("إغلاق","Close"))+'"'>'+XBTN+'</button>'+
    '<h2 id="dgExitH">'+esc(title)+'</h2>'+
    '<p>'+esc(desc)+'</p>'+
    '<ul class="dg-plist">'+rows+'</ul>'+
@@ -502,46 +524,95 @@ function initExit(){
 }
 function svgWa(){return '<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 12 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'}
 
-/* ---------- (3) تثبيت الموقع على الشاشة بعد 3 صفحات ---------- */
+/* ---------- (3) تثبيت الموقع (PWA) — صار من القائمة الجانبية ☰ ---------- */
 function initPwa(){
  var pvCount=(+gt("dg_pv","0")||0)+1;st("dg_pv",String(pvCount));
  var standalone=false;try{standalone=!!(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true}catch(e){}
  if(standalone)return;
  var ua=navigator.userAgent||"";
  if(/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Instagram|Messenger|MicroMessenger|; wv\)/i.test(ua))return;
- var deferred=null,shown=false,el=null;
- window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;maybe()});
- window.addEventListener("appinstalled",function(){hide();toast(T("تمت إضافة Dressingo لشاشتك ✓","Dressingo added to your home screen ✓"));px("Lead",{content_name:"pwa_install"})});
- function dismissed(){var t=+gt("dg_inst_hide","0")||0;return t&&now()-t<14*864e5}
- function hide(){if(el)el.classList.remove("on")}
- function label(){return T("ثبّت الموقع على شاشة التلفون","Add Dressingo to your home screen")}
- function show(){
-  if(shown)return;if(isCartPage())return;shown=true;
-  if(!el){
-   el=document.createElement("div");el.id="dgPwa";el.className="dg-pwa";el.setAttribute("role","button");el.setAttribute("tabindex","0");
-   el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span class="dg-pwa-t"></span><button type="button" class="dg-pwa-x">'+XSVG+'</button>';
-   var sp=el.querySelector(".dg-pwa-t");sp.textContent=label();
-   el.setAttribute("aria-label",label());
-   el.querySelector(".dg-pwa-x").setAttribute("aria-label",T("إغلاق","Close"));
-   var h=document.querySelector("header.top");
-   if(h&&h.parentNode)h.parentNode.insertBefore(el,h.nextSibling);else document.body.insertBefore(el,document.body.firstChild);
-   el.addEventListener("click",function(e){
-    if(e.target&&e.target.closest&&e.target.closest(".dg-pwa-x")){
-     st("dg_inst_hide",String(now()));hide();return;
-    }
-    if(deferred){try{deferred.prompt();deferred.userChoice&&deferred.userChoice.then&&deferred.userChoice.then(function(){deferred=null;hide()})}catch(e2){hide()}}
-    else if(/iphone|ipad|ipod/i.test(ua)){toast(T("اضغط زر المشاركة ↗ ثم «إضافة إلى الشاشة الرئيسية»","Tap Share ↗ then “Add to Home Screen”"))}
-    else{toast(T("من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية»","Open the browser menu and choose “Add to Home screen”"))}
-   });
-  }
-  el.classList.add("on");
+ var deferred=null;
+ function reveal(){var it=document.getElementById("dgMenuInstall");if(it)it.hidden=false}
+ window.__dgShowInstall=reveal;
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;reveal()});
+ window.addEventListener("appinstalled",function(){toast(T("تمت إضافة Dressingo لشاشتك ✓","Dressingo added to your home screen ✓"));px("Lead",{content_name:"pwa_install"})});
+ window.__dgInstall=function(){
+  if(deferred){try{deferred.prompt();deferred.userChoice&&deferred.userChoice.then&&deferred.userChoice.then(function(){deferred=null})}catch(e2){}}
+  else if(/iphone|ipad|ipod/i.test(ua)){toast(T("اضغط زر المشاركة ↗ ثم «إضافة إلى الشاشة الرئيسية»","Tap Share ↗ then “Add to Home Screen”"))}
+  else{toast(T("من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية»","Open the browser menu and choose “Add to Home screen”"))}
+ };
+ reveal();
+}
+
+/* ---------- (6) القائمة الجانبية ☰ — تثبيت الموقع + تبديل اللغة + روابط ---------- */
+function enUrl2(){
+ var p=location.pathname;
+ if(/\/model\/[^\/]+\.html$/i.test(p)){var code=p.split('/').pop().replace(/\.html$/i,'');return 'en/model.html?c='+encodeURIComponent(code)}
+ var m=p.match(/\/(index\.html|women\.html|men\.html|modest\.html|sets\.html|shorts\.html|lingerie\.html|women_underwear\.html|men_underwear\.html|socks\.html|broken_series\.html|cart\.html|shipping\.html|about\.html|privacy\.html|terms\.html|returns\.html)$/i);
+ if(m)return 'en/'+m[1].toLowerCase();
+ return 'en/';
+}
+function arUrl2(){
+ var p=location.pathname;
+ if(/\/en\/model\.html$/i.test(p)){var c='';try{c=new URLSearchParams(location.search).get('c')||''}catch(e){};return '../model/'+encodeURIComponent(c)+'.html'}
+ var m=p.match(/\/en\/([a-z0-9_\-]+\.html)$/i);
+ if(m)return '../'+m[1].toLowerCase();
+ return '../index.html';
+}
+function saveLang(l){try{LS.setItem('dressingo_lang',l)}catch(e){}}
+function installNow(){
+ var f=window.__dgInstall;
+ if(typeof f==='function'){f();return}
+ var ua=navigator.userAgent||"";
+ if(/iphone|ipad|ipod/i.test(ua))toast(T("اضغط زر المشاركة ↗ ثم «إضافة إلى الشاشة الرئيسية»","Tap Share ↗ then “Add to Home Screen”"));
+ else toast(T("من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية»","Open the browser menu and choose “Add to Home screen”"));
+}
+function initMenu(){
+ var host=document.querySelector("header.top");
+ if(!host||document.getElementById("dgMenuBtn"))return;
+ var btn=document.createElement("button");
+ btn.type="button";btn.id="dgMenuBtn";btn.className="dg-hbtn";
+ btn.setAttribute("aria-label",T("القائمة","Menu"));btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","dgDrawer");
+ btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+ var cn=host.querySelector(".catnav");
+ if(cn&&cn.parentNode===host)host.insertBefore(btn,cn);else host.appendChild(btn);
+ var ov=document.createElement("div");ov.className="dg-drov";ov.id="dgDrov";ov.hidden=true;
+ var dr=document.createElement("aside");dr.className="dg-drawer";dr.id="dgDrawer";dr.setAttribute("role","dialog");dr.setAttribute("aria-modal","true");dr.setAttribute("aria-label",T("القائمة","Menu"));
+ var langHref=isEn()?arUrl2():enUrl2();
+ var langTxt=isEn()?"العربية":"English";
+ dr.innerHTML='<div class="dg-dhead"><b>'+esc(T("القائمة","Menu"))+'</b><button type="button" class="dg-dclose" aria-label="'+esc(T("إغلاق","Close"))+'"'>'+XBTN+'</button></div>'+
+  '<div class="dg-dbody">'+
+  '<div class="dg-dlab">'+esc(T("اللغة","Language"))+'</div>'+
+  '<a class="dg-ditem" id="dgMenuLang" href="'+esc(langHref)+'" hreflang="'+(isEn()?'ar':'en')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>'+esc(langTxt)+'</span><svg class="dg-darw" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'+
+  '<button type="button" class="dg-ditem" id="dgMenuInstall" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span>'+esc(T("ثبّت الموقع على شاشة التلفون","Add Dressingo to your home screen"))+'</span></button>'+
+  '<div class="dg-dlab">'+esc(T("روابط","Links"))+'</div>'+
+  '<a class="dg-ditem" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v9h12v-9"/></svg><span>'+esc(T("الرئيسية","Home"))+'</span></a>'+
+  '<a class="dg-ditem" href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2 11h10l2-7H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>'+esc(T("السلة","Cart"))+'</span></a>'+
+  '<a class="dg-ditem" href="shipping.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span>'+esc(T("الشحن لبلدك","Shipping"))+'</span></a>'+
+  '<a class="dg-ditem" href="blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>'+esc(T("المدونة","Blog"))+'</span></a>'+
+  '<a class="dg-ditem" href="'+esc(waLink(T("مرحباً Dressingo 👋 بدي الكتالوج والأسعار بالجملة.","Hello Dressingo, I want the catalog and wholesale prices.")))+'" target="_blank" rel="noopener" data-wa="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg><span>'+esc(T("اطلب على واتساب","Order on WhatsApp"))+'</span></a>'+
+  '</div>';
+ document.body.appendChild(ov);document.body.appendChild(dr);
+ function open(){
+  ov.hidden=false;dr.offsetWidth;
+  ov.classList.add("on");dr.classList.add("on");
+  btn.setAttribute("aria-expanded","true");
+  try{var c=dr.querySelector(".dg-dclose");if(c)c.focus()}catch(e){}
  }
- function maybe(){
-  if(shown||dismissed())return;
-  if(pvCount<3&&!pv("pwa"))return;
-  show();
+ function close(){
+  ov.classList.remove("on");dr.classList.remove("on");btn.setAttribute("aria-expanded","false");
+  setTimeout(function(){if(!dr.classList.contains("on"))ov.hidden=true},240);
+  try{btn.focus()}catch(e){}
  }
- maybe();
+ btn.addEventListener("click",function(e){e.preventDefault();open()});
+ ov.addEventListener("click",close);
+ dr.querySelector(".dg-dclose").addEventListener("click",close);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dr.classList.contains("on"))close()});
+ var ml=document.getElementById("dgMenuLang");
+ if(ml)ml.addEventListener("click",function(){saveLang(isEn()?"ar":"en")});
+ var inst=document.getElementById("dgMenuInstall");
+ if(inst)inst.addEventListener("click",function(){installNow()});
+ if(window.__dgShowInstall)window.__dgShowInstall();
 }
 
 /* ---------- (5) نموذج «ابعثلي الكتالوج والأسعار عالواتساب» بالرئيسية ---------- */
@@ -610,6 +681,7 @@ ready(function(){
  try{initCartBak()}catch(e){}
  try{initRestore();watchRestoreLang()}catch(e){}
  try{initExit()}catch(e){}
+ try{initMenu()}catch(e){}
  try{initPwa()}catch(e){}
  try{initCatForm()}catch(e){}
  try{initPixel()}catch(e){}
