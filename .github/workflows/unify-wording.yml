@@ -1,0 +1,24 @@
+name: Unify who-we-are wording (homepage AR + EN)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/unify-wording.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply approved wording
+        run: python3 tools/unify_wording_2026_12_19.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html en/index.html
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "الرئيسية (عربي + إنجليزي): توحيد صياغة «شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض»"; git pull --rebase || true; git push; fi
