@@ -99,6 +99,7 @@ def build_page(m, cats, models, by_index):
     cat = cats.get(m.get("cat"), {})
     cat_title = cat.get("title") or ""
     group = (m.get("g") or cat_title or "").strip()
+    hname = (m.get("title") or "").strip() or group
     imgs = m.get("img") or []
     w = int(m.get("w") or 480)
     h = int(m.get("h") or 600)
@@ -112,8 +113,8 @@ def build_page(m, cats, models, by_index):
     is_new = bool(m.get("new"))
     is_socks = m.get("cat") == "socks"
 
-    title = "كود %s — %s جملة من تركيا | Dressingo Toptan" % (code, group or cat_title)
-    desc_parts = ["موديل %s — %s (%s) جملة من إسطنبول." % (code, group, cat_title)]
+    title = "كود %s — %s جملة من تركيا | Dressingo Toptan" % (code, hname or cat_title)
+    desc_parts = ["موديل %s — %s (%s) جملة من إسطنبول." % (code, hname, cat_title)]
     if sizes:
         desc_parts.append("المقاسات: %s." % sizes)
     if is_socks:
@@ -274,7 +275,7 @@ def build_page(m, cats, models, by_index):
 <main id="main">
 <div class="mp" id="model-page">
  <p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="%(crumb_cat)s">%(cat_title)s</a> ‹ كود <span dir="ltr">%(code)s</span></p>
- <h1 class="mp-h">كود <span dir="ltr">%(code)s</span> — %(group)s%(new_badge)s</h1>
+ <h1 class="mp-h">كود <span dir="ltr">%(code)s</span> — %(hname)s%(new_badge)s</h1>
  <p class="mp-g">%(group)s · %(cat_title)s</p>
  <div class="mp-imgs">%(imgs_html)s</div>
  <dl class="mp-dl">%(dl)s</dl>
@@ -315,6 +316,7 @@ b.addEventListener("click",function(){
         "code": esc(code),
         "new_badge": new_badge,
         "group": esc(group),
+        "hname": esc(hname),
         "imgs_html": imgs_html,
         "dl": dl,
         "id": esc(m.get("id", "")),
