@@ -129,7 +129,7 @@ def build_page(m, cats, models, by_index):
     dl = ""
     def row(k, v, ltr=False):
         nonlocal dl
-        dl += '<div><dt>%s</dt><dd%s>%s</dd></div>' % (
+        dl += '<div><dt>%s</dt> <dd%s>%s</dd></div>' % (
             esc(k), ' dir="ltr"' if ltr else "", esc(v))
 
     if sizes:

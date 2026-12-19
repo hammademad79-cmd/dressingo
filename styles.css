@@ -572,3 +572,15 @@ section h2,.hero h1,.cat-hero h1,.mp-h,.sheet h2,.mp-g,.card .code b{letter-spac
 .top-cart .cic{width:21px;height:21px;stroke-width:1.9}
 .top-cart .cart-n{position:absolute;top:-5px;inset-inline-end:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--gd);color:#111;font-size:11px;font-weight:800;line-height:18px;text-align:center;display:inline-block}
 .top-cart .cart-n[hidden]{display:none}
+
+/* ---------- v17 (19 Dec 2026): QA fixes ---------- */
+/* 1) the sticky filter bar must never widen the page on a phone */
+.tools{overflow:clip}
+@supports not (overflow:clip){.tools{overflow:hidden}}
+@media (max-width:979px){.tools::before{display:none}}
+/* 2) label and value on one line, with a real space between them */
+.card .meta li{display:block}
+.mp-dl div{display:block}
+.mp-dl dt{display:inline-block;min-width:80px;vertical-align:top}
+/* 3) the model photo never gets blown up past its own 480px */
+.mp-imgs img{width:auto;max-width:100%;margin-inline:auto}

@@ -197,7 +197,7 @@ function waCard(m,t){var tx="مرحباً Dressingo 👋\nبدي سعر الجم
 /* v12: every card says what one series is (Emad's rule: socks are sold by the dozen). */
 function serN(m){return m.sizes?String(m.sizes).split(/[\-–\/,\s]+/).filter(Boolean).length:0}
 function serTxt(m){if(m.cat==="socks")return "دزينة (12 زوج)";var n=serN(m);if(!n)return "";return n===1?"قطعة واحدة":n===2?"قطعتين":n+" قطع"}
-function serLine(m){var t=serTxt(m);return t?'<li><span>السيري</span><b>'+t+'</b></li>':""}
+function serLine(m){var t=serTxt(m);return t?'<li><span>السيري</span> <b>'+t+'</b></li>':""}
 /* v16: one line-art icon set (no emoji in the UI) */
 function ic(n){var p={cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.3 11.2h11.3l2.2-8.2H6.2"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',tag:'<path d="M20 13.2 13.2 20a2 2 0 0 1-2.8 0L4 13.8V4h9.8l6.2 6.2a2 2 0 0 1 0 2.8Z"/><circle cx="8.6" cy="8.6" r="1.3"/>',box:'<path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5Z"/><path d="M3 8.5 12 13l9-4.5M12 13v7"/>'};return '<svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">'+(p[n]||"")+'</svg>'}
 /* v16: the factory group shows to buyers as «مصنع 1 · مصنع 2 …»; the letter stays the internal key */
@@ -217,7 +217,7 @@ function card(m,t,sub){
  var c=esc(m.c),tt=esc(t),lb=esc(sub||t),w=m.w||480,h=m.h||600,im=m.img||[],sw="",me="";
  if(im.length>1){var th=Math.floor(40*h/w);sw='<div class="sw" role="group" aria-label="صور أخرى">'+im.map(function(s,i){return '<button type="button" class="sw-b'+(i?'':' on')+'" data-src="'+esc(s)+'" aria-label="صورة '+(i+1)+'"><img src="'+esc(s)+'" alt="" loading="lazy" decoding="async" width="40" height="'+th+'"></button>'}).join("")+'</div>'}
  me+=serLine(m);
- if(m.sizes)me+='<li><span>المقاسات</span><b dir="ltr">'+esc(m.sizes)+'</b></li>';else if(m.cat!=="socks")me+='<li><span>المقاسات</span><b>اسأل على واتساب</b></li>';
+ if(m.sizes)me+='<li><span>المقاسات</span> <b dir="ltr">'+esc(m.sizes)+'</b></li>';else if(m.cat!=="socks")me+='<li><span>المقاسات</span> <b>اسأل على واتساب</b></li>';
  var cf="";
  if(m.fabric)cf+='<span>'+esc(fab(m)||m.fabric)+'</span>';
  if(m.colors)cf+='<span>'+esc(m.colors)+'</span>';
@@ -379,7 +379,7 @@ function drawGrid(more){var grid=document.getElementById("grid");if(!grid||!GRID
  var mw=document.getElementById("more-w");
  if(!mw){mw=document.createElement("p");mw.id="more-w";mw.className="more-w";grid.parentNode.insertBefore(mw,grid.nextSibling)}
  var left=list.length-Math.min(GRID.n,list.length);
- mw.innerHTML=left>0?'<button type="button" class="btn-ghost more-btn" id="more-btn">عرض المزيد ('+Math.min(PAGE,left)+' موديل من '+left+')</button>':(list.length>PAGE?'<span class="muted">هيك شفت كل الموديلات ('+list.length+')</span>':"");
+ mw.innerHTML=left>0?'<button type="button" class="btn-ghost more-btn" id="more-btn">عرض المزيد ('+Math.min(PAGE,left)+'من '+list.length+' موديل)</button>':(list.length>PAGE?'<span class="muted">هيك شفت كل الموديلات ('+list.length+')</span>':"");
  try{cUI()}catch(e){}}
 function filt(){if(GRID){GRID.n=PAGE;drawGrid()}}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("#more-btn");if(!b||!GRID)return;GRID.n+=PAGE;drawGrid(true)});
