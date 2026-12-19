@@ -1,0 +1,31 @@
+name: Colors from photos + fabric 19 Dec
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/colors-2026-12-19.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply colors and fabric
+        run: |
+          python3 tools/apply_colors_2026_12_19.py
+          python3 tools/generate_model_pages.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "ألوان من الصور (538 موديل) + قماش ستان ÜST GRUP + قماش لانجري Miss Nergiz (52)"
+            git push
+          fi
