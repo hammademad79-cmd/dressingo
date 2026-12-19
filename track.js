@@ -239,7 +239,7 @@ function enhanceModel(){
  }
  dedupeDl(page.querySelector(".mp-dl"));
  var t=page.querySelector(".mp-terms");if(t&&!t.__dgTerms){t.__dgTerms=1;if(t.textContent.replace(/\s+/g," ").trim()!==TERMS)t.textContent=TERMS}
- if(!page.querySelector(".mp-price")){var pr=document.createElement("div");pr.innerHTML=priceHTML(m);var gEl2=page.querySelector(".mp-g");var anchor=(gEl2&&gEl2.parentNode)?gEl2:(dl||page.querySelector(".mp-act"));anchor.parentNode.insertBefore(pr.firstElementChild,anchor.nextSibling)}
+ if(!page.querySelector(".mp-price")){var pr=document.createElement("div");pr.innerHTML=priceHTML(m);var dl2=page.querySelector(".mp-dl");var gEl2=page.querySelector(".mp-g");var anchor=(dl2&&dl2.parentNode)?dl2:((gEl2&&gEl2.parentNode)?gEl2:null);var actEl=page.querySelector(".mp-act");if(anchor)anchor.parentNode.insertBefore(pr.firstElementChild,anchor.nextSibling);else if(actEl&&actEl.parentNode)actEl.parentNode.insertBefore(pr.firstElementChild,actEl)}
  if(!page.querySelector(".mp-carton")){var ch=modelCartonHTML(m);if(ch){var cw=document.createElement("div");cw.innerHTML=ch;var ct2=page.querySelector(".mp-terms");if(ct2&&ct2.parentNode)ct2.parentNode.insertBefore(cw.firstElementChild,ct2.nextSibling)}}
  if(!page.querySelector(".mp-gnote")){var L=letter(gKey(m.c,m.id));if(L!=="—"){var gn=document.createElement("p");gn.className="mp-gnote";gn.textContent="موديلات المصنع "+gnum(gKey(m.c,m.id))+" بتتجمّع بكرتونة واحدة · ما تنخلط مع مصنع تاني";var ct3=page.querySelector(".mp-terms");if(ct3&&ct3.parentNode)ct3.parentNode.insertBefore(gn,ct3.nextSibling)}}
  var imgs=page.querySelector(".mp-imgs");if(imgs&&(!m.img||!m.img.length)&&!imgs.querySelector(".mp-noimg")){imgs.innerHTML=noimgHTML(m)}
@@ -426,6 +426,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){try{
 if(window.__dgEngLoaded)return;window.__dgEngLoaded=1;
 var cs=document.currentScript, base=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/dressingo/';
-var s=document.createElement('script');s.src=base+'engage.js?v=1';s.async=true;
+var s=document.createElement('script');s.src=base+'engage.js?v=3';s.async=true;
 (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();

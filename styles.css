@@ -622,3 +622,22 @@ section h2,.hero h1,.cat-hero h1,.mp-h,.sheet h2,.mp-g,.card .code b{letter-spac
 /* language switch (AR/EN) */
 .dg-lang-btn{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid #3a3324;border-radius:999px;color:#e6c98c;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
 .dg-lang-btn:hover{border-color:#c9a86a}
+
+/* ---------- v20 UI (19 Dec): compact hero search · subtle floating WhatsApp (site palette) ---------- */
+.hsearch{display:flex;align-items:center;gap:6px;margin:16px 0 0;max-width:360px}
+.hsearch input{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;padding:0 16px;border-radius:999px;border:1.5px solid #4a4233;background:#fff;color:var(--ink);height:44px;min-height:44px;box-sizing:border-box;text-align:start}
+.hsearch input::placeholder{color:#8a8272}
+.hsearch input:focus{border-color:var(--gd);outline:none;box-shadow:0 0 0 3px rgba(212,175,106,.28)}
+.hsearch .btn-dark{flex:none;background:#1b1915;color:var(--gd2);height:44px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--gd);font-weight:800;font-size:15px;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hsearch .btn-dark:hover,.hsearch .btn-dark:focus-visible{background:#2b261b;border-color:var(--gd2);color:#fff}
+@media (max-width:420px){.hsearch{max-width:320px}.hsearch .btn-dark{padding:0 16px}}
+/* floating WhatsApp: dark + gold like the header buttons; left in Arabic, right in English; every page */
+.wa-fab{position:fixed;left:auto;right:auto;inset-inline-end:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:41;width:56px;height:56px;border-radius:50%;background:#1b1915;color:var(--gd2);display:grid!important;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.32);border:1.6px solid var(--gd);text-decoration:none;transition:bottom .2s,background .15s,transform .15s;-webkit-tap-highlight-color:transparent}
+html[dir="rtl"] .wa-fab{left:14px;right:auto}
+html[dir="ltr"] .wa-fab{right:14px;left:auto}
+.wa-fab:hover,.wa-fab:active{background:#2b261b;border-color:var(--gd2);transform:scale(1.04)}
+.wa-fab:focus-visible{outline:2px solid var(--gd2);outline-offset:3px}
+.wa-fab svg{width:30px;height:30px;display:block;fill:currentColor}
+body.has-list .wa-fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+.top-wa{display:none!important}
+@media print{.wa-fab{display:none!important}}
