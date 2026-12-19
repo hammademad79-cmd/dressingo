@@ -35,10 +35,13 @@ jobs:
               s = re.sub(r'<li><span>([^<]*)</span><b', r'<li><span>\1</span> <b', s0)
               save(p, s, s0)
 
-          # 2) «عرض المزيد» says how many of the total it adds
+          # 2) «عرض المزيد» says how many of the total it adds, with a space
           s0 = load('script.js')
+          s = s0
           s = re.sub(r"Math\.min\(PAGE,left\)\+'[^']*'\+left\+'\)",
-                     "Math.min(PAGE,left)+'\u0645\u0646 '+list.length+' \u0645\u0648\u062f\u064a\u0644)", s0)
+                     "Math.min(PAGE,left)+'\u0645\u0646 '+list.length+' \u0645\u0648\u062f\u064a\u0644)", s)
+          s = re.sub(r"Math\.min\(PAGE,left\)\+'([^']*)'",
+                     lambda m: "Math.min(PAGE,left)+' " + m.group(1).lstrip() + "'", s)
           save('script.js', s, s0)
 
           # 3) the model page generator writes the same space
@@ -81,6 +84,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "QA v17: تجاوز الموبايل + مسافة السيري + عدّاد عرض المزيد + صورة الموديل بمقاسها + كاش v6"
+            git commit -m "QA v17: مسافة عدّاد عرض المزيد (24 من 48 موديل)"
             git push
           fi
