@@ -1,0 +1,43 @@
+name: Dressingo EN QA round 2b
+on:
+  push:
+    paths:
+      - '.github/workflows/en-qa2-fixb.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Point track.js at lang.js?v=4
+        run: |
+          set -e
+          python3 - <<'PYEOF'
+          p = 'track.js'
+          s = open(p, encoding='utf-8').read()
+          old = "s.src=base+'lang.js?v=3';"
+          new = "s.src=base+'lang.js?v=4';"
+          assert old in s, 'lang loader line not found'
+          s = s.replace(old, new, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('track.js lang.js loader -> v=4')
+          PYEOF
+          node --check track.js
+          grep -q "lang.js?v=4" track.js
+          echo ok
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f .github/workflows/en-qa2-fixb.yml
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "track.js: lang.js?v=4 in loader (matches sw.js cache)"
+            git push
+          fi
