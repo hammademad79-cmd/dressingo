@@ -20,7 +20,7 @@ jobs:
           python3 - <<'PY'
           p = 'tools/generate_model_pages.py'
           s = open(p, encoding='utf-8').read()
-          if 'hname' not in s:
+          if '%(hname)s' not in s:
               s = s.replace('    group = (m.get("g") or cat_title or "").strip()\n',
                             '    group = (m.get("g") or cat_title or "").strip()\n    hname = (m.get("title") or "").strip() or group\n', 1)
               s = s.replace('<h1 class="mp-h">كود <span dir="ltr">%(code)s</span> — %(group)s%(new_badge)s</h1>',
@@ -31,9 +31,9 @@ jobs:
               s = s.replace('desc_parts = ["موديل %s — %s (%s) جملة من إسطنبول." % (code, group, cat_title)]',
                             'desc_parts = ["موديل %s — %s (%s) جملة من إسطنبول." % (code, hname, cat_title)]', 1)
               open(p, 'w', encoding='utf-8').write(s)
-              print('generator patched for hname')
+              print('generator patched for title')
           else:
-              print('generator already uses hname')
+              print('generator already has title placeholder')
           PY
           python3 tools/generate_model_pages.py
       - name: Commit
@@ -44,6 +44,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "تخصيب الكتالوج 19/12: قماش 452→977 + ألوان 328→384 + 150 عنوان وصفي"
+            git commit -m "تخصيب الكتالوج 19/12 (2): عناوين وصفية على صفحات الموديلات"
             git push
           fi
