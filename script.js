@@ -384,7 +384,7 @@ function drawGrid(more){var grid=document.getElementById("grid");if(!grid||!GRID
  try{if(window.dgLangRefresh)window.dgLangRefresh(grid)}catch(e){}}
 function filt(){if(GRID){GRID.n=PAGE;drawGrid()}}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("#more-btn");if(!b||!GRID)return;GRID.n+=PAGE;drawGrid(true)});
-if(q){q.addEventListener("input",filt);q.setAttribute("placeholder","ابحث بالكود أو باسم القسم…");q.setAttribute("dir","auto")}
+if(q){var qt=0;q.addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(filt,180)});q.setAttribute("placeholder","ابحث بالكود أو باسم القسم…");q.setAttribute("dir","auto")}
 var em0=document.getElementById("empty");if(em0)em0.textContent="ما في موديل بهالكود أو الاسم. جرّب كلمة تانية أو اسألنا على واتساب.";
 window.addEventListener("storage",function(){list=load();buyer=loadB();render()});
 var lo=document.getElementById("lb-open");if(lo&&!document.getElementById("lb-t"))lo.innerHTML='<span class="lb-n" id="lb-n">0</span><span id="lb-t"> موديل بالقائمة</span>';

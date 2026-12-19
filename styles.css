@@ -615,3 +615,6 @@ section h2,.hero h1,.cat-hero h1,.mp-h,.sheet h2,.mp-g,.card .code b{letter-spac
 .foot-s{direction:rtl}
 .svc-bigc,.svc-c{text-align:start}
 .mp-g{line-height:1.65}
+
+/* trust links in footer */
+.foot-links{margin:10px 0 0;font-size:12px;color:#b7b0a2;line-height:1.9}.foot-links a{color:#e6c98c;text-decoration:underline;text-underline-offset:2px}

@@ -13,7 +13,7 @@ from urllib.parse import quote_plus
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://hammademad79-cmd.github.io/dressingo"
 WA = "905334491040"
-TODAY = "2026-12-18"
+TODAY = "2026-12-19"
 SCRIPT_V = "15"
 
 WA_ICON = (
@@ -47,6 +47,7 @@ FOOTER = """<footer class="foot">
   <div class="foot-col"><div class="foot-brand"><img class="logo" src="img/logo-mark.svg" alt="" width="48" height="48" loading="lazy"><div><b>Dressingo Toptan</b><span>جملة أونلاين من إسطنبول إلى العالم العربي: بيجامات، لانجري، ملابس داخلية، لبس بيت، ملابس حوامل وجوارب.</span></div></div></div>
   <div class="foot-col"><h3>الأقسام</h3><nav class="foot-nav" aria-label="الأقسام"><a href="women.html">بيجامات وملابس منزلية نسائية</a><a href="men.html">بيجامات وأطقم رجالي</a><a href="modest.html">أطقم وفساتين نسائية</a><a href="sets.html">أطقم نوم وروبات ستان</a><a href="shorts.html">أطقم ستان</a><a href="lingerie.html">لانجري</a><a href="women_underwear.html">داخلي نسائي</a><a href="men_underwear.html">داخلي رجالي</a><a href="socks.html">جوارب</a><a href="kids.html">أطفال</a><a href="broken_series.html">سيريات مكسورة</a></nav></div>
   <div class="foot-col"><h3>تواصل معنا</h3><ul class="foot-info"><li><span>واتساب:</span><a class="foot-c" href="%(wa_home)s" target="_blank" rel="noopener" dir="ltr">+90 533 449 10 40</a></li><li><span>أوقات الرد:</span><b>كل يوم <span dir="ltr">10:00–21:00</span></b></li><li><span>الموقع:</span><b>إسطنبول، تركيا</b></li></ul><div class="foot-soc"><a href="https://www.instagram.com/dressingo.toptan/" target="_blank" rel="noopener">إنستغرام</a><a href="https://t.me/Dressingo_Toptan" target="_blank" rel="noopener">تلغرام</a><a href="https://www.facebook.com/102001679302800" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.snapchat.com/add/dressingotoptan" target="_blank" rel="noopener">سناب شات</a></div></div>
+  <p class="foot-links"><a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط والأحكام</a> · <a href="returns.html">الإرجاع والاستبدال</a></p>
   <p class="foot-s">© 2026 Dressingo Toptan · جملة أونلاين · إسطنبول، تركيا</p>
  </div>
 </footer>"""
@@ -111,7 +112,7 @@ def build_page(m, cats, models, by_index):
     is_new = bool(m.get("new"))
     is_socks = m.get("cat") == "socks"
 
-    title = "كود %s — %s جملة من تركيا | Dressingo Toptan" % (code, cat_title or group)
+    title = "كود %s — %s جملة من تركيا | Dressingo Toptan" % (code, group or cat_title)
     desc_parts = ["موديل %s — %s (%s) جملة من إسطنبول." % (code, group, cat_title)]
     if sizes:
         desc_parts.append("المقاسات: %s." % sizes)
@@ -273,7 +274,7 @@ def build_page(m, cats, models, by_index):
 <main id="main">
 <div class="mp" id="model-page">
  <p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="%(crumb_cat)s">%(cat_title)s</a> ‹ كود <span dir="ltr">%(code)s</span></p>
- <h1 class="mp-h">كود <span dir="ltr">%(code)s</span>%(new_badge)s</h1>
+ <h1 class="mp-h">كود <span dir="ltr">%(code)s</span> — %(group)s%(new_badge)s</h1>
  <p class="mp-g">%(group)s · %(cat_title)s</p>
  <div class="mp-imgs">%(imgs_html)s</div>
  <dl class="mp-dl">%(dl)s</dl>
@@ -334,17 +335,23 @@ b.addEventListener("click",function(){
 def build_sitemap(models, cats):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ]
-    def add(loc, prio):
-        lines.append("<url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>" % (loc, TODAY, prio))
+    def add(loc, prio, imgs=None):
+        row = "<url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>" % (loc, TODAY, prio)
+        for im in (imgs or [])[:4]:
+            row += "<image:image><image:loc>%s</image:loc></image:image>" % im
+        row += "</url>"
+        lines.append(row)
 
     add(BASE + "/", "1.0")
-    cat_keys = ["women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "kids", "broken_series"]
+    cat_keys = ["women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "broken_series"]
     for k in cat_keys:
         add("%s/%s.html" % (BASE, k), "0.8")
     add(BASE + "/shipping.html", "0.8")
     add(BASE + "/blog/", "0.8")
+    for tp in ["about.html", "shipping.html", "privacy.html", "terms.html", "returns.html"]:
+        add("%s/%s" % (BASE, tp), "0.5")
     blog_posts = [
         "blog/choose-pyjamas-homewear-by-season.html",
         "blog/customs-paperwork-basics.html",
@@ -356,7 +363,10 @@ def build_sitemap(models, cats):
     for b in blog_posts:
         add("%s/%s" % (BASE, b), "0.7")
     for m in models:
-        add("%s/model/%s.html" % (BASE, slug_of(m["c"])), "0.6")
+        if m.get("cat") == "kids":
+            continue
+        imgs = [("%s/%s" % (BASE, i.lstrip("/"))) for i in (m.get("img") or [])]
+        add("%s/model/%s.html" % (BASE, slug_of(m["c"])), "0.6", imgs)
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 

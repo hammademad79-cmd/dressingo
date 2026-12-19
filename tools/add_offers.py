@@ -66,7 +66,7 @@ def main():
                 "url": prod.get("url") or "",
                 "price": "%.2f" % price,
                 "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
+                "priceValidUntil": "2027-06-30",
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {"@type": "Organization", "name": "Dressingo Toptan"},
             }
