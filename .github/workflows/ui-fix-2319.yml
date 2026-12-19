@@ -1,5 +1,8 @@
 name: UI fixes 19 Dec (price order, WA float, drawer icon, search)
 on:
+  push:
+    paths:
+      - 'tools/ui_fix_2319.py'
   workflow_dispatch:
 permissions:
   contents: write

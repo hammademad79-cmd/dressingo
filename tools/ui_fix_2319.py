@@ -1,3 +1,4 @@
+# run trigger 23:25
 # -*- coding: utf-8 -*-
 """Dressingo UI fixes — 19 Dec 2026 23:20 (owner approved):
 1) model pages: price block moves below specs (.mp-dl) and above action buttons (.mp-act)
