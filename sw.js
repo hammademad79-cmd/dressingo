@@ -1,6 +1,6 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v15';
+var V = 'dg-v16';
 var CORE = [
   './', './index.html',
   './women.html', './men.html', './modest.html', './sets.html', './shorts.html',
