@@ -1,0 +1,58 @@
+name: Dressingo EN QA round 2
+on:
+  push:
+    paths:
+      - '.github/workflows/en-qa2-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply EN QA round 2, rebuild model pages, check
+        run: |
+          python3 - <<'PYEOF'
+          import base64, gzip, hashlib
+          b = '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'
+          data = gzip.decompress(base64.b64decode(b))
+          h = hashlib.sha256(data).hexdigest()
+          assert h == '768e9413d8d3e51749613b2dd0a296202cc6e9b50b35a0abb823790e98962b3c', 'fix script sha mismatch: ' + h
+          open('tools/fix_en_qa2.py', 'wb').write(data)
+          print('fix script written:', len(data))
+          PYEOF
+          set -e
+          python3 tools/fix_en_qa2.py > /tmp/fix.log 2>&1 || { cat /tmp/fix.log; exit 1; }
+          cat /tmp/fix.log
+          grep -q "all patches applied" /tmp/fix.log
+          python3 tools/generate_model_pages.py > /tmp/gen.log 2>&1 || { cat /tmp/gen.log; exit 1; }
+          cat /tmp/gen.log
+          grep -q "generated 1187 model pages" /tmp/gen.log
+          python3 tools/add_offers.py > /tmp/offers.log 2>&1 || { cat /tmp/offers.log; exit 1; }
+          cat /tmp/offers.log
+          grep -q "skipped: 0" /tmp/offers.log
+          test "$(ls model/*.html | wc -l)" -eq 1187
+          node --check lang.js
+          node --check track.js
+          node --check script.js
+          node --check sw.js
+          grep -q "dg-v11" sw.js
+          grep -q 'src="track.js?v=4"' model/723.html
+          grep -q 'class="notranslate" translate="no"' model/723.html
+          grep -q 'src="track.js?v=4"' socks.html
+          echo "checks ok"
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f .github/workflows/en-qa2-fix.yml
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "English QA round 2: relative track.js?v=4 loader, notranslate sizes, mp-dl dedupe, re-translate after more, cache dg-v11"
+            git push
+          fi
