@@ -1,0 +1,31 @@
+name: Site v18 phone fixes + typo audit
+on:
+  push:
+    paths:
+      - '.github/workflows/v18-fixes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply CSS + text fixes
+        run: python3 tools/v18_patch.py
+      - name: Typography audit
+        run: python3 tools/v18_typo_audit.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "v18: أزرار الهيرو + كروت الأقسام + شريط الفلاتر + صور غير مقطوعة + تدقيق خطّي + كاش v7"
+            git push
+          fi
