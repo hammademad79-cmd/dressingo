@@ -1,0 +1,73 @@
+name: Site fixes 19/12
+on:
+  push:
+    paths:
+      - '.github/workflows/sitefix-1912.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply text fixes
+        run: |
+          python3 - <<'PY'
+          import os, re
+          edits = {
+            'socks.html': [
+              ('دزينة (12 قطعة)', 'دزينة (12 زوج)', False),
+              ('جوارب نسائي', 'جوارب نسائية', True),
+              ('جوارب رجالي', 'جوارب رجالية', True),
+            ],
+            'lingerie.html': [
+              ('طقم جارتير (لانجري) نسائي', 'طقم جارتير (لانجري) نسائية', True),
+              ('طقم لانجري نسائي', 'طقم لانجري نسائية', True),
+              ('قميص نوم طويل نسائي', 'قميص نوم طويل نسائية', True),
+            ],
+            'sets.html': [
+              ('بيجامة 3 قطع نسائي', 'بيجامة 3 قطع نسائية', True),
+              ('بيجامة نسائي', 'بيجامة نسائية', True),
+              ('طقم قطعتين نسائي', 'طقم قطعتين نسائية', True),
+            ],
+            'shorts.html': [
+              ('شورت صيفي رجالي', 'أطقم شورت وكابري رجالية', True),
+              ('قميص نوم قصير نسائي', 'قميص نوم قصير نسائية', True),
+              ('طقم شورت 3 قطع نسائي', 'طقم شورت 3 قطع نسائية', True),
+              ('طقم شورت نسائي', 'طقم شورت نسائية', True),
+              ('طقم لانجري نسائي', 'طقم لانجري نسائية', True),
+              ('طقم قطعتين نسائي', 'طقم قطعتين نسائية', True),
+            ],
+            'cart.html': [('جرابات', 'جوارب', False)],
+            'underwear.html': [('جرابات', 'جوارب', False)],
+          }
+          for fn, reps in edits.items():
+              s = open(fn, encoding='utf-8').read()
+              before = s
+              for a, b, guard in reps:
+                  if guard:
+                      s = re.sub(re.escape(a) + '(?!ة)', b, s)
+                  else:
+                      s = s.replace(a, b)
+              open(fn, 'w', encoding='utf-8').write(s)
+              print(fn, 'changed' if s != before else 'unchanged')
+          for fn in ['socks.html', 'lingerie.html', 'sets.html', 'shorts.html']:
+              s = open(fn, encoding='utf-8').read()
+              assert not re.search(r'(?:data-line="|class="cat-l">)[^"<]*(?:نسائي|رجالي)["<]', s), fn
+          assert 'دزينة (12 قطعة)' not in open('socks.html', encoding='utf-8').read()
+          assert 'جرابات' not in open('cart.html', encoding='utf-8').read()
+          assert 'جرابات' not in open('underwear.html', encoding='utf-8').read()
+          os.remove('.github/workflows/sitefix-1912.yml')
+          print('all checks passed')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "إصلاح نصوص بطاقات socks/lingerie/sets/shorts + جوارب بفوتر cart/underwear"
+            git push
+          fi
