@@ -1,0 +1,49 @@
+name: Enrich catalog 19 Dec (fabric + colors + titles)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/enrich-2026-12-19.yml'
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply catalog enrichment
+        run: |
+          python3 tools/enrich_2026_12_19.py
+          python3 - <<'PY'
+          p = 'tools/generate_model_pages.py'
+          s = open(p, encoding='utf-8').read()
+          if 'hname' not in s:
+              s = s.replace('    group = (m.get("g") or cat_title or "").strip()\n',
+                            '    group = (m.get("g") or cat_title or "").strip()\n    hname = (m.get("title") or "").strip() or group\n', 1)
+              s = s.replace('<h1 class="mp-h">كود <span dir="ltr">%(code)s</span> — %(group)s%(new_badge)s</h1>',
+                            '<h1 class="mp-h">كود <span dir="ltr">%(code)s</span> — %(hname)s%(new_badge)s</h1>', 1)
+              s = s.replace('"group": esc(group),', '"group": esc(group),\n        "hname": esc(hname),', 1)
+              s = s.replace('title = "كود %s — %s جملة من تركيا | Dressingo Toptan" % (code, group or cat_title)',
+                            'title = "كود %s — %s جملة من تركيا | Dressingo Toptan" % (code, hname or cat_title)', 1)
+              s = s.replace('desc_parts = ["موديل %s — %s (%s) جملة من إسطنبول." % (code, group, cat_title)]',
+                            'desc_parts = ["موديل %s — %s (%s) جملة من إسطنبول." % (code, hname, cat_title)]', 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              print('generator patched for hname')
+          else:
+              print('generator already uses hname')
+          PY
+          python3 tools/generate_model_pages.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "تخصيب الكتالوج 19/12: قماش 452→977 + ألوان 328→384 + 150 عنوان وصفي"
+            git push
+          fi
