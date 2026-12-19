@@ -380,7 +380,8 @@ function drawGrid(more){var grid=document.getElementById("grid");if(!grid||!GRID
  if(!mw){mw=document.createElement("p");mw.id="more-w";mw.className="more-w";grid.parentNode.insertBefore(mw,grid.nextSibling)}
  var left=list.length-Math.min(GRID.n,list.length);
  mw.innerHTML=left>0?'<button type="button" class="btn-ghost more-btn" id="more-btn">عرض المزيد ('+Math.min(PAGE,left)+' من '+list.length+' موديل)</button>':(list.length>PAGE?'<span class="muted">هيك شفت كل الموديلات ('+list.length+')</span>':"");
- try{cUI()}catch(e){}}
+ try{cUI()}catch(e){}
+ try{if(window.dgLangRefresh)window.dgLangRefresh(grid)}catch(e){}}
 function filt(){if(GRID){GRID.n=PAGE;drawGrid()}}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("#more-btn");if(!b||!GRID)return;GRID.n+=PAGE;drawGrid(true)});
 if(q){q.addEventListener("input",filt);q.setAttribute("placeholder","ابحث بالكود أو باسم القسم…");q.setAttribute("dir","auto")}

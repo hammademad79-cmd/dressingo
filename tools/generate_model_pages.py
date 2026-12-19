@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://hammademad79-cmd.github.io/dressingo"
 WA = "905334491040"
 TODAY = "2026-12-18"
-SCRIPT_V = "14"
+SCRIPT_V = "15"
 
 WA_ICON = (
     '<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" '
@@ -133,7 +133,7 @@ def build_page(m, cats, models, by_index):
             esc(k), ' dir="ltr"' if ltr else "", esc(v))
 
     if sizes:
-        row("المقاسات", sizes, True)
+        dl += '<div><dt>المقاسات</dt> <dd dir="ltr"><span class="notranslate" translate="no">%s</span></dd></div>' % esc(sizes)
     st = ser_txt(m)
     if st:
         row("السيري", st)
@@ -286,7 +286,7 @@ def build_page(m, cats, models, by_index):
 </main>
 %(footer)s
 <script src="script.js?v=%(sv)s" defer></script>
-<script src="/dressingo/track.js?v=2" defer></script>
+<script src="track.js?v=4" defer></script>
 <script>
 (function(){var b=document.getElementById("mp-share");if(!b)return;
 b.addEventListener("click",function(){

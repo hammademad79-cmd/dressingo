@@ -525,6 +525,7 @@
       applyFull('ar');
       applyMeta('ar');
       applyAria(null, 'ar');
+      protectNoTranslate('ar');
       return;
     }
     if (lang === 'en') {
@@ -533,6 +534,7 @@
       applyFull('en');
       glossify(document.body);
       applyAria(null, 'en');
+      protectNoTranslate('en');
     } else {
       unwrapGloss();
     }
@@ -680,13 +682,8 @@
     glossTimer = setTimeout(function () {
       if (desired === 'ar') return;
       lastRetranslate = Date.now();
-      var sel = document.querySelector('.goog-te-combo');
-      if (sel) {
-        if (sel.value === desired) sel.value = '';
-        sel.value = desired;
-        sel.dispatchEvent(new Event('change'));
-      }
-      if (desired === 'en') { applyMeta('en'); applyFull('en'); applyAria(null, 'en'); }
+      forceTranslate();
+      if (desired === 'en') { applyMeta('en'); applyFull('en'); applyAria(null, 'en'); protectNoTranslate('en'); }
     }, wait);
   }
   function watchDynamic() {
@@ -708,6 +705,7 @@
           var tn = m.target;
           if (tn && tn.nodeValue && /[\u0600-\u06FF]/.test(tn.nodeValue)) {
             if (en && tn.parentNode && !isSkipped(tn.parentNode)) glossTextNode(tn);
+            if (en) protectNoTranslate('en');
             arabic = true;
           }
           continue;
@@ -719,6 +717,7 @@
           if (nd.nodeType === 3) {
             if (/[\u0600-\u06FF]/.test(nd.nodeValue || '')) {
               if (en && nd.parentNode && !isSkipped(nd.parentNode)) glossTextNode(nd);
+              if (en) protectNoTranslate('en');
               arabic = true;
             }
           } else if (nd.nodeType === 1) {
@@ -726,7 +725,7 @@
               if (en && !isSkipped(nd)) glossify(nd);
               arabic = true;
             }
-            if (en) { applyFull('en'); applyAria(nd, 'en'); }
+            if (en) { applyFull('en'); applyAria(nd, 'en'); protectNoTranslate('en'); }
           }
         }
       }
@@ -735,6 +734,62 @@
     gmo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label'] });
     window.__dgGlossMo = gmo;
   }
+
+
+  /* ---------- عناصر لازم تضل زي ما هي بالترجمة: المقاسات والأكواد ---------- */
+  var NT_SEL = '.mp-dl dd[dir="ltr"],.mp-dl dd[dir="LTR"],h1.mp-h span[dir="ltr"],.pni-code,.code b,.mp-ch b';
+  function protectNoTranslate(lang) {
+    try {
+      var els = document.querySelectorAll(NT_SEL), i, el;
+      for (i = 0; i < els.length; i++) {
+        el = els[i];
+        if (lang === 'ar') {
+          if (el.getAttribute('data-dg-nt')) {
+            el.removeAttribute('data-dg-nt');
+            el.removeAttribute('translate');
+            el.classList.remove('notranslate');
+          }
+          continue;
+        }
+        if (el.getAttribute('data-dg-nt')) continue;
+        el.setAttribute('data-dg-nt', '1');
+        el.setAttribute('translate', 'no');
+        el.classList.add('notranslate');
+      }
+    } catch (e) {}
+  }
+  /* ---------- إعادة الترجمة عند إضافة كروت جديدة (عرض المزيد / بحث / فلترة) ---------- */
+  function forceTranslate() {
+    try {
+      var tries = 0;
+      var iv = setInterval(function () {
+        var sel = document.querySelector('.goog-te-combo');
+        if (!sel) { if (++tries > 40) clearInterval(iv); return; }
+        clearInterval(iv);
+        sel.value = '';
+        sel.dispatchEvent(new Event('change'));
+        setTimeout(function () {
+          try {
+            sel.value = desired;
+            sel.dispatchEvent(new Event('change'));
+          } catch (e) {}
+        }, 90);
+      }, 150);
+    } catch (e) {}
+  }
+  window.dgLangRefresh = function (root) {
+    try {
+      if (desired === 'ar') return;
+      if (desired === 'en') {
+        glossify(root && root.nodeType === 1 ? root : document.body);
+        applyMeta('en');
+        applyFull('en');
+        applyAria(null, 'en');
+      }
+      protectNoTranslate(desired);
+      forceTranslate();
+    } catch (e) {}
+  };
 
   function boot() {
     injectCss();
