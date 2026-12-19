@@ -14,37 +14,43 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Patch script, generator, service worker
+      - name: Patch script, index, generator, service worker
         run: |
           python3 - <<'PY'
-          import io
+          import io, re
 
-          def edit(p, pairs):
-              s = io.open(p, encoding='utf-8').read()
-              changed = False
-              for a, b in pairs:
-                  if a in s:
-                      s = s.replace(a, b, 1)
-                      changed = True
-                  elif b in s:
-                      continue
-                  else:
-                      raise SystemExit('missing in %s: %r' % (p, a[:70]))
-              if changed:
+          def load(p):
+              return io.open(p, encoding='utf-8').read()
+
+          def save(p, s, s0):
+              if s != s0:
                   io.open(p, 'w', encoding='utf-8').write(s)
                   print('patched', p)
+              else:
+                  print('no change', p)
 
-          edit('script.js', [
-              ("<li><span>\u0627\u0644\u0633\u064a\u0631\u064a</span><b>", "<li><span>\u0627\u0644\u0633\u064a\u0631\u064a</span> <b>"),
-              ("' \u0645\u0648\u062f\u064a\u0644 \u0645\u0646 '+left+')'", "' \u0645\u0646 '+list.length+' \u0645\u0648\u062f\u064a\u0644)'"),
-          ])
-          edit('tools/generate_model_pages.py', [
-              ("<div><dt>%s</dt><dd%s>%s</dd></div>", "<div><dt>%s</dt> <dd%s>%s</dd></div>"),
-          ])
-          edit('sw.js', [
-              ("var V = 'dg-v5';", "var V = 'dg-v6';"),
-              ("'./styles.css?v=16', './script.js?v=15'", "'./styles.css?v=13', './script.js?v=14'"),
-          ])
+          # 1) a real space between a meta label and its value (cards and model pages)
+          for p in ('script.js', 'index.html'):
+              s0 = load(p)
+              s = re.sub(r'<li><span>([^<]*)</span><b', r'<li><span>\1</span> <b', s0)
+              save(p, s, s0)
+
+          # 2) «عرض المزيد» says how many of the total it adds
+          s0 = load('script.js')
+          s = re.sub(r"Math\.min\(PAGE,left\)\+'[^']*'\+left\+'\)",
+                     "Math.min(PAGE,left)+'\u0645\u0646 '+list.length+' \u0645\u0648\u062f\u064a\u0644)", s0)
+          save('script.js', s, s0)
+
+          # 3) the model page generator writes the same space
+          s0 = load('tools/generate_model_pages.py')
+          s = s0.replace('<div><dt>%s</dt><dd%s>%s</dd></div>', '<div><dt>%s</dt> <dd%s>%s</dd></div>')
+          save('tools/generate_model_pages.py', s, s0)
+
+          # 4) fresh cache in the service worker
+          s0 = load('sw.js')
+          s = s0.replace("var V = 'dg-v5';", "var V = 'dg-v6';").replace(
+              "'./styles.css?v=16', './script.js?v=15'", "'./styles.css?v=13', './script.js?v=14'")
+          save('sw.js', s, s0)
           PY
       - name: Append v17 CSS
         run: |
