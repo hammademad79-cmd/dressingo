@@ -304,7 +304,7 @@ function suggestHTML(gs,it){
   out+='<section class="cs-sec"><h3>أكمل الكرتونة — '+esc(label(g.key))+'</h3><p class="cs-sub">ناقص من '+(RANGE.min-g.pcs)+' إلى '+(RANGE.max-g.pcs)+' قطعة تقريباً — اقتراحات من نفس المصنع (العدد تقديري)</p>';
   cands.forEach(function(m,idx){
    var pps=seriPcs(m),n=units(m),q=Math.max(1,Math.ceil(needMin/pps)),ui=unitInfo(m);
-   var pl=fmt(m.p)+" "+ui.note+(n>1?" · السيري ("+Math.round(n*pk(m))+" قطع) "+fmt(m.p*n):"");
+   var pl=fmt(m.p)+" "+ui.note+(n>1?" · السيري ("+Math.round(n*pk(m))+" قطعة) "+fmt(m.p*n):"");
    out+='<div class="cs-row"><a class="cs-th" href="'+mUrl(m)+'"><img src="'+esc((m.img||[])[0]||"")+'" alt="" width="70" height="88" loading="lazy"></a><div class="cs-info"><a class="cs-name" href="'+mUrl(m)+'">كود '+esc(m.c)+' · '+esc(m.g||"")+'</a><span class="cs-price">'+esc(pl)+'</span><span class="cs-g">'+esc(label(g.key))+'</span><div class="cs-btns">'+(idx===0?'<button type="button" class="cs-add cs-pri" data-id="'+esc(m.id)+'" data-q="'+q+'">كمّل الناقص (+'+q+' سيري)</button>':"")+'<button type="button" class="cs-add" data-id="'+esc(m.id)+'" data-q="1">+ سيري ('+pps+' قطعة)</button></div></div></div>';
   });
   out+="</section>";
@@ -407,3 +407,11 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* Dressingo — engage.js: إرجاع الزوار (نافذة المغادرة، حفظ السلة/المفضلة واسترجاعها، تثبيت التطبيق، Meta Pixel، نموذج الكتالوج). */
+(function(){try{
+if(window.__dgEngLoaded)return;window.__dgEngLoaded=1;
+var cs=document.currentScript, base=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/dressingo/';
+var s=document.createElement('script');s.src=base+'engage.js?v=1';s.async=true;
+(document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
