@@ -139,8 +139,8 @@ function viewedMsg(){
 }
 
 /* ---------- (4) Meta Pixel — يشتغل بس لما يكون في ID بـ data/pixel.json ---------- */
-var PX=false;
-function px(ev,params){try{if(PX&&window.fbq)window.fbq("track",ev,params||{})}catch(e){}}
+var PX=false,PXQ=[];
+function px(ev,params){try{if(PX&&window.fbq){window.fbq("track",ev,params||{})}else if(!PX&&PXQ.length<40){PXQ.push([ev,params||{}])}}catch(e){}}
 function initPixel(){
  try{
   fetch(BASE+"data/pixel.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -149,6 +149,7 @@ function initPixel(){
    if(window.fbq&&window.fbq.loaded){PX=true;return}
    (function(f,b,e,v){if(f.fbq)return;var n=f.fbq=function(){if(n.callMethod)n.callMethod.apply(n,arguments);else n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];var t=b.createElement(e);t.async=!0;t.src=v;var s=b.getElementsByTagName(e)[0];if(s&&s.parentNode)s.parentNode.insertBefore(t,s);else (b.head||b.documentElement).appendChild(t)})(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
    window.fbq("init",id);window.fbq("track","PageView");PX=true;
+   var q=PXQ;PXQ=[];for(var i=0;i<q.length;i++){try{window.fbq("track",q[i][0],q[i][1])}catch(e){}}
   }).catch(function(){});
  }catch(e){}
 }
