@@ -11,7 +11,7 @@ var CORE = [
   './blog/import-clothes-from-turkey.html', './blog/order-from-dressingo-whatsapp.html',
   './blog/shipping-istanbul-to-arab-countries.html', './blog/what-is-seri-turkish-wholesale.html',
   './data/catalog.json', './data/groups.json', './data/prices.json', './data/mn.json', './data/dg.css?v=2',
-  './styles.css?v=13', './script.js?v=14', './lang.js?v=1', './track.js?v=2', './engage.js?v=1',
+  './styles.css?v=13', './script.js?v=14', './lang.js?v=2', './track.js?v=2', './engage.js?v=1',
   './data/pixel.json', './data/site.json',
   './manifest.webmanifest',
   './img/pwa-192.png', './img/pwa-512.png', './img/logo-mark.svg',

@@ -95,7 +95,7 @@ window.addEventListener("pagehide",function(){ if(visStart){base+=(Date.now()-vi
 var cs=document.currentScript, base=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/dressingo/';
 if(window.__dgLangLoaded||document.getElementById('dgLang'))return;
 window.__dgLangLoaded=1;
-var s=document.createElement('script');s.src=base+'lang.js?v=1';s.async=true;
+var s=document.createElement('script');s.src=base+'lang.js?v=2';s.async=true;
 (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
 
