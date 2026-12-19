@@ -618,3 +618,7 @@ section h2,.hero h1,.cat-hero h1,.mp-h,.sheet h2,.mp-g,.card .code b{letter-spac
 
 /* trust links in footer */
 .foot-links{margin:10px 0 0;font-size:12px;color:#b7b0a2;line-height:1.9}.foot-links a{color:#e6c98c;text-decoration:underline;text-underline-offset:2px}
+
+/* language switch (AR/EN) */
+.dg-lang-btn{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid #3a3324;border-radius:999px;color:#e6c98c;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.dg-lang-btn:hover{border-color:#c9a86a}

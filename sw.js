@@ -1,12 +1,12 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v13';
+var V = 'dg-v14';
 var CORE = [
   './', './index.html',
   './women.html', './men.html', './modest.html', './sets.html', './shorts.html',
   './lingerie.html', './women_underwear.html', './men_underwear.html', './socks.html',
   './kids.html', './broken_series.html', './model.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
-  './blog/', './blog/index.html',
+  './blog/', './blog/index.html', './en/', './en/index.html', './en/women.html', './en/men.html', './en/modest.html', './en/sets.html', './en/shorts.html', './en/lingerie.html', './en/women_underwear.html', './en/men_underwear.html', './en/socks.html', './en/broken_series.html', './en/cart.html', './en/model.html', './en/shipping.html', './en/about.html', './en/privacy.html', './en/terms.html', './en/returns.html', './en.js?v=1', './lang-en.js?v=1',
   './blog/choose-pyjamas-homewear-by-season.html', './blog/customs-paperwork-basics.html',
   './blog/import-clothes-from-turkey.html', './blog/order-from-dressingo-whatsapp.html',
   './blog/shipping-istanbul-to-arab-countries.html', './blog/what-is-seri-turkish-wholesale.html',

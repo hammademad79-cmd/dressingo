@@ -1,5 +1,6 @@
 (function(){try{var u=navigator.userAgent||"";if(/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Instagram|Messenger|MessengerLite|; wv\)/.test(u))document.documentElement.classList.add("iab")}catch(e){}})();
 (function(){
+var NEW24={"900":1,"901":1,"902":1,"918":1,"929":1,"940":1,"942":1,"723":1,"340":1,"205":1,"960":1,"354":1,"061":1,"091":1,"2078":1,"532":1,"529":1,"574":1,"346":1,"355":1,"8945-7":1,"021":1,"4101":1,"335":1};
 var WA="905334491040",WAD="+90 533 449 10 40",KEY="dt_list_v1",BKEY="dt_buyer_v1";
 var COUNTRIES=["السعودية", "الإمارات", "الكويت", "قطر", "البحرين", "عُمان", "العراق", "الأردن", "فلسطين", "لبنان", "سوريا", "اليمن", "مصر", "ليبيا", "تونس", "الجزائر", "المغرب", "السودان", "موريتانيا", "الصومال", "جيبوتي", "جزر القمر"];
 function load(){try{var l=JSON.parse(localStorage.getItem(KEY))||[];return l.filter(function(it){return it&&it.c}).map(function(it){it.q=Math.max(1,Math.min(99,parseInt(it.q,10)||1));return it})}catch(e){return[]}}
@@ -267,7 +268,7 @@ function applyCatalog(d){
  if(!d)return;
  fixGroups(d);
  var cats={};(d.cats||[]).forEach(function(c){cats[c.key]=c});
- var vis=(d.models||[]).filter(function(m){return !m.off&&cats[m.cat]});
+ var vis=(d.models||[]).filter(function(m){return !m.off&&cats[m.cat]});vis.forEach(function(m){if(m.new&&!NEW24[m.c])m.new=0;if(m.new)m.newD=1});
  var grid=document.getElementById("grid");
  if(grid&&grid.dataset.cat){
   var k=grid.dataset.cat,c=cats[k]||{title:"",groups:[]},ms=vis.filter(function(m){return m.cat===k});

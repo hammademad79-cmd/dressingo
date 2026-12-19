@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://hammademad79-cmd.github.io/dressingo"
 WA = "905334491040"
 TODAY = "2026-12-19"
-SCRIPT_V = "15"
+SCRIPT_V = "16"
 
 WA_ICON = (
     '<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" '
@@ -352,6 +352,8 @@ def build_sitemap(models, cats):
     add(BASE + "/blog/", "0.8")
     for tp in ["about.html", "shipping.html", "privacy.html", "terms.html", "returns.html"]:
         add("%s/%s" % (BASE, tp), "0.5")
+    for ep in ["index", "women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "broken_series", "cart", "shipping", "about", "privacy", "terms", "returns"]:
+        add("%s/en/%s.html" % (BASE, ep), "0.5")
     blog_posts = [
         "blog/choose-pyjamas-homewear-by-season.html",
         "blog/customs-paperwork-basics.html",
@@ -475,7 +477,11 @@ def main():
     cat_path = os.path.join(ROOT, "data", "catalog.json")
     d = json.load(open(cat_path, encoding="utf-8"))
     cats = {c["key"]: c for c in d.get("cats", [])}
+    NEW24 = {"900","901","902","918","929","940","942","723","340","205","960","354","061","091","2078","532","529","574","346","355","8945-7","021","4101","335"}
     models = [m for m in d.get("models", []) if not m.get("off") and m.get("cat") in cats]
+    for m in models:
+        if m.get("new") and m.get("c") not in NEW24:
+            m.pop("new", None)
     out_dir = os.path.join(ROOT, "model")
     os.makedirs(out_dir, exist_ok=True)
 
