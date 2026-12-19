@@ -7,6 +7,8 @@ on:
       - 'data/mn.json'
       - 'data/catalog.json'
       - 'data/sizes_next.json'
+      - 'data/prices.json'
+      - 'tools/add_offers.py'
 permissions:
   contents: write
 jobs:
@@ -48,6 +50,7 @@ jobs:
           print('MN images synced:', n)
           PY
           python3 tools/generate_model_pages.py
+          python3 tools/add_offers.py
       - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
