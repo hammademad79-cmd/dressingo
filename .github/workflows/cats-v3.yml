@@ -1,4 +1,4 @@
-# run 2 — category tiles v3 A
+# run 3 — category tiles v3 A
 name: Category tiles v3 A (live)
 on:
   workflow_dispatch:
@@ -16,7 +16,20 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install deps
-        run: python3 -m pip install --quiet pillow matplotlib
+        run: python3 -m pip install --quiet pillow matplotlib cairosvg
+      - name: Provide convert shim (cairosvg)
+        run: |
+          mkdir -p "$HOME/bin"
+          cat > "$HOME/bin/convert" <<'PY'
+          #!/usr/bin/env python3
+          import sys, cairosvg
+          a = sys.argv[1:]
+          src = [x for x in a if x.endswith('.svg')][0]
+          dst = [x for x in a if x.endswith('.png')][0]
+          cairosvg.svg2png(url=src, write_to=dst, output_width=220, output_height=220)
+          PY
+          chmod +x "$HOME/bin/convert"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
       - name: Render 12 scene images (img/cats/*.webp)
         run: python3 tools/mk_cats_scenes.py
       - name: Patch home (AR+EN), CSS, script.js, sw.js
