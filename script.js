@@ -280,8 +280,9 @@ function applyCatalog(d){
    ch.innerHTML='<button type="button" class="chip on" data-line="">الكل</button>'+gs.map(function(g){return '<button type="button" class="chip" data-line="'+esc(g)+'">'+esc(g)+'</button>'}).join("");ch.hidden=!gs.length}
   buildFilters(ms);
  }
- var tiles=document.querySelectorAll(".tiles .tile");
- tiles.forEach(function(t){var k=(t.getAttribute("href")||"").replace(".html","");if(k==="kids"){t.remove();return}var ms=vis.filter(function(m){return m.cat===k});var sm=t.querySelector("small");if(sm)sm.textContent=ms.length+" موديل";var im=t.querySelector("img");if(im&&ms[0]&&ms[0].img)im.src=ms[0].img[0]});
+ /* v21: category tiles are scene cards (img/cats/*.webp) — only refresh the live model count under each */
+ var tiles=document.querySelectorAll(".tiles .tile[data-tile]");
+ tiles.forEach(function(t){var k=t.getAttribute("data-tile");if(!k)return;var ms=vis.filter(function(m){return m.cat===k});var sm=t.querySelector("small");if(sm)sm.textContent=ms.length+" موديل"});
  var fb=document.querySelector(".hero .facts li b");if(fb)fb.textContent=vis.length;
  var nr=document.getElementById("new-rail");
  if(nr){var out=[];(d.cats||[]).forEach(function(c){if(c.key==="kids")return;vis.filter(function(m){return m.cat===c.key&&!m.f}).slice(0,2).forEach(function(m){out.push([m,c])})});
@@ -335,8 +336,7 @@ var op=document.getElementById("lb-open");if(op&&dlg)op.addEventListener("click"
 var cl=document.getElementById("sheet-close");if(cl)cl.addEventListener("click",closeSheet);
 var cr=document.getElementById("sheet-clear");if(cr)cr.addEventListener("click",function(){list=[];save(list);render();closeSheet()});
 var q=document.getElementById("q");
-/* v15: the kids section (2 models) stays reachable by its link, but the home page no longer advertises it. */
-try{document.querySelectorAll('.tiles .tile[href="kids.html"]').forEach(function(t){t.remove()})}catch(e){}
+/* v21: the kids section is one of the 12 home scene cards — no longer removed from the home page. */
 /* v12: the grid shows 24 models, «عرض المزيد» adds 24 more; search and chips filter the full list. */
 var PAGE=24,GRID=null,CARDV="16";
 /* v15: the search box matches the model code or the section/model name (accents, alef and ta-marbuta folded). */

@@ -641,3 +641,23 @@ html[dir="ltr"] .wa-fab{right:14px;left:auto}
 body.has-list .wa-fab{bottom:calc(92px + env(safe-area-inset-bottom))}
 .top-wa{display:none!important}
 @media print{.wa-fab{display:none!important}}
+/* ---------- v21 (20 Dec 2026): category tiles v3 A — vivid scene cards, 3 columns on cream ---------- */
+.cats .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.cats .tiles .tile{background:#fff;border:1px solid var(--line);border-radius:15px;aspect-ratio:auto;height:auto;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh1);color:var(--ink);isolation:auto;text-decoration:none}
+.cats .tiles .tile:hover{border-color:var(--gd);box-shadow:var(--sh2)}
+.cats .tiles .tile img{position:static;top:auto;right:auto;bottom:auto;left:auto;width:100%;height:auto;aspect-ratio:450/352;object-fit:cover;object-position:center;background:#f6e7dc;border:0;transition:none;display:block}
+.cats .tiles .tile:hover img{transform:none}
+.cats .tiles .tile-t{position:static;inset:auto;flex:1;padding:9px 7px 10px;background:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.cats .tiles .tile-t b{font-size:clamp(11.5px,3.15vw,13.5px);color:var(--ink);font-weight:800;line-height:1.36}
+.cats .tiles .tile-t small{color:var(--gd-ink);font-weight:800;font-size:clamp(10.6px,2.9vw,12.4px);line-height:1.4;margin-top:auto;padding-top:4px}
+@media (min-width:640px){
+ .cats .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+ .cats .tiles .tile-t{padding:11px 10px 12px}
+ .cats .tiles .tile-t b{font-size:14.5px}
+ .cats .tiles .tile-t small{font-size:12.5px}
+}
+@media (min-width:980px){
+ .cats .tiles{gap:18px}
+ .cats .tiles .tile-t b{font-size:15.5px}
+ .cats .tiles .tile-t small{font-size:13px}
+}
