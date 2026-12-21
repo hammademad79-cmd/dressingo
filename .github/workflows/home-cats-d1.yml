@@ -1,0 +1,29 @@
+name: Home cats D1
+on:
+  push:
+    paths:
+      - '.github/workflows/home-cats-d1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Patch home + en + styles + script + sw
+        run: python3 tools/cats_d1_patch.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "D1 home: new arrivals rail above categories, 10 cat tiles 2-col, WhatsApp bar, /en/ same, cache dg-v21"
+            git push
+          fi
