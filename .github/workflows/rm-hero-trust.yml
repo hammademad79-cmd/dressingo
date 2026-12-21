@@ -1,0 +1,28 @@
+name: Remove hero trust line (21 Dec)
+on:
+  push:
+    paths:
+      - '.github/workflows/rm-hero-trust.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Remove hero-trust line
+        run: python3 tools/rm_hero_trust_2026_12_21.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "إزالة سطر الثقة من الهيرو (index.html + /en/) — 21/12"
+            git push
+          fi
