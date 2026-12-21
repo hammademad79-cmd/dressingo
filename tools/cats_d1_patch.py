@@ -131,7 +131,7 @@ newblock = (
 ' var nr=document.getElementById("new-rail");\n'
 ' if(nr){var nm=vis.filter(function(m){return m.newD&&m.cat!=="kids"}).slice(0,6);\n'
 '  nr.innerHTML=nm.map(function(m){var c=cats[m.cat]||{title:"",key:m.cat},im=(m.img||[])[0];\n'
-'   return \'<a class="nwc" href="\'+esc(mUrl(m))+\'"><span class="nwc-ph">\'+(im?\'<img src="\'+esc(im)+'" alt="\'+esc(String(m.c))+\' \u2014 \'+esc(c.title)+'" loading="lazy" decoding="async" width="\'+(m.w||480)+'" height="\'+(m.h||600)+'\">\':\'<span class="ph-noimg"><span class="pni-code" dir="ltr">\'+esc(String(m.c))+\'</span></span>\')+\'<span class="nwc-b">\u062c\u062f\u064a\u062f</span></span><span class="nwc-t"><b class="nwc-c" dir="ltr">\'+esc(String(m.c))+\'</b><span class="nwc-k">\'+esc(c.title)+\'</span></span></a>\'}).join("");\n'
+'   return \'<a class="nwc" href="\'+esc(mUrl(m))+\'"><span class="nwc-ph">\'+(im?\'<img src="\'+esc(im)+\'" alt="\'+esc(String(m.c))+\' \u2014 \'+esc(c.title)+\'" loading="lazy" decoding="async" width="\'+(m.w||480)+\'" height="\'+(m.h||600)+\'">\':\'<span class="ph-noimg"><span class="pni-code" dir="ltr">\'+esc(String(m.c))+\'</span></span>\')+\'<span class="nwc-b">\u062c\u062f\u064a\u062f</span></span><span class="nwc-t"><b class="nwc-c" dir="ltr">\'+esc(String(m.c))+\'</b><span class="nwc-k">\'+esc(c.title)+\'</span></span></a>\'}).join("");\n'
 '  var ns=nr.closest(".newin");if(ns)ns.hidden=!nm.length}\n'
 )
 s = s[:start] + newblock + s[end:]
@@ -186,4 +186,82 @@ else:
 
 # ---------------- sw.js: cache bump ----------------
 w = rd('sw.js')
-w = re.sub(r"var V = 'dg-v\d+';
+w = re.sub(r"var V = 'dg-v\d+';", "var V = 'dg-v21';", w, count=1)
+w = w.replace("'./styles.css?v=14'", "'./styles.css?v=15'").replace("'./script.js?v=18'", "'./script.js?v=19'")
+assert "dg-v21" in w and "styles.css?v=15" in w and "script.js?v=19" in w
+wr('sw.js', w)
+print('sw.js ok')
+
+# ---------------- tools/gen_en_pages.py: keep generator in sync ----------------
+g = rd('tools/gen_en_pages.py')
+# styles ref inside page()
+g = g.replace('<link rel="stylesheet" href="../styles.css?v=14">', '<link rel="stylesheet" href="../styles.css?v=15">')
+# tile order
+g2 = re.sub(r"TILE_CATS = \[\n(?:[^\n]*\n)*?\]\n", """TILE_CATS = [
+    ('women', "Women's pyjamas & homewear"),
+    ('women_underwear', "Women's underwear"),
+    ('shorts', 'Satin sets'),
+    ('broken_series', 'Outlet & broken series'),
+    ('men_underwear', "Men's underwear"),
+    ('men', "Men's pyjamas & sets"),
+    ('sets', 'Satin sleep sets & robes'),
+    ('lingerie', 'Lingerie'),
+    ('modest', "Women's sets & dresses"),
+    ('socks', 'Socks'),
+]
+""", g, count=1)
+assert g2 != g
+g = g2
+# wa tile -> WhatsApp bar below the grid
+old_wa = "tiles += '<a class=\"tile\" data-tile=\"wa\" href=\"https://wa.me/%s?text=%s\" target=\"_blank\" rel=\"noopener\"><img src=\"../img/cats/wa.webp\" alt=\"\" width=\"450\" height=\"352\" loading=\"lazy\" decoding=\"async\"><span class=\"tile-t\"><b>Want to ask about a model?</b><small>Message us on WhatsApp</small></span></a>' % (WA, WA_TILE_TEXT)"
+assert old_wa in g, 'gen wa tile line not found'
+new_wa = "wa_bar = '<a class=\"wa-bar\" href=\"https://wa.me/%s?text=%s\" target=\"_blank\" rel=\"noopener\"><span class=\"wa-bar-ic\" aria-hidden=\"true\">%s</span><span class=\"wa-bar-t\"><b>Want to ask about a model?</b><small>Message us on WhatsApp</small></span><span class=\"wa-bar-b\">WhatsApp</span></a>' % (WA, WA_TILE_TEXT, WA_ICON)"
+g = g.replace(old_wa, new_wa)
+# newin above cats + wa bar under tiles; replace old New arrivals section with new rail + hidden en-new
+old_block = """<section class="srch-res" id="srch-res" aria-live="polite" hidden><div class="srch-in"><h2 class="sec" id="srch-h">Search results</h2><div class="grid" id="srch-grid"></div></div></section>
+<section class="cats" id="cats" aria-labelledby="cats-h">
+ <h2 id="cats-h">Sections</h2>
+ <p class="muted">Choose a section and browse every model with its code.</p>
+ <div class="tiles">%(tiles)s</div>
+</section>
+<section class="wrap" style="max-width:1100px;margin:0 auto;padding:20px 16px">
+ <h2 class="sec">New arrivals</h2>
+ <div class="grid" id="en-new"></div>
+</section>"""
+assert old_block in g, 'gen index block not found'
+new_block = """<section class="srch-res" id="srch-res" aria-live="polite" hidden><div class="srch-in"><h2 class="sec" id="srch-h">Search results</h2><div class="grid" id="srch-grid"></div></div></section>
+<section class="newin" id="newin" aria-labelledby="new-h">
+ <h2 id="new-h">New arrivals</h2>
+ <p class="muted">Latest production — swipe for more</p>
+ <div class="rail" id="new-rail-en"></div>
+</section>
+<div hidden><div class="grid" id="en-new"></div></div>
+<section class="cats" id="cats" aria-labelledby="cats-h">
+ <h2 id="cats-h">Sections</h2>
+ <p class="muted">Choose a section and browse every model with its code.</p>
+ <div class="tiles">%(tiles)s</div>
+ %(wa_bar)s
+</section>"""
+g = g.replace(old_block, new_block)
+g = g.replace("''' % dict(wa=WA, ic=WA_ICON, total=total, tiles=tiles)", "''' % dict(wa=WA, ic=WA_ICON, total=total, tiles=tiles, wa_bar=wa_bar)")
+# add EN rail script to TILES_COUNT_JS
+en_rail = """EN_NEW_RAIL_JS = '''<script id="en-new-rail">
+(function(){try{fetch('../data/catalog.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.models)return;var box=document.getElementById('new-rail-en');if(!box)return;var EN={women:"Women's pyjamas & homewear",men:"Men's pyjamas & sets",modest:"Women's sets & dresses",sets:"Satin sleep sets & robes",shorts:"Satin sets",lingerie:"Lingerie",socks:"Socks",women_underwear:"Women's underwear",men_underwear:"Men's underwear",broken_series:"Outlet & broken series"};var ms=d.models.filter(function(m){return !m.off&&m.new&&m.cat!=='kids'}).slice(0,6);box.innerHTML=ms.map(function(m){var im=(m.img||[])[0],lb=EN[m.cat]||'';return '<a class="nwc" href="model.html?c='+encodeURIComponent(m.id)+'"><span class="nwc-ph">'+(im?'<img src="../'+im+'" alt="Model '+m.c+' \\u2014 '+lb+'" loading="lazy" decoding="async" width="'+(m.w||480)+'" height="'+(m.h||600)+'">':'')+'<span class="nwc-b">New</span></span><span class="nwc-t"><b class="nwc-c" dir="ltr">'+m.c+'</b><span class="nwc-k">'+lb+'</span></span></a>'}).join('');var ns=box.closest('.newin');if(ns)ns.hidden=!ms.length}).catch(function(){})}catch(e){}})();
+</script>
+'''
+"""
+g = g.replace("page('index.html', 'Dressingo Toptan | Turkish wholesale", en_rail + "page('index.html', 'Dressingo Toptan | Turkish wholesale", 1)
+g = g.replace("index_body, extra=TILES_COUNT_JS)", "index_body, extra=TILES_COUNT_JS + EN_NEW_RAIL_JS)")
+wr('tools/gen_en_pages.py', g)
+print('gen_en_pages.py ok')
+
+# ---------------- sanity checks ----------------
+hi = rd('index.html'); ei = rd('en/index.html')
+assert hi.count('class="tile"') == 10, hi.count('class="tile"')
+assert ei.count('class="tile"') == 10, ei.count('class="tile"')
+assert 'data-tile="wa"' not in hi and 'data-tile="kids"' not in hi
+assert 'data-tile="wa"' not in ei and 'data-tile="kids"' not in ei
+assert 'id="new-rail"' in hi and 'id="new-rail-en"' in ei and 'id="en-new"' in ei
+assert 'class="wa-bar"' in hi and 'class="wa-bar"' in ei
+assert 'hero-new' not in hi
+print('ALL OK')

@@ -27,3 +27,4 @@ jobs:
             git commit -m "D1 home: new arrivals rail above categories, 10 cat tiles 2-col, WhatsApp bar, /en/ same, cache dg-v21"
             git push
           fi
+# retry 1
