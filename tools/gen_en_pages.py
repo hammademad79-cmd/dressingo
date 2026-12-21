@@ -117,7 +117,6 @@ index_body = '''
    <a class="btn-ghost" href="https://wa.me/%(wa)s" target="_blank" rel="noopener">%(ic)s Order on WhatsApp</a></div>
    <form class="hsearch" id="hsearch" role="search"><label class="vh" for="hq">Search by code</label><input type="search" id="hq" name="q" inputmode="search" placeholder="Search by code, e.g. 4210-2" autocomplete="off"><button type="submit" class="btn-dark">Search</button></form>
    <ul class="facts"><li><b id="en-facts">%(total)d</b><span>models</span></li><li><b>Carton</b><span>minimum order</span></li><li><b>Shipping</b><span>to the Arab world</span></li></ul>
-   <p class="hero-trust">Since 2020 · Video call before ordering · Payment in stages through your freight forwarder</p>
   </div>
  </div>
 </section>
