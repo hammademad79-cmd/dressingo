@@ -758,3 +758,19 @@ body.has-cart .wa-fab{bottom:calc(84px + env(safe-area-inset-bottom))}
  .fx{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
  .fx::-webkit-scrollbar{display:none}
 }
+
+/* ---------- v25 (21 Dec 2026): card header — code + factory chip + heart on one row, title under ---------- */
+.card .code{flex-wrap:nowrap;align-items:center;gap:5px;min-height:32px}
+.card .code>a{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.card .code b{font-size:16px}
+.card .code .gchip{flex:0 1 auto;min-width:0;font-size:11px;padding:1px 6px;line-height:1.5}
+.card .code .fav-btn{flex:none;margin-inline-start:auto;width:30px;height:30px;min-width:30px;min-height:30px}
+.card .code .fav-btn svg{width:15px;height:15px}
+@media (max-width:639px){
+ .card .code{gap:3px;min-height:30px}
+ .card .code>a{font-size:10.5px}
+ .card .code b{font-size:15.5px}
+ .card .code .gchip{font-size:10px;padding:1px 4px}
+ .card .code .fav-btn{width:26px;height:26px;min-width:26px;min-height:26px}
+ .card .code .fav-btn svg{width:14px;height:14px}
+}

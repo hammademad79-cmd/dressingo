@@ -57,7 +57,7 @@ def page(fname, title, desc, body, ar_file=None, robots='index, follow, max-imag
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="../img/icon.png" sizes="192x192"><link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/tajawal-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=15">
+<link rel="stylesheet" href="../styles.css?v=19">
 <link rel="canonical" href="%(canon)s">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -76,7 +76,7 @@ def page(fname, title, desc, body, ar_file=None, robots='index, follow, max-imag
 %(body)s
 </main>
 %(footer)s
-<script src="../en.js?v=3" defer></script>
+<script src="../en.js?v=5" defer></script>
 <script src="../lang-en.js?v=3" defer></script>
 %(extra)s</body>
 </html>

@@ -240,7 +240,6 @@ function fixSite(s){try{(s.steps||[]).forEach(function(x){if(x.d)x.d=x.d.replace
   if(x.t==="ابعت الأكواد على واتساب"){x.t="افتح «السلة» وابعت الطلب";x.d="بزر «أرسل الطلب» أو «أرسل عالواتساب» برسالة وحدة، ومنرد عليك بالألوان والمقاسات المتوفرة."}});
  (s.terms||[]).forEach(function(x){if(x.t==="السعر")x.d="للقطعة أو للطقم حسب الموديل (مكتوب على صفحة كل موديل)، والجوارب بالدزينة (12 زوج).";
   if(x.t==="الحد الأدنى للطلب")x.d="كرتونة واحدة — تقديري تقريباً من 50 إلى 80 قطعة (يزيد أو ينقص حسب القطعة — ممكن يوصل 20 لفساتين الأعراس) أو 30 كيلو وما فوق."});
- if(s.feat_title)s.feat_title=String(s.feat_title).replace("الشتا","الشتاء");
  if(s.lead)s.lead=String(s.lead).replace("جرابات","جوارب");
 }catch(e){}return s}
 function get(p){return fetch(p,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
