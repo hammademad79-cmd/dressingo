@@ -285,9 +285,10 @@ function applyCatalog(d){
  tiles.forEach(function(t){var k=t.getAttribute("data-tile");if(!k)return;var ms=vis.filter(function(m){return m.cat===k});var sm=t.querySelector("small");if(sm)sm.textContent=ms.length+" موديل"});
  var fb=document.querySelector(".hero .facts li b");if(fb)fb.textContent=vis.length;
  var nr=document.getElementById("new-rail");
- if(nr){var out=[];(d.cats||[]).forEach(function(c){if(c.key==="kids")return;vis.filter(function(m){return m.cat===c.key&&!m.f}).slice(0,2).forEach(function(m){out.push([m,c])})});
-  nr.innerHTML=out.map(function(x){var h=card(x[0],x[1].title),l='<p class="cat-l">'+esc(x[1].title)+'</p>';return '<div class="nw">'+(h.indexOf(l)>=0?h.replace(l,'<a class="cat-l nw-l" href="'+esc(x[1].key)+'.html">'+esc(x[1].title)+' ‹</a>'):h)+'</div>'}).join("");
-  var ns=nr.closest(".newin");if(ns)ns.hidden=!out.length}
+ if(nr){var nm=vis.filter(function(m){return m.newD&&m.cat!=="kids"}).slice(0,6);
+  nr.innerHTML=nm.map(function(m){var c=cats[m.cat]||{title:"",key:m.cat},im=(m.img||[])[0];
+   return '<a class="nwc" href="'+esc(mUrl(m))+'"><span class="nwc-ph">'+(im?'<img src="'+esc(im)+'" alt="'+esc(String(m.c))+' — '+esc(c.title)+'" loading="lazy" decoding="async" width="'+(m.w||480)+'" height="'+(m.h||600)+'">':'<span class="ph-noimg"><span class="pni-code" dir="ltr">'+esc(String(m.c))+'</span></span>')+'<span class="nwc-b">جديد</span></span><span class="nwc-t"><b class="nwc-c" dir="ltr">'+esc(String(m.c))+'</b><span class="nwc-k">'+esc(c.title)+'</span></span></a>'}).join("");
+  var ns=nr.closest(".newin");if(ns)ns.hidden=!nm.length}
  var fg=document.querySelector(".feat .grid");
  if(fg){var fs=vis.filter(function(m){return m.f&&m.cat!=="kids"});if(fs.length)fg.innerHTML=fs.map(function(m){return card(m,(cats[m.cat]||{}).title||"")}).join("");fg.closest(".feat").hidden=!fs.length}
 }

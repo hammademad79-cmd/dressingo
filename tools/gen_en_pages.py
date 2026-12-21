@@ -57,7 +57,7 @@ def page(fname, title, desc, body, ar_file=None, robots='index, follow, max-imag
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="../img/icon.png" sizes="192x192"><link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/tajawal-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=14">
+<link rel="stylesheet" href="../styles.css?v=15">
 <link rel="canonical" href="%(canon)s">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -93,20 +93,19 @@ total = sum(counts.get(k, 0) for k, _ in CATS)
 
 TILE_CATS = [
     ('women', "Women's pyjamas & homewear"),
-    ('men', "Men's pyjamas & sets"),
-    ('modest', "Women's sets & dresses"),
-    ('sets', 'Satin sleep sets & robes'),
-    ('shorts', 'Satin sets'),
-    ('lingerie', 'Lingerie'),
-    ('socks', 'Socks'),
     ('women_underwear', "Women's underwear"),
-    ('men_underwear', "Men's underwear"),
-    ('kids', 'Kids'),
+    ('shorts', 'Satin sets'),
     ('broken_series', 'Outlet & broken series'),
+    ('men_underwear', "Men's underwear"),
+    ('men', "Men's pyjamas & sets"),
+    ('sets', 'Satin sleep sets & robes'),
+    ('lingerie', 'Lingerie'),
+    ('modest', "Women's sets & dresses"),
+    ('socks', 'Socks'),
 ]
 WA_TILE_TEXT = 'Hello%20Dressingo%2C%20I%27m%20a%20shop%20owner%20and%20I%27d%20like%20the%20catalogue%20and%20wholesale%20prices.'
 tiles = ''.join('<a class="tile" data-tile="%s" href="%s.html"><img src="../img/cats/%s.webp" alt="%s — wholesale from Türkiye" width="450" height="352" loading="lazy" decoding="async"><span class="tile-t"><b>%s</b><small>%d models</small></span></a>' % (k, k, k, t, t.replace('&', '&amp;'), counts.get(k, 0)) for k, t in TILE_CATS)
-tiles += '<a class="tile" data-tile="wa" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener"><img src="../img/cats/wa.webp" alt="" width="450" height="352" loading="lazy" decoding="async"><span class="tile-t"><b>Want to ask about a model?</b><small>Message us on WhatsApp</small></span></a>' % (WA, WA_TILE_TEXT)
+wa_bar = '<a class="wa-bar" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener"><span class="wa-bar-ic" aria-hidden="true">%s</span><span class="wa-bar-t"><b>Want to ask about a model?</b><small>Message us on WhatsApp</small></span><span class="wa-bar-b">WhatsApp</span></a>' % (WA, WA_TILE_TEXT, WA_ICON)
 index_body = '''
 <section class="hero">
  <div class="hero-in">
@@ -123,14 +122,17 @@ index_body = '''
  </div>
 </section>
 <section class="srch-res" id="srch-res" aria-live="polite" hidden><div class="srch-in"><h2 class="sec" id="srch-h">Search results</h2><div class="grid" id="srch-grid"></div></div></section>
+<section class="newin" id="newin" aria-labelledby="new-h">
+ <h2 id="new-h">New arrivals</h2>
+ <p class="muted">Latest production — swipe for more</p>
+ <div class="rail" id="new-rail-en"></div>
+</section>
+<div hidden><div class="grid" id="en-new"></div></div>
 <section class="cats" id="cats" aria-labelledby="cats-h">
  <h2 id="cats-h">Sections</h2>
  <p class="muted">Choose a section and browse every model with its code.</p>
  <div class="tiles">%(tiles)s</div>
-</section>
-<section class="wrap" style="max-width:1100px;margin:0 auto;padding:20px 16px">
- <h2 class="sec">New arrivals</h2>
- <div class="grid" id="en-new"></div>
+ %(wa_bar)s
 </section>
 <section class="how" id="how">
  <h2>How to order wholesale</h2>
@@ -147,14 +149,18 @@ index_body = '''
  </ul>
  <a class="btn-wa big" href="https://wa.me/%(wa)s" target="_blank" rel="noopener">%(ic)s Order on WhatsApp</a>
 </section>
-''' % dict(wa=WA, ic=WA_ICON, total=total, tiles=tiles)
+''' % dict(wa=WA, ic=WA_ICON, total=total, tiles=tiles, wa_bar=wa_bar)
 TILES_COUNT_JS = """<script id="cats-tiles-count">
 (function(){try{fetch('../data/catalog.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.models)return;var ts=document.querySelectorAll('#cats .tiles .tile[data-tile]');for(var i=0;i<ts.length;i++){var k=ts[i].getAttribute('data-tile'),n=0;for(var j=0;j<d.models.length;j++){var m=d.models[j];if(!m.off&&m.cat===k)n++;}var sm=ts[i].querySelector('small');if(sm)sm.textContent=n+' models';}}).catch(function(){});}catch(e){}})();
 </script>
 """
+EN_NEW_RAIL_JS = '''<script id="en-new-rail">
+(function(){try{fetch('../data/catalog.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.models)return;var box=document.getElementById('new-rail-en');if(!box)return;var EN={women:"Women's pyjamas & homewear",men:"Men's pyjamas & sets",modest:"Women's sets & dresses",sets:"Satin sleep sets & robes",shorts:"Satin sets",lingerie:"Lingerie",socks:"Socks",women_underwear:"Women's underwear",men_underwear:"Men's underwear",broken_series:"Outlet & broken series"};var ms=d.models.filter(function(m){return !m.off&&m.new&&m.cat!=='kids'}).slice(0,6);box.innerHTML=ms.map(function(m){var im=(m.img||[])[0],lb=EN[m.cat]||'';return '<a class="nwc" href="model.html?c='+encodeURIComponent(m.id)+'"><span class="nwc-ph">'+(im?'<img src="../'+im+'" alt="Model '+m.c+' \u2014 '+lb+'" loading="lazy" decoding="async" width="'+(m.w||480)+'" height="'+(m.h||600)+'">':'')+'<span class="nwc-b">New</span></span><span class="nwc-t"><b class="nwc-c" dir="ltr">'+m.c+'</b><span class="nwc-k">'+lb+'</span></span></a>'}).join('');var ns=box.closest('.newin');if(ns)ns.hidden=!ms.length}).catch(function(){})}catch(e){}})();
+</script>
+'''
 page('index.html', 'Dressingo Toptan | Turkish wholesale clothing from Istanbul — pyjamas, lingerie and underwear',
      'Dressingo Toptan: Turkish wholesale clothing from Istanbul for shop owners — pyjamas, lingerie, underwear and socks at wholesale prices — partnerships with selected Turkish factories in Istanbul, supplied direct from the factory with no showrooms. Choose your codes and order on WhatsApp.',
-     index_body, extra=TILES_COUNT_JS)
+     index_body, extra=TILES_COUNT_JS + EN_NEW_RAIL_JS)
 
 for k, t in CATS:
     body = '''<section class="cat-hero"><p class="crumb"><a href="index.html">Home</a> ‹ %(t)s</p><h1>%(t)s</h1><p id="cat-sub">%(n)d models · wholesale from Istanbul · prices in USD</p></section>
