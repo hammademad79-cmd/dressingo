@@ -175,8 +175,9 @@
   function initGrid(cat) {
     var grid = $('grid'); if (!grid || !grid.dataset.cat) return;
     var key = grid.dataset.cat, cats = {}; (cat.cats || []).forEach(function (c) { cats[c.key] = c; });
-    var cool = (cat.models || []).filter(function (m) { return !m.off && m.cat === key; });
-    var c = cats[key] || { title: key }; var title = CAT_EN[key] || c.title;
+    var isNew = key === 'new';
+    var cool = (cat.models || []).filter(function (m) { return !m.off && (isNew ? (m.new && m.cat !== 'kids') : m.cat === key); });
+    var c = cats[key] || { title: key }; var title = isNew ? 'New arrivals' : (CAT_EN[key] || c.title);
     var h1 = document.querySelector('.cat-hero h1'); if (h1) h1.textContent = title;
     var sub = $('cat-sub'); if (sub) sub.textContent = cool.length + ' models · wholesale from Istanbul · prices in USD';
     var shown = 24, q = $('q'), list = cool;
@@ -196,7 +197,7 @@
     }
     function draw() {
       list = cool.filter(match);
-      grid.innerHTML = list.slice(0, shown).map(function (m) { return card(m, title); }).join('');
+      grid.innerHTML = list.slice(0, shown).map(function (m) { return card(m, isNew ? (CAT_EN[m.cat] || (cats[m.cat] || {}).title || '') : title); }).join('');
       var mb = $('more-btn'); if (mb) { var hide = list.length <= shown; mb.parentNode.hidden = hide; mb.hidden = hide; mb.style.display = hide ? 'none' : ''; if (mb.parentNode) mb.parentNode.style.display = hide ? 'none' : ''; mb.textContent = 'Show more (' + Math.min(24, Math.max(0, list.length - shown)) + ' of ' + list.length + ' models)'; }
       var em = $('empty'); if (em) em.hidden = list.length > 0;
       cUI();
@@ -213,7 +214,7 @@
     (cat.cats || []).forEach(function (c) { if (c.key === 'kids') return; var k = vis.filter(function (m) { return m.cat === c.key && m.new; }).slice(0, 3); k.forEach(function (m) { out.push(card(m, CAT_EN[m.cat] || c.title)); }); });
     if (!out.length) vis.slice(0, 24).forEach(function (m) { out.push(card(m, CAT_EN[m.cat] || '')); });
     nr.innerHTML = out.slice(0, 24).join('');
-    var fc = $('en-facts'); if (fc) fc.textContent = vis.length;
+    var fc = $('en-facts'); if (fc) fc.textContent = ((cat.models || []).filter(function (m) { return !m.off; }).length).toLocaleString('en-US');
     var f = $('hsearch'), sec = $('srch-res');
     if (f && sec) {
       f.addEventListener('submit', function (e) {

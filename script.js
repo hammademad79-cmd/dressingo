@@ -271,8 +271,8 @@ function applyCatalog(d){
  var vis=(d.models||[]).filter(function(m){return !m.off&&cats[m.cat]});vis.forEach(function(m){if(m.new&&!NEW24[m.c])m.new=0;if(m.new)m.newD=1});
  var grid=document.getElementById("grid");
  if(grid&&grid.dataset.cat){
-  var k=grid.dataset.cat,c=cats[k]||{title:"",groups:[]},ms=vis.filter(function(m){return m.cat===k});
-  GRID={ms:ms,t:c.title,n:PAGE};drawGrid();
+  var k=grid.dataset.cat,c=k==="new"?{title:"",groups:[],sub:"من أحدث إنتاج"}:(cats[k]||{title:"",groups:[]}),ms=k==="new"?vis.filter(function(m){return m.new&&m.cat!=="kids"}):vis.filter(function(m){return m.cat===k});if(k==="new")ms.forEach(function(m){m._ct=(cats[m.cat]||{}).title||""});
+  GRID={ms:ms,t:c.title,n:PAGE,na:k==="new"};drawGrid();
   var hp=document.querySelector(".cat-hero p:not(.crumb)");if(hp)hp.textContent=ms.length+" موديل"+(c.sub?" · "+c.sub:"");
   var md=document.querySelector('meta[name="description"]');if(md)md.content=md.content.replace(/^\d+/,ms.length);
   var ch=document.querySelector(".chips");
@@ -371,10 +371,10 @@ function fMatch(m,s){
 function eagerFirst(root){if(!root)return;var im=root.querySelectorAll("img");for(var i=0;i<im.length;i++){var e=im[i];if(i<2){e.setAttribute("loading","eager");e.setAttribute("fetchpriority","high")}else{e.setAttribute("loading","lazy");e.removeAttribute("fetchpriority")}}}
 function drawGrid(more){var grid=document.getElementById("grid");if(!grid||!GRID)return;
  var s=fState(),list=GRID.ms.filter(function(m){return fMatch(m,s)}),all=GRID.ms.length;
- if(more){var from=grid.querySelectorAll(".card").length;grid.insertAdjacentHTML("beforeend",list.slice(from,GRID.n).map(function(m){return card(m,GRID.t,m.g)}).join(""))}
+ if(more){var from=grid.querySelectorAll(".card").length;grid.insertAdjacentHTML("beforeend",list.slice(from,GRID.n).map(function(m){return card(m,GRID.na?(m._ct||GRID.t):GRID.t,m.g)}).join(""))}
  else{var want=list.slice(0,GRID.n),have=grid.querySelectorAll(".card"),same=have.length===want.length&&grid.getAttribute("data-cv")===CARDV;
   if(same)for(var i=0;i<want.length;i++){if(have[i].dataset.code!==String(want[i].c)||have[i].dataset.line!==String(want[i].g||"")){same=false;break}}
-  if(!same){grid.innerHTML=want.map(function(m){return card(m,GRID.t,m.g)}).join("");grid.setAttribute("data-cv",CARDV)}}
+  if(!same){grid.innerHTML=want.map(function(m){return card(m,GRID.na?(m._ct||GRID.t):GRID.t,m.g)}).join("");grid.setAttribute("data-cv",CARDV)}}
  try{eagerFirst(grid)}catch(e){}
  var fn=document.getElementById("f-n");if(fn)fn.textContent=list.length<all?list.length+" من "+all+" موديل":"";
  var em=document.getElementById("empty");if(em)em.hidden=list.length>0;
@@ -424,9 +424,9 @@ function cToast(on){var a=cRead();var pre=/\/blog\//.test(location.pathname)?"..
  var t=document.getElementById("c-toast");if(!t){t=document.createElement("div");t.id="c-toast";t.setAttribute("role","status");document.body.appendChild(t)}
  t.innerHTML=(on?"✓ انضاف للسلة":"انشال من السلة")+' · <a href="'+pre+cUrl(a)+'">شوف السلة وكمّل الطلب ('+a.length+')</a>';
  t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},4500);cBar()}
-function cBar(){var a=cRead();if(/cart\.html/.test(location.pathname))return;var pre=/\/blog\//.test(location.pathname)?"../":"";
- var b=document.getElementById("c-bar");if(!a.length){if(b)b.remove();return}
- if(!b){b=document.createElement("a");b.id="c-bar";document.body.appendChild(b)}
+function cBar(){var a=cRead();if(/cart\.html/.test(location.pathname)){document.body.classList.remove("has-cart");return}var pre=/\/blog\//.test(location.pathname)?"../":"";
+ var b=document.getElementById("c-bar");if(!a.length){if(b)b.remove();document.body.classList.remove("has-cart");return}
+ if(!b){b=document.createElement("a");b.id="c-bar";document.body.appendChild(b)}document.body.classList.add("has-cart");
  b.setAttribute("href",pre+cUrl(a));b.innerHTML=ic('cart')+' بالسلة '+a.length+' موديل <b>كمّل الطلب ←</b>'}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".cart-add");if(!b)return;setTimeout(function(){cToast(cHas(b.dataset.id))},0)});
 document.addEventListener("DOMContentLoaded",cBar);if(document.readyState!=="loading")setTimeout(cBar,0);

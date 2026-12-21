@@ -697,3 +697,18 @@ body.has-list .wa-fab{bottom:calc(92px + env(safe-area-inset-bottom))}
 @media (min-width:980px){
  .cats .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 }
+
+
+/* ---------- v22 (21 Dec 2026): «وصل جديد» variant B (title + all-new link, 132 cards) + phone layout fixes ---------- */
+.newin{padding-top:28px;padding-bottom:0}
+.newin>h2{gap:10px}
+.newin>h2 .nh-t{min-width:0}
+.newin>h2 .nh-all{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 4px;font-size:14px;font-weight:800;color:var(--gd-ink);text-decoration:none;white-space:nowrap;line-height:1.2}
+.newin>h2 .nh-all:hover{text-decoration:underline}
+.newin .rail{margin-top:12px;padding-bottom:12px}
+.nwc{flex:0 0 132px;width:132px}
+/* phones: the sticky search + filter bar on category pages grows taller than the screen — let it scroll away */
+@media (max-width:639px){.tools{position:static;box-shadow:none}}
+/* cart bar: keep the last row and the floating WhatsApp button clear of it */
+body.has-cart{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body.has-cart .wa-fab{bottom:calc(84px + env(safe-area-inset-bottom))}
