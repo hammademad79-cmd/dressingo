@@ -14,6 +14,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Fix the patch script before running it
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'tools/newin_b_2026_12_21.py'
+          s = io.open(p, encoding='utf-8').read()
+          a = "r'script\\.js\\?v=(?:16|19)\\b'"
+          b = "r'script\\.js\\?v=(?:16|17|18|19)\\b'"
+          assert s.count(a) == 1, 'bump regex anchor'
+          s = s.replace(a, b)
+          a = "if (fc) fc.textContent = (cat.models || []).filter(function (m) { return !m.off; }).length;"
+          b = "if (fc) fc.textContent = ((cat.models || []).filter(function (m) { return !m.off; }).length).toLocaleString('en-US');"
+          assert s.count(a) == 1, 'en-facts anchor'
+          s = s.replace(a, b)
+          a = "# ---------------------------------------------------------------- 2) styles.css"
+          b = "s = rd('en/index.html')\nwr('en/index.html', rep1(s, '<b id=\"en-facts\">1185</b>', '<b id=\"en-facts\">1,187</b>', 'en facts static'))\n\n" + a
+          assert s.count(a) == 1, 'section 2 anchor'
+          s = s.replace(a, b)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('script patched')
+          PY
       - name: Apply patch
         run: python3 tools/newin_b_2026_12_21.py
       - name: Syntax and static checks
@@ -31,13 +52,27 @@ jobs:
           grep -q 'styles.css?v=16' index.html
           grep -q 'body.has-cart' styles.css
           ! grep -q 'styles.css?v=13' index.html women.html
+          ! grep -rqE 'script\.js\?v=(16|17|18|19)' --include='*.html' --exclude-dir=.git --exclude-dir=tmp --exclude-dir=qa --exclude-dir=reels .
+          ! grep -rqE 'styles\.css\?v=(12|13|15)' --include='*.html' --exclude-dir=.git --exclude-dir=tmp --exclude-dir=qa --exclude-dir=reels .
+      - name: HTML sanity (stdlib only)
+        run: |
           python3 - <<'PY'
-from bs4 import BeautifulSoup
-for f in ['index.html','en/index.html','new.html','en/new.html']:
-    s=open(f,encoding='utf-8').read(); soup=BeautifulSoup(s,'html.parser')
-    assert soup.html and soup.title, f
-print('html ok')
-PY
+          from html.parser import HTMLParser
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.tags = set()
+                  self.title = ''
+              def handle_starttag(self, tag, attrs):
+                  self.tags.add(tag)
+              def handle_data(self, data):
+                  pass
+          for f in ('index.html', 'en/index.html', 'new.html', 'en/new.html'):
+              html = open(f, encoding='utf-8').read()
+              p = P(); p.feed(html); p.close()
+              assert 'html' in p.tags and '<title>' in html, f
+          print('html ok')
+          PY
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
