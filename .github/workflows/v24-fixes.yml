@@ -1,0 +1,29 @@
+name: Site v24 desktop compact sticky filter bar
+on:
+  push:
+    paths:
+      - '.github/workflows/v24-fixes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply v24 CSS/JS changes
+        run: python3 tools/v24_patch.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "v24: شريط بحث وفلاتر وترتيب مدمج بصف واحد لاصق على الديسكتوب (56px) + مقاس وترتيب كقوائم منسدلة + كاش v24"
+            git push
+          fi
