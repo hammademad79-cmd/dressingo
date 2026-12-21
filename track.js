@@ -135,7 +135,7 @@ var L2N={"أ":1,"ب":2,"ج":3,"د":4,"ه":5,"و":6,"ز":7,"ح":8};
 function letter(k){return (DATA&&DATA.groups&&DATA.groups[k])||"—"}
 /* v16: buyers read «مصنع 1 · مصنع 2 …»; the letter stays the key inside the files */
 function gnum(k){return L2N[letter(k)]||0}
-function label(k){var n=gnum(k);return n?("مصنع "+n):"مصنع —"}
+function label(k){var n=gnum(k);if(n)return "مصنع "+n;var c=String(k||"");return c.indexOf("x:")===0?("كود "+c.slice(2)):"مجموعة"}
 function sizeN(m){return m&&m.sizes?String(m.sizes).split(/[\-–\/,\s]+/).filter(Boolean).length:0}
 function units(m){if(!m)return 0;if(m.n!=null&&+m.n>0)return +m.n;if(m.cat==="socks")return 1;return sizeN(m)}
 function pk(m){return (m&&+m.pk)||1}
@@ -196,7 +196,7 @@ function dedupeDl(dl){
 function tagModel(){
  var h=document.querySelector("#model-page h1.mp-h,#mp-body h1.mp-h");if(!h||h.querySelector(".gtag"))return;
  var sp=h.querySelector('span[dir="ltr"]');if(!sp)return;
- var k=gKey((sp.textContent||"").trim(),"");var el=document.createElement("span");el.className="gtag";el.setAttribute("data-g",k);el.textContent=label(k);
+ var k=gKey((sp.textContent||"").trim(),"");if(!gnum(k))return;var el=document.createElement("span");el.className="gtag";el.setAttribute("data-g",k);el.textContent=label(k);
  sp.parentNode.insertBefore(document.createTextNode("\u00a0"),sp.nextSibling);sp.parentNode.insertBefore(el,sp.nextSibling);
 }
 function modelCartonHTML(m){

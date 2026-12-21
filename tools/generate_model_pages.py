@@ -288,7 +288,7 @@ def build_page(m, cats, models, by_index):
 </main>
 %(footer)s
 <script src="script.js?v=%(sv)s" defer></script>
-<script src="track.js?v=4" defer></script>
+<script src="track.js?v=5" defer></script>
 <script>
 (function(){var b=document.getElementById("mp-share");if(!b)return;
 b.addEventListener("click",function(){
@@ -352,9 +352,9 @@ def build_sitemap(models, cats):
         add("%s/%s.html" % (BASE, k), "0.8")
     add(BASE + "/shipping.html", "0.8")
     add(BASE + "/blog/", "0.8")
-    for tp in ["about.html", "shipping.html", "privacy.html", "terms.html", "returns.html"]:
+    for tp in ["about.html", "privacy.html", "terms.html", "returns.html"]:
         add("%s/%s" % (BASE, tp), "0.5")
-    for ep in ["index", "women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "broken_series", "cart", "shipping", "about", "privacy", "terms", "returns"]:
+    for ep in ["index", "women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "broken_series", "shipping", "about", "privacy", "terms", "returns"]:
         add("%s/en/%s.html" % (BASE, ep), "0.5")
     blog_posts = [
         "blog/choose-pyjamas-homewear-by-season.html",
