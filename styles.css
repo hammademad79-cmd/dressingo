@@ -712,3 +712,17 @@ body.has-list .wa-fab{bottom:calc(92px + env(safe-area-inset-bottom))}
 /* cart bar: keep the last row and the floating WhatsApp button clear of it */
 body.has-cart{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 body.has-cart .wa-fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+
+/* ---------- v23 (21 Dec 2026): layout QA — full category labels, footer/WA clearance, one content edge, static filter bar ---------- */
+/* 1) the category name on the «وصل جديد» cards (home rail) and on product card labels wraps to 2 lines instead of being cut */
+.nwc-k{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;text-overflow:clip;line-height:1.35;padding:2px 8px}
+.card .cat-l{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;text-overflow:clip;line-height:1.4}
+/* 2) the floating WhatsApp button never sits on the footer copyright line (it is 74px tall from the bottom edge) */
+.foot{padding-bottom:96px}
+/* 3) one content edge on desktop: hero, category hero, «كيف تطلب» and the footer share the 1168px content column */
+@media (min-width:1232px){
+ .hero-in,.cat-hero>*,.how>*,.foot-in{padding-inline:var(--gut)}
+}
+/* 4) search + filters bar: no sideways clip from the full-bleed backdrop, and it scrolls away on desktop too (it is ~180px tall) */
+.tools{position:static;box-shadow:none}
+@media (min-width:980px){.tools::before{inset:0}}

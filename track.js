@@ -105,7 +105,7 @@ if(!document.getElementById('cats')||!document.querySelector('.hero'))return;
 var cs=document.currentScript, base=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/dressingo/';
 if(window.__dgSvcLoaded||document.getElementById('svc'))return;
 window.__dgSvcLoaded=1;
-var s=document.createElement('script');s.src=base+'svc.js?v=3';s.async=true;
+var s=document.createElement('script');s.src=base+'svc.js?v=4';s.async=true;
 (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
 

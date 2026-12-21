@@ -22,7 +22,8 @@ try {
 .svc-bigi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .svc-more{font-size:13px;color:var(--mu);margin:4px 0 0}
 @media (max-width:420px){.svc-big{grid-template-columns:1fr}}
-.svc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.svc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;grid-auto-rows:1fr}
+.svc-g:has(details[open]){grid-auto-rows:auto}
 .svc-c{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--sh1);transition:border-color .15s,transform .15s,box-shadow .15s;min-height:150px}
 .svc-c:hover{border-color:var(--gd);box-shadow:var(--sh2);transform:translateY(-2px)}
 .svc-i{width:46px;height:46px;border-radius:13px;background:var(--gd-soft);color:var(--gd-ink);display:grid;place-items:center;margin:0 0 4px;flex:none}
