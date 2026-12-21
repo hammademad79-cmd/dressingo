@@ -72,6 +72,31 @@
     "\u0645\u0644\u0627\u0628\u0633 \u0645\u0646\u0632\u0644\u064a\u0629 \u0646\u0633\u0627\u0626\u064a\u0629":"Women's homewear"
   };
   function gName(g) { return GROUP_EN[g] || CAT_EN[g] || 'Wholesale model'; }
+  var COLOR_EN = {"أسود": "Black", "أبيض": "White", "رمادي": "Gray", "كحلي": "Navy", "ألوان مشكّلة": "Assorted colours", "بيج": "Beige", "بني": "Brown", "أحمر": "Red", "أوف وايت": "Off-white", "بني فاتح": "Light Brown", "وردي": "Pink", "كريمي": "Cream", "أزرق": "Blue", "فحمي": "Charcoal", "زهري": "Rose", "بنفسجي": "Purple", "بودرة": "Powder Pink", "خمري": "Burgundy", "أخضر": "Green", "ليلكي": "Lilac", "حجري": "Stone", "فيروزي": "Turquoise", "نيلي": "Indigo", "عاجي": "Ivory", "فروي": "Furry", "زيتي": "Olive", "سلموني": "Salmon", "أزرق فاتح": "Light Blue", "قرميدي": "Terracotta", "دخاني": "Smoky", "فوشيا": "Fuchsia", "خردلي": "Mustard", "أصفر": "Yellow", "برتقالي": "Orange", "Red": "Red", "Black": "Black", "Ecru": "Ecru", "Royal Blue": "Royal Blue", "Pink": "Pink", "Multicolour Ecru": "Multicolour Ecru", "Ecru-Red": "Ecru-Red", "Ecru-Lilac": "Ecru-Lilac", "Ecru-Salmon": "Ecru-Salmon", "Ecru-Green": "Ecru-Green", "Green": "Green", "Mint Green": "Mint Green", "Nude": "Nude", "Leopard Black": "Leopard Black", "Navy": "Navy", "Purple": "Purple", "Powder Pink": "Powder Pink", "Multicolour Nude": "Multicolour Nude", "mustard": "Mustard"};
+  function colorsEn(c) {
+    if (!c) return '';
+    return String(c).split(/[،,]/).map(function (x) { x = x.trim(); return COLOR_EN[x] || x; }).filter(Boolean).join(', ');
+  }
+  var FABRIC_EN = {"إيلاستين 10%": "Elastane 10%", "اويشو": "Oysho", "بامبو": "Bamboo", "بامبو 45% · قطن 45% · إيلاستين 10%": "Bamboo 45% · Cotton 45% · Elastane 10%", "بامبو 80% · بولي أميد 18%": "Bamboo 80% · Polyamide 18%", "بامبو 80% · بولي أميد 20%": "Bamboo 80% · Polyamide 20%", "بامبو 90% · إيلاستين 10%": "Bamboo 90% · Elastane 10%", "برشوت": "Parachute", "بريميوم اويشو": "Premium Oysho", "بولار (فليس)": "Polar fleece", "بولي أميد 35% · بوليستر 30% · فيلوفت 30% · إيلاستين 5%": "Polyamide 35% · Polyester 30% · Velour 30% · Elastane 5%", "بولي أميد 85% · إيلاستين 15%": "Polyamide 85% · Elastane 15%", "بولي أميد 95% · إيلاستين 5%": "Polyamide 95% · Elastane 5%", "بوليستر 48% · فسكوز 48%": "Polyester 48% · Viscose 48%", "بوليستر 90% · إيلاستين 10%": "Polyester 90% · Elastane 10%", "بوليستر 92% · إيلاستين 8%": "Polyester 92% · Elastane 8%", "بوليستر 96% · إيلاستين 4%": "Polyester 96% · Elastane 4%", "بوليستر حراري 62% · فسكوز 35% · إيلاستين 3%": "Thermal polyester 62% · Viscose 35% · Elastane 3%", "ترموسوفت": "Thermosoft", "جينز": "Denim", "دانتيل · بولي أميد وإيلاستين": "Lace · polyamide and elastane", "دانتيل وشبك · بولي أميد وإيلاستين": "Lace and mesh · polyamide and elastane", "ستان": "Satin", "ستان · بوليستر وإيلاستين": "Satin · polyester and elastane", "سويت": "Sweatshirt fabric", "شانل": "Chanel", "صوفيا": "Sofia", "طقم كومبين": "Combine set", "فسكوز 90% · إيلاستين 10%": "Viscose 90% · Elastane 10%", "فسكوز 92% · إيلاستين 8%": "Viscose 92% · Elastane 8%", "فيلوفت بوليستر 96% · إيلاستين 4%": "Polyester velour 96% · Elastane 4%", "قطن": "Cotton", "قطن 100%": "Cotton 100%", "قطن 45% · إيلاستين 10%": "Cotton 45% · Elastane 10%", "قطن 45% · مودال 45%": "Cotton 45% · Modal 45%", "قطن 48% · مودال 48% · إيلاستين 4%": "Cotton 48% · Modal 48% · Elastane 4%", "قطن 80% · بولي أميد 18%": "Cotton 80% · Polyamide 18%", "قطن 85% · إيلاستين 15%": "Cotton 85% · Elastane 15%", "قطن 90% · إيلاستين 10%": "Cotton 90% · Elastane 10%", "قطن 96% · إيلاستين 4%": "Cotton 96% · Elastane 4%", "قطن إنترلوك": "Interlock cotton", "قطن بيما 43% · مودال ميكرو 43% · إيلاستين 14%": "Pima cotton 43% · Micro modal 43% · Elastane 14%", "قطن ريب": "Ribbed cotton", "قطن سوفت": "Soft cotton", "قطيفة جانجان": "Patterned velour", "قطيفة فرنسية": "French velour", "كبيتوني": "Quilted (capitone)", "مايكرو سوفت": "Micro soft", "مخمل": "Velvet", "مودال": "Modal", "مودال 45% · قطن 45% · إيلاستين 10%": "Modal 45% · Cotton 45% · Elastane 10%", "مودال ميكرو 85% · كشمير 9% · إيلاستين 6%": "Micro modal 85% · Cashmere 9% · Elastane 6%", "مودال ميكرو 90% · إيلاستين 10%": "Micro modal 90% · Elastane 10%", "مودال ميكرو 95% · ليكرا 5%": "Micro modal 95% · Lycra 5%", "ميكروفايبر (من اسم الموديل بالكتالوج)": "Microfiber (from the catalogue model name)", "ميلان": "Milan", "وافل": "Waffle"};
+  function fabricEn(f) {
+    if (!f) return '';
+    var t = String(f).trim();
+    if (FABRIC_EN[t]) return FABRIC_EN[t];
+    return t.split(' · ').map(function (x) { x = x.trim(); return FABRIC_EN[x] || x; }).join(' · ');
+  }
+  var SIZES_EN = {"ون سايز": "One size", "BATTAL = مقاسات كبيرة": "BATTAL = plus sizes"};
+  function sizesEn(s) {
+    if (!s) return '';
+    var t = String(s).trim();
+    if (SIZES_EN[t]) return SIZES_EN[t];
+    return t.replace(/سنة/g, 'yrs').replace(/ون سايز/g, 'One size').replace(/مقاسات كبيرة/g, 'plus sizes');
+  }
+  function sizeToks(s) {
+    var e = sizesEn(s);
+    if (!e) return [];
+    if (e === 'One size' || e.indexOf('BATTAL') === 0) return [e];
+    return e.toUpperCase().split(/[\-–\/,\s·]+/).filter(function (x) { return x && x !== 'YRS' && x !== '='; });
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function $(id) { return document.getElementById(id); }
   function fmtP(v) { return (Math.round((+v || 0) * 100) / 100).toFixed(2) + '$'; }
@@ -94,7 +119,6 @@
     var a = null;
     try { a = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { a = null; }
     if (!Array.isArray(a)) a = [];
-    try { var u = new URLSearchParams(location.search).get('c'); if (u) u.split(',').forEach(function (id) { id = id.trim(); if (id && !a.some(function (x) { return x.id === id; })) a.push({ id: id, q: 1 }); }); } catch (e) {}
     return a.filter(function (x) { return x && x.id; }).slice(0, 60);
   }
   function cWrite(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} cUI(); }
@@ -122,9 +146,9 @@
       '<a class="ph" href="model.html?c=' + encodeURIComponent(m.id) + '">' + badge +
       (im ? '<img src="' + BASE + esc(im) + '" alt="Model ' + c + ' — ' + esc(g) + '" loading="lazy" decoding="async" width="' + (m.w || 480) + '" height="' + (m.h || 600) + '">' : '<span class="ph-noimg"><span class="pni-code" dir="ltr">' + c + '</span></span>') +
       '</a>\n <div class="cb">\n  <p class="code"><a href="model.html?c=' + encodeURIComponent(m.id) + '">Code <b dir="ltr">' + c + '</b></a></p>\n  <p class="cat-l">' + esc(g) + '</p>\n  ' +
-      priceBit(m) + '\n  <ul class="meta">' +
+      (colorsEn(m.colors) ? '<div class="cf"><span>' + esc(colorsEn(m.colors)) + '</span></div>\n  ' : '') + priceBit(m) + '\n  <ul class="meta">' +
       (serTxt(m) ? '<li><span>Series</span> <b>' + esc(serTxt(m)) + '</b></li>' : '') +
-      (m.sizes ? '<li><span>Sizes</span> <b dir="ltr">' + esc(m.sizes) + '</b></li>' : '') +
+      (m.sizes ? '<li><span>Sizes</span> <b dir="ltr">' + esc(sizesEn(m.sizes)) + '</b></li>' : '') +
       '</ul>\n  <button type="button" class="cart-add" data-id="' + esc(m.id) + '" data-code="' + c + '" data-cat="' + t + '">' + (cHas(m.id) ? '✓ In cart' : '+ Add to cart') + '</button>\n </div>\n</article>';
   }
   function get(p) { return fetch(p, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
@@ -156,7 +180,7 @@
     var h1 = document.querySelector('.cat-hero h1'); if (h1) h1.textContent = title;
     var sub = $('cat-sub'); if (sub) sub.textContent = cool.length + ' models · wholesale from Istanbul · prices in USD';
     var shown = 24, q = $('q'), list = cool;
-    var sizes = {}; cool.forEach(function (m) { if (m.sizes) String(m.sizes).toUpperCase().split(/[\-–\/,\s·]+/).filter(Boolean).forEach(function (s) { sizes[s] = 1; }); });
+    var sizes = {}; cool.forEach(function (m) { sizeToks(m.sizes).forEach(function (s) { sizes[s] = 1; }); });
     var fbox = $('fx');
     if (fbox) {
       var so = Object.keys(sizes).slice(0, 14);
@@ -166,14 +190,14 @@
     function activeSize() { var b = fbox && fbox.querySelector('.fchip.on'); return b ? b.dataset.sz : ''; }
     function match(m) {
       var sz = activeSize();
-      if (sz && String(m.sizes || '').toUpperCase().split(/[\-–\/,\s·]+/).indexOf(sz) < 0) return false;
+      if (sz && sizeToks(m.sizes).indexOf(sz) < 0) return false;
       var v = q && q.value.trim(); if (!v) return true;
       return String(m.c).toLowerCase().indexOf(v.toLowerCase()) >= 0 || gName(m.g).toLowerCase().indexOf(v.toLowerCase()) >= 0;
     }
     function draw() {
       list = cool.filter(match);
       grid.innerHTML = list.slice(0, shown).map(function (m) { return card(m, title); }).join('');
-      var mb = $('more-btn'); if (mb) { mb.parentNode.hidden = list.length <= shown; mb.textContent = 'Show more (' + Math.min(24, Math.max(0, list.length - shown)) + ' of ' + list.length + ' models)'; }
+      var mb = $('more-btn'); if (mb) { var hide = list.length <= shown; mb.parentNode.hidden = hide; mb.hidden = hide; mb.style.display = hide ? 'none' : ''; if (mb.parentNode) mb.parentNode.style.display = hide ? 'none' : ''; mb.textContent = 'Show more (' + Math.min(24, Math.max(0, list.length - shown)) + ' of ' + list.length + ' models)'; }
       var em = $('empty'); if (em) em.hidden = list.length > 0;
       cUI();
     }
@@ -212,9 +236,9 @@
     document.title = 'Code ' + m.c + ' — ' + g + ' | Dressingo Toptan';
     var cr = $('mp-crumb'); if (cr) cr.innerHTML = '<a href="index.html">Home</a> ‹ <a href="' + esc(m.cat) + '.html">' + esc(t) + '</a> ‹ Code <span dir="ltr">' + esc(m.c) + '</span>';
     var dl = ''; function row(k, v, ltr) { if (v) dl += '<div><dt>' + k + '</dt> <dd' + (ltr ? ' dir="ltr"' : '') + '>' + esc(v) + '</dd></div>'; }
-    row('Sizes', m.sizes, 1);
+    row('Sizes', sizesEn(m.sizes), 1);
     var st = serTxt(m); if (st) row('Series', m.cat === 'socks' ? st : st + ', one piece of each size');
-    row('Fabric', m.fabric); row('Colours', m.colors);
+    row('Fabric', fabricEn(m.fabric)); row('Colours', colorsEn(m.colors));
     if (m.p != null) row('Wholesale price', fmtP(m.p) + ' ' + unitEn(m));
     var im = m.img || [], w = m.w || 480, h = m.h || 600;
     var link = location.origin + location.pathname + '?c=' + encodeURIComponent(m.id);
@@ -231,6 +255,15 @@
   }
   function initCart(cat) {
     var box = $('cart-list'); if (!box) return;
+    try {
+      var qc = new URLSearchParams(location.search).get('c');
+      if (qc) {
+        var seeded = cRead();
+        qc.split(',').forEach(function (id) { id = id.trim(); if (id && !seeded.some(function (x) { return x.id === id; })) seeded.push({ id: id, q: 1 }); });
+        try { localStorage.setItem(KEY, JSON.stringify(seeded)); } catch (e) {}
+        var uq = new URL(location.href); uq.searchParams.delete('c'); if (history.replaceState) history.replaceState(null, '', uq.pathname + uq.search + uq.hash);
+      }
+    } catch (e) {}
     var byId = {}, cats = {}; (cat.cats || []).forEach(function (c) { cats[c.key] = c; }); (cat.models || []).forEach(function (m) { byId[m.id] = m; });
     var f = $('cart-form'), err = $('cart-err'), wa = $('o-wa'), sent = $('sent');
     function val(id) { var x = $(id); return x ? String(x.value || '').trim() : ''; }
