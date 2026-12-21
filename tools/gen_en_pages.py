@@ -43,7 +43,7 @@ FOOTER = '''<footer class="foot">
  </div>
 </footer>''' % {'wa': WA, 'nav': nav()}
 
-def page(fname, title, desc, body, ar_file=None, robots='index, follow, max-image-preview:large'):
+def page(fname, title, desc, body, ar_file=None, robots='index, follow, max-image-preview:large', extra=''):
     canon = BASE + 'en/' + fname
     ar_link = (BASE + (ar_file or fname))
     html = '''<!doctype html>
@@ -57,7 +57,7 @@ def page(fname, title, desc, body, ar_file=None, robots='index, follow, max-imag
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="../img/icon.png" sizes="192x192"><link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/tajawal-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=13">
+<link rel="stylesheet" href="../styles.css?v=14">
 <link rel="canonical" href="%(canon)s">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -76,11 +76,11 @@ def page(fname, title, desc, body, ar_file=None, robots='index, follow, max-imag
 %(body)s
 </main>
 %(footer)s
-<script src="../en.js?v=1" defer></script>
-<script src="../lang-en.js?v=1" defer></script>
-</body>
+<script src="../en.js?v=3" defer></script>
+<script src="../lang-en.js?v=3" defer></script>
+%(extra)s</body>
 </html>
-''' % dict(title=title, desc=desc, canon=canon, ar=ar_link, robots=robots, header=HEADER, footer=FOOTER, body=body)
+''' % dict(title=title, desc=desc, canon=canon, ar=ar_link, robots=robots, header=HEADER, footer=FOOTER, body=body, extra=extra)
     os.makedirs('en', exist_ok=True)
     io.open('en/' + fname, 'w', encoding='utf-8').write(html)
 
@@ -91,14 +91,29 @@ for m in cat['models']:
         counts[m['cat']] = counts.get(m['cat'], 0) + 1
 total = sum(counts.get(k, 0) for k, _ in CATS)
 
-tiles = ''.join('<a class="tile" href="%s.html"><b>%s</b><small>%d models</small></a>' % (k, t, counts.get(k, 0)) for k, t in CATS)
+TILE_CATS = [
+    ('women', "Women's pyjamas & homewear"),
+    ('men', "Men's pyjamas & sets"),
+    ('modest', "Women's sets & dresses"),
+    ('sets', 'Satin sleep sets & robes'),
+    ('shorts', 'Satin sets'),
+    ('lingerie', 'Lingerie'),
+    ('socks', 'Socks'),
+    ('women_underwear', "Women's underwear"),
+    ('men_underwear', "Men's underwear"),
+    ('kids', 'Kids'),
+    ('broken_series', 'Outlet & broken series'),
+]
+WA_TILE_TEXT = 'Hello%20Dressingo%2C%20I%27m%20a%20shop%20owner%20and%20I%27d%20like%20the%20catalogue%20and%20wholesale%20prices.'
+tiles = ''.join('<a class="tile" data-tile="%s" href="%s.html"><img src="../img/cats/%s.webp" alt="%s — wholesale from Türkiye" width="450" height="352" loading="lazy" decoding="async"><span class="tile-t"><b>%s</b><small>%d models</small></span></a>' % (k, k, k, t, t.replace('&', '&amp;'), counts.get(k, 0)) for k, t in TILE_CATS)
+tiles += '<a class="tile" data-tile="wa" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener"><img src="../img/cats/wa.webp" alt="" width="450" height="352" loading="lazy" decoding="async"><span class="tile-t"><b>Want to ask about a model?</b><small>Message us on WhatsApp</small></span></a>' % (WA, WA_TILE_TEXT)
 index_body = '''
 <section class="hero">
  <div class="hero-in">
   <div class="hero-txt">
    <p class="eyebrow">Dressingo Toptan · online wholesale from Istanbul</p>
-   <h1>Wholesale from Türkiye<br>to the Arab world</h1>
-   <p class="lead">Pyjamas, lingerie, underwear, homewear, maternity wear and socks — Turkish made, for shop owners and boutiques. Direct from the factory, no showrooms.</p>
+   <h1>Wholesale from Türkiye <br>to the Arab world</h1>
+   <p class="lead">Pyjamas, lingerie, underwear, homewear, maternity wear and socks — Turkish made, for shop owners and boutiques. Partnerships with selected Turkish factories in Istanbul, supplied direct from the factory with no showrooms.</p>
    <div class="hero-cta"><a class="btn-wa big" href="#cats">Browse models</a>
    <a class="btn-ghost" href="https://wa.me/%(wa)s" target="_blank" rel="noopener">%(ic)s Order on WhatsApp</a></div>
    <form class="hsearch" id="hsearch" role="search"><label class="vh" for="hq">Search by code</label><input type="search" id="hq" name="q" inputmode="search" placeholder="Search by code, e.g. 4210-2" autocomplete="off"><button type="submit" class="btn-dark">Search</button></form>
@@ -108,8 +123,9 @@ index_body = '''
  </div>
 </section>
 <section class="srch-res" id="srch-res" aria-live="polite" hidden><div class="srch-in"><h2 class="sec" id="srch-h">Search results</h2><div class="grid" id="srch-grid"></div></div></section>
-<section class="wrap" id="cats" style="max-width:1100px;margin:0 auto;padding:20px 16px">
- <h2 class="sec">Sections</h2>
+<section class="cats" id="cats" aria-labelledby="cats-h">
+ <h2 id="cats-h">Sections</h2>
+ <p class="muted">Choose a section and browse every model with its code.</p>
  <div class="tiles">%(tiles)s</div>
 </section>
 <section class="wrap" style="max-width:1100px;margin:0 auto;padding:20px 16px">
@@ -132,9 +148,13 @@ index_body = '''
  <a class="btn-wa big" href="https://wa.me/%(wa)s" target="_blank" rel="noopener">%(ic)s Order on WhatsApp</a>
 </section>
 ''' % dict(wa=WA, ic=WA_ICON, total=total, tiles=tiles)
+TILES_COUNT_JS = """<script id="cats-tiles-count">
+(function(){try{fetch('../data/catalog.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.models)return;var ts=document.querySelectorAll('#cats .tiles .tile[data-tile]');for(var i=0;i<ts.length;i++){var k=ts[i].getAttribute('data-tile'),n=0;for(var j=0;j<d.models.length;j++){var m=d.models[j];if(!m.off&&m.cat===k)n++;}var sm=ts[i].querySelector('small');if(sm)sm.textContent=n+' models';}}).catch(function(){});}catch(e){}})();
+</script>
+"""
 page('index.html', 'Dressingo Toptan | Turkish wholesale clothing from Istanbul — pyjamas, lingerie and underwear',
-     'Dressingo Toptan: Turkish wholesale clothing from Istanbul for shop owners — pyjamas, lingerie, underwear and socks at wholesale prices, direct from the factory. Choose your codes and order on WhatsApp.',
-     index_body)
+     'Dressingo Toptan: Turkish wholesale clothing from Istanbul for shop owners — pyjamas, lingerie, underwear and socks at wholesale prices — partnerships with selected Turkish factories in Istanbul, supplied direct from the factory with no showrooms. Choose your codes and order on WhatsApp.',
+     index_body, extra=TILES_COUNT_JS)
 
 for k, t in CATS:
     body = '''<section class="cat-hero"><p class="crumb"><a href="index.html">Home</a> ‹ %(t)s</p><h1>%(t)s</h1><p id="cat-sub">%(n)d models · wholesale from Istanbul · prices in USD</p></section>

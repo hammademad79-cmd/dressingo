@@ -256,7 +256,6 @@ function showWarn(gs){
 function cartItems(){
  var a=[];try{a=JSON.parse(localStorage.getItem(CKEY)||"[]")||[]}catch(e){a=[]}
  if(!Array.isArray(a))a=[];
- try{var u=new URLSearchParams(location.search).get("c");if(u){u.split(",").forEach(function(id){id=id.trim();if(id&&!a.some(function(x){return x.id===id}))a.push({id:id,q:1})})}}catch(e){}
  var known=Object.keys(BYID).length>0;
  return a.filter(function(x){return x&&x.id&&(!known||BYID[x.id])}).slice(0,60).map(function(x){
   var m=BYID[x.id]||{},c=CATS[m.cat]||{};
