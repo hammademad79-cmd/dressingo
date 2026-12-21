@@ -39,8 +39,10 @@ def main():
         if c in PATCH:
             m['colors'] = PATCH[c]; n += 1
     assert n == 358, n
-    io.open('data/catalog.json', 'w', encoding='utf-8').write(
-        json.dumps(cat, ensure_ascii=False, separators=(',', ':')))
+    out = json.dumps(cat, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    ch = hashlib.sha256(out).hexdigest()
+    assert ch == '4ba53ce1cc1999cdbcd648b89b904ae9e0f65e2671f6f2d956caf7cf4635e9e7', 'catalog hash mismatch: ' + ch
+    io.open('data/catalog.json', 'wb').write(out)
     empty = sum(1 for m in cat['models'] if not m.get('colors'))
     print('eyedrop patched:', n, '| models without colours after:', empty)
 
