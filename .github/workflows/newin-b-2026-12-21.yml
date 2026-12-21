@@ -1,0 +1,53 @@
+name: New-in variant B + phone QA fixes (21 Dec)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/newin-b-2026-12-21.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply patch
+        run: python3 tools/newin_b_2026_12_21.py
+      - name: Syntax and static checks
+        run: |
+          node --check script.js
+          node --check en.js
+          node --check sw.js
+          grep -q 'class="nh-all"' index.html
+          grep -q 'class="nh-all"' en/index.html
+          ! grep -q 'اسحب وشوف الباقي' index.html
+          grep -q 'data-cat="new"' new.html
+          grep -q 'data-cat="new"' en/new.html
+          grep -q "var V = 'dg-v22';" sw.js
+          grep -q 'script.js?v=20' index.html
+          grep -q 'styles.css?v=16' index.html
+          grep -q 'body.has-cart' styles.css
+          ! grep -q 'styles.css?v=13' index.html women.html
+          python3 - <<'PY'
+from bs4 import BeautifulSoup
+for f in ['index.html','en/index.html','new.html','en/new.html']:
+    s=open(f,encoding='utf-8').read(); soup=BeautifulSoup(s,'html.parser')
+    assert soup.html and soup.title, f
+print('html ok')
+PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/newin-b-2026-12-21.yml tools/newin_b_2026_12_21.py
+          git add -A
+          git diff --cached --stat | tail -3
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "«وصل جديد» متغير ب (عنوان + «كل الجديد ›» + كرت 132) عالرئيسية والـ/en/ + صفحة new.html · إصلاحات موبايل (الفلتر اللاصق، شريط السلة) وتصحيحات نصوص (2026-12-21)"
+            git push
+          fi
