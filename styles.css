@@ -726,3 +726,29 @@ body.has-cart .wa-fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 /* 4) search + filters bar: no sideways clip from the full-bleed backdrop, and it scrolls away on desktop too (it is ~180px tall) */
 .tools{position:static;box-shadow:none}
 @media (min-width:980px){.tools::before{inset:0}}
+
+/* ---------- v24 (21 Dec 2026): desktop compact single-row sticky filter bar (>=980) ---------- */
+.fx-sz,.fx-sort{display:none}
+@media (min-width:980px){
+ .tools{position:sticky;top:0;z-index:30;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;height:56px;padding:8px var(--gut);margin-top:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 18px -14px rgba(27,25,21,.55);overflow:visible}
+ .tools::before{inset:0;background:transparent;border:0}
+ .search{flex:0 0 184px}
+ .search input{height:40px;min-height:40px;padding:7px 38px 7px 12px;font-size:14.5px;border-radius:10px}
+ .search::before{right:14px;margin-top:-8px;width:14px;height:14px}
+ .search::after{right:10px;margin-top:5px}
+ .chips{flex:1 1 0;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:0;scrollbar-width:none}
+ .chips::-webkit-scrollbar{display:none}
+ .chips[hidden]{display:none}
+ .chip{flex:none;min-height:36px;height:36px;padding:4px 12px;font-size:13.5px;line-height:1;display:inline-flex;align-items:center;white-space:nowrap}
+ .fx{flex:0 1 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0;min-width:0}
+ .fx-sel select{height:38px;min-height:38px;padding:4px 12px;font-size:13.5px;border-radius:999px}
+ #f-fab{width:160px;max-width:160px}
+ .fx-sort{display:block}
+ .fx-sort select{width:148px}
+ .fchip{flex:none;min-height:36px;height:36px;padding:4px 11px;font-size:13px;line-height:1;display:inline-flex;align-items:center;white-space:nowrap}
+ .fbig-l{display:none}
+ .fx-sz{display:block;height:38px;min-height:38px;padding:4px 12px;font-size:13.5px;border-radius:999px;width:110px}
+ .szb{display:none}
+ #f-n{font-size:12.5px;white-space:nowrap}
+ html{scroll-padding-top:64px}
+}

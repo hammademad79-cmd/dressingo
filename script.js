@@ -297,15 +297,17 @@ function buildFilters(ms){
  var fo=fabOpts(ms),nb=ms.filter(big).length,box=document.getElementById("fx"),pre=!!box;if(!box){box=document.createElement("div");box.id="fx";box.className="fx"}var h="";
  if(fo.length>=2)h+='<label class="fx-sel"><span class="vh">القماش</span><select id="f-fab"><option value="">كل الأقمشة</option>'+fo.map(function(f){return '<option value="'+esc(f[0])+'">'+esc(f[0])+(isDef(f[0])?' · غالباً':'')+' ('+f[1]+')</option>'}).join("")+'</select></label>';
  var so=sizeOpts(ms);
- if(so.length>=2)h+='<span class="szf" role="group" aria-label="تصفية حسب المقاس" style="display:contents"><button type="button" class="fchip szb" data-sz="" aria-pressed="true">كل المقاسات</button>'+so.map(function(x){return '<button type="button" class="fchip szb" data-sz="'+esc(x)+'" aria-pressed="false">'+esc(x)+'</button>'}).join("")+'</span>';
- if(nb>=2&&nb<ms.length)h+='<button type="button" class="fchip" id="f-big" aria-pressed="false">مقاسات كبيرة 3XL+ ('+nb+')</button>';
+ if(so.length>=2)h+='<span class="szf" role="group" aria-label="تصفية حسب المقاس" style="display:contents"><select id="f-sz" class="fx-sz" aria-label="تصفية حسب المقاس"><option value="">كل المقاسات</option>'+so.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>'}).join("")+'</select><button type="button" class="fchip szb" data-sz="" aria-pressed="true">كل المقاسات</button>'+so.map(function(x){return '<button type="button" class="fchip szb" data-sz="'+esc(x)+'" aria-pressed="false">'+esc(x)+'</button>'}).join("")+'</span>';
+ if(nb>=2&&nb<ms.length)h+='<button type="button" class="fchip" id="f-big" aria-pressed="false" aria-label="مقاسات كبيرة 3XL+ ('+nb+')"><span class="fbig-l">مقاسات كبيرة </span>3XL+ ('+nb+')</button>';
  var nn=ms.filter(function(m){return m.newD}).length;if(nn>=1&&nn<ms.length)h+='<button type="button" class="fchip" id="f-new" aria-pressed="false">جديد ('+nn+')</button>';
- h+='<span class="fx-n" id="f-n" aria-live="polite"></span>';
+ h+='<label class="fx-sel fx-sort"><span class="vh">ترتيب النتائج</span><select id="f-sort" aria-label="ترتيب النتائج"><option value="">الترتيب: الافتراضي</option><option value="new">الأحدث أولاً</option><option value="plow">السعر: الأقل أولاً</option><option value="phigh">السعر: الأعلى أولاً</option></select></label><span class="fx-n" id="f-n" aria-live="polite"></span>';
  if(!pre||box.innerHTML.replace(/\s+/g,"")!==h.replace(/\s+/g,""))box.innerHTML=h;if(!pre)tl.appendChild(box);
  var sel=document.getElementById("f-fab");if(sel)sel.addEventListener("change",filt);
+ var ssz=document.getElementById("f-sz");if(ssz)ssz.addEventListener("change",function(){box.querySelectorAll(".szb").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.sz===ssz.value?"true":"false")});filt()});
+ var sor=document.getElementById("f-sort");if(sor)sor.addEventListener("change",filt);
  var bb=document.getElementById("f-big");if(bb)bb.addEventListener("click",function(){bb.setAttribute("aria-pressed",bb.getAttribute("aria-pressed")==="true"?"false":"true");filt()});
  var bn=document.getElementById("f-new");if(bn)bn.addEventListener("click",function(){bn.setAttribute("aria-pressed",bn.getAttribute("aria-pressed")==="true"?"false":"true");filt()});
- box.querySelectorAll(".szb").forEach(function(b){b.addEventListener("click",function(){box.querySelectorAll(".szb").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});filt()})});
+ box.querySelectorAll(".szb").forEach(function(b){b.addEventListener("click",function(){box.querySelectorAll(".szb").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});var zz=document.getElementById("f-sz");if(zz)zz.value=b.dataset.sz||"";filt()})});
 }
 document.addEventListener("click",function(e){
  var b=e.target.closest(".add");
@@ -356,7 +358,8 @@ function sizeOpts(ms){var o={};ms.forEach(function(m){sizeToks(m).forEach(functi
  return Object.keys(o).sort(function(a,b){var A=SIZE_ORD.hasOwnProperty(a)?SIZE_ORD[a]:100+parseInt(a,10),B=SIZE_ORD.hasOwnProperty(b)?SIZE_ORD[b]:100+parseInt(b,10);return A-B})}
 function fState(){var raw=q?q.value:"",v=raw.trim().toUpperCase().replace(/[\s\-]+/g,""),vn=nrm(raw),on=document.querySelector(".chip.on");
  var fs=document.getElementById("f-fab"),bg=document.getElementById("f-big"),nw=document.getElementById("f-new"),sz=document.querySelector(".szb[aria-pressed='true']");
- return {v:v,vn:vn,ln:on?on.dataset.line:"",fv:fs?fs.value:"",sz:sz?sz.dataset.sz:"",bv:!!(bg&&bg.getAttribute("aria-pressed")==="true"),nv:!!(nw&&nw.getAttribute("aria-pressed")==="true")}}
+ var ss=document.getElementById("f-sz"),so=document.getElementById("f-sort"),szv=(ss&&ss.offsetParent!==null)?ss.value:(sz?sz.dataset.sz:"");
+ return {v:v,vn:vn,ln:on?on.dataset.line:"",fv:fs?fs.value:"",sz:szv,bv:!!(bg&&bg.getAttribute("aria-pressed")==="true"),nv:!!(nw&&nw.getAttribute("aria-pressed")==="true"),sr:so?so.value:""}}
 function fMatch(m,s){
  if(s.ln&&m.g!==s.ln)return false;
  if(s.fv&&fabF(m)!==s.fv)return false;
@@ -371,6 +374,8 @@ function fMatch(m,s){
 function eagerFirst(root){if(!root)return;var im=root.querySelectorAll("img");for(var i=0;i<im.length;i++){var e=im[i];if(i<2){e.setAttribute("loading","eager");e.setAttribute("fetchpriority","high")}else{e.setAttribute("loading","lazy");e.removeAttribute("fetchpriority")}}}
 function drawGrid(more){var grid=document.getElementById("grid");if(!grid||!GRID)return;
  var s=fState(),list=GRID.ms.filter(function(m){return fMatch(m,s)}),all=GRID.ms.length;
+ if(s.sr==="new")list=list.slice().sort(function(a,b){return (b.newD?1:0)-(a.newD?1:0)});
+ else if(s.sr==="plow"||s.sr==="phigh"){var sk=s.sr==="plow"?1:-1;list=list.slice().sort(function(a,b){var pa=a.p==null?1e9:a.p,pb=b.p==null?1e9:b.p;return (pa-pb)*sk});}
  if(more){var from=grid.querySelectorAll(".card").length;grid.insertAdjacentHTML("beforeend",list.slice(from,GRID.n).map(function(m){return card(m,GRID.na?(m._ct||GRID.t):GRID.t,m.g)}).join(""))}
  else{var want=list.slice(0,GRID.n),have=grid.querySelectorAll(".card"),same=have.length===want.length&&grid.getAttribute("data-cv")===CARDV;
   if(same)for(var i=0;i<want.length;i++){if(have[i].dataset.code!==String(want[i].c)||have[i].dataset.line!==String(want[i].g||"")){same=false;break}}
