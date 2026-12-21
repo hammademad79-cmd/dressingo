@@ -1,0 +1,60 @@
+name: Final pass 21 Dec (cart ?c= fix + cache bump + gen_en_pages sync)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/final-pass-2026-12-21.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply patch
+        run: python3 tools/final_pass_2026_12_21.py
+      - name: Syntax and static checks
+        run: |
+          node --check script.js
+          node --check track.js
+          node --check sw.js
+          python3 -c "import ast;ast.parse(open('tools/gen_en_pages.py',encoding='utf-8').read())"
+          ! grep -q 'u.split(",").forEach' script.js
+          ! grep -q 'u.split(",").forEach' track.js
+          grep -q "var V = 'dg-v19';" sw.js
+          grep -q "script.js?v=18" sw.js
+          grep -q "script.js?v=18" index.html
+          grep -q "script.js?v=18" cart.html
+          ! grep -q "script.js?v=16" index.html cart.html socks.html
+          echo "static checks ok"
+      - name: Verify generator output in a scratch copy
+        run: |
+          rm -rf /tmp/gt && mkdir -p /tmp/gt/data
+          cp data/catalog.json /tmp/gt/data/
+          cp tools/gen_en_pages.py /tmp/gt/
+          (cd /tmp/gt && python3 gen_en_pages.py)
+          grep -q 'Wholesale from Türkiye <br>to the Arab world' /tmp/gt/en/index.html
+          grep -q 'en.js?v=3' /tmp/gt/en/index.html
+          grep -q 'cats-tiles-count' /tmp/gt/en/index.html
+          grep -q 'data-tile="wa"' /tmp/gt/en/index.html
+          grep -q 'data-tile="kids"' /tmp/gt/en/index.html
+          ! grep -q 'en.js?v=1' /tmp/gt/en/*.html
+          ! grep -q 'Türkiye<br>' /tmp/gt/en/*.html
+          echo "--- diff generator vs repo en/index.html ---"
+          diff /tmp/gt/en/index.html en/index.html && echo "IDENTICAL" || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/final-pass-2026-12-21.yml tools/final_pass_2026_12_21.py
+          git add -A
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Final pass 21/12: إصلاح ?c= بالسلة (script.js · track.js) + كاش dg-v19 وscript.js?v=18 + مزامنة gen_en_pages (H1 · en.js?v=3)"
+            git push
+          fi
