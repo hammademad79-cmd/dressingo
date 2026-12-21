@@ -1,0 +1,29 @@
+name: Site v23 layout QA fixes
+on:
+  push:
+    paths:
+      - '.github/workflows/v23-fixes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply v23 CSS/JS fixes
+        run: python3 tools/v23_patch.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "v23: تسميات الأقسام كاملة + مسافة زر واتساب عن الفوتر + حافة محتوى واحدة + شريط الفلاتر ثابت + صفوف «شو بدك؟» متساوية (dg-v23)"
+            git push
+          fi
