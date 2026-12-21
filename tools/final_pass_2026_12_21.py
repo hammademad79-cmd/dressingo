@@ -60,42 +60,36 @@ s = rep(s, '<script src="../en.js?v=1" defer></script>\n<script src="../lang-en.
         '<script src="../en.js?v=3" defer></script>\n<script src="../lang-en.js?v=3" defer></script>\n%(extra)s</body>', 1, 'gen scripts v3')
 s = rep(s, "''' % dict(title=title, desc=desc, canon=canon, ar=ar_link, robots=robots, header=HEADER, footer=FOOTER, body=body)",
         "''' % dict(title=title, desc=desc, canon=canon, ar=ar_link, robots=robots, header=HEADER, footer=FOOTER, body=body, extra=extra)", 1, 'gen page() dict')
-old_tiles = '''tiles = ''.join('<a class="tile" href="%s.html"><b>%s</b><small>%d models</small></a>' % (k, t, counts.get(k, 0)) for k, t in CATS)'''
-new_tiles = '''TILE_CATS = [
-    ('women', "Women's pyjamas & homewear"),
-    ('men', "Men's pyjamas & sets"),
-    ('modest', "Women's sets & dresses"),
-    ('sets', 'Satin sleep sets & robes'),
-    ('shorts', 'Satin sets'),
-    ('lingerie', 'Lingerie'),
-    ('socks', 'Socks'),
-    ('women_underwear', "Women's underwear"),
-    ('men_underwear', "Men's underwear"),
-    ('kids', 'Kids'),
-    ('broken_series', 'Outlet & broken series'),
-]
-WA_TILE_TEXT = 'Hello%20Dressingo%2C%20I%27m%20a%20shop%20owner%20and%20I%27d%20like%20the%20catalogue%20and%20wholesale%20prices.'
-tiles = ''.join('<a class="tile" data-tile="%s" href="%s.html"><img src="../img/cats/%s.webp" alt="%s — wholesale from Türkiye" width="450" height="352" loading="lazy" decoding="async"><span class="tile-t"><b>%s</b><small>%d models</small></span></a>' % (k, k, k, t, t.replace('&', '&amp;'), counts.get(k, 0)) for k, t in TILE_CATS)
-tiles += '<a class="tile" data-tile="wa" href="https://wa.me/%s?text=%s" target="_blank" rel="noopener"><img src="../img/cats/wa.webp" alt="" width="450" height="352" loading="lazy" decoding="async"><span class="tile-t"><b>Want to ask about a model?</b><small>Message us on WhatsApp</small></span></a>' % (WA, WA_TILE_TEXT)'''
-s = rep(s, old_tiles, new_tiles, 1, 'gen tiles')
+
+old_tiles = "tiles = ''.join('<a class=\"tile\" href=\"%s.html\"><b>%s</b><small>%d models</small></a>' % (k, t, counts.get(k, 0)) for k, t in CATS)"
+tiles_a = "TILE_CATS = [\n"
+tiles_a += "    ('women', \"Women's pyjamas & homewear\"),\n"
+tiles_a += "    ('men', \"Men's pyjamas & sets\"),\n"
+tiles_a += "    ('modest', \"Women's sets & dresses\"),\n"
+tiles_a += "    ('sets', 'Satin sleep sets & robes'),\n"
+tiles_a += "    ('shorts', 'Satin sets'),\n"
+tiles_a += "    ('lingerie', 'Lingerie'),\n"
+tiles_a += "    ('socks', 'Socks'),\n"
+tiles_a += "    ('women_underwear', \"Women's underwear\"),\n"
+tiles_a += "    ('men_underwear', \"Men's underwear\"),\n"
+tiles_a += "    ('kids', 'Kids'),\n"
+tiles_a += "    ('broken_series', 'Outlet & broken series'),\n"
+tiles_a += "]\n"
+tiles_a += "WA_TILE_TEXT = 'Hello%20Dressingo%2C%20I%27m%20a%20shop%20owner%20and%20I%27d%20like%20the%20catalogue%20and%20wholesale%20prices.'\n"
+tiles_a += "tiles = ''.join('<a class=\"tile\" data-tile=\"%s\" href=\"%s.html\"><img src=\"../img/cats/%s.webp\" alt=\"%s — wholesale from Türkiye\" width=\"450\" height=\"352\" loading=\"lazy\" decoding=\"async\"><span class=\"tile-t\"><b>%s</b><small>%d models</small></span></a>' % (k, k, k, t, t.replace('&', '&amp;'), counts.get(k, 0)) for k, t in TILE_CATS)\n"
+tiles_a += "tiles += '<a class=\"tile\" data-tile=\"wa\" href=\"https://wa.me/%s?text=%s\" target=\"_blank\" rel=\"noopener\"><img src=\"../img/cats/wa.webp\" alt=\"\" width=\"450\" height=\"352\" loading=\"lazy\" decoding=\"async\"><span class=\"tile-t\"><b>Want to ask about a model?</b><small>Message us on WhatsApp</small></span></a>' % (WA, WA_TILE_TEXT)"
+s = rep(s, old_tiles, tiles_a, 1, 'gen tiles')
 s = rep(s, '<h1>Wholesale from Türkiye<br>to the Arab world</h1>', '<h1>Wholesale from Türkiye <br>to the Arab world</h1>', 1, 'gen H1')
 s = rep(s, '<p class="lead">Pyjamas, lingerie, underwear, homewear, maternity wear and socks — Turkish made, for shop owners and boutiques. Direct from the factory, no showrooms.</p>',
         '<p class="lead">Pyjamas, lingerie, underwear, homewear, maternity wear and socks — Turkish made, for shop owners and boutiques. Partnerships with selected Turkish factories in Istanbul, supplied direct from the factory with no showrooms.</p>', 1, 'gen lead')
-s = rep(s, '''<section class="wrap" id="cats" style="max-width:1100px;margin:0 auto;padding:20px 16px">
- <h2 class="sec">Sections</h2>
- <div class="tiles">%(tiles)s</div>
-</section>''', '''<section class="cats" id="cats" aria-labelledby="cats-h">
- <h2 id="cats-h">Sections</h2>
- <p class="muted">Choose a section and browse every model with its code.</p>
- <div class="tiles">%(tiles)s</div>
-</section>''', 1, 'gen cats section')
+s = rep(s, '<section class="wrap" id="cats" style="max-width:1100px;margin:0 auto;padding:20px 16px">\n <h2 class="sec">Sections</h2>\n <div class="tiles">%(tiles)s</div>\n</section>',
+        '<section class="cats" id="cats" aria-labelledby="cats-h">\n <h2 id="cats-h">Sections</h2>\n <p class="muted">Choose a section and browse every model with its code.</p>\n <div class="tiles">%(tiles)s</div>\n</section>', 1, 'gen cats section')
+
 old_dict = "''' % dict(wa=WA, ic=WA_ICON, total=total, tiles=tiles)\npage('index.html'"
-new_dict = '''\'\'\' % dict(wa=WA, ic=WA_ICON, total=total, tiles=tiles)
-TILES_COUNT_JS = """<script id="cats-tiles-count">
-(function(){try{fetch('../data/catalog.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.models)return;var ts=document.querySelectorAll('#cats .tiles .tile[data-tile]');for(var i=0;i<ts.length;i++){var k=ts[i].getAttribute('data-tile'),n=0;for(var j=0;j<d.models.length;j++){var m=d.models[j];if(!m.off&&m.cat===k)n++;}var sm=ts[i].querySelector('small');if(sm)sm.textContent=n+' models';}}).catch(function(){});}catch(e){}})();
-</script>
-"""
-page('index.html'\'\'\''''
+count_a = 'TILES_COUNT_JS = """<script id="cats-tiles-count">\n'
+count_a += "(function(){try{fetch('../data/catalog.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.models)return;var ts=document.querySelectorAll('#cats .tiles .tile[data-tile]');for(var i=0;i<ts.length;i++){var k=ts[i].getAttribute('data-tile'),n=0;for(var j=0;j<d.models.length;j++){var m=d.models[j];if(!m.off&&m.cat===k)n++;}var sm=ts[i].querySelector('small');if(sm)sm.textContent=n+' models';}}).catch(function(){});}catch(e){}})();\n"
+count_a += '</script>\n"""\n'
+new_dict = "'" * 3 + " % dict(wa=WA, ic=WA_ICON, total=total, tiles=tiles)\n" + count_a + "page('index.html'"
 s = rep(s, old_dict, new_dict, 1, 'gen TILES_COUNT_JS')
 s = rep(s, "     'Dressingo Toptan: Turkish wholesale clothing from Istanbul for shop owners — pyjamas, lingerie, underwear and socks at wholesale prices, direct from the factory. Choose your codes and order on WhatsApp.',\n     index_body)",
         "     'Dressingo Toptan: Turkish wholesale clothing from Istanbul for shop owners — pyjamas, lingerie, underwear and socks at wholesale prices — partnerships with selected Turkish factories in Istanbul, supplied direct from the factory with no showrooms. Choose your codes and order on WhatsApp.',\n     index_body, extra=TILES_COUNT_JS)", 1, 'gen index desc+extra')
