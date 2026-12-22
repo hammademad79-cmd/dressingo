@@ -1,0 +1,33 @@
+name: Cleanup - remove 8975 series
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-8975.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cleanup-8975
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Remove 8975 series from the catalogue and site
+        run: python3 tools/rm_8975_2026_12_22.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/cleanup-8975.yml tools/rm_8975_2026_12_22.py
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "إزالة سلسلة 8975 (9 موديلات) من الكتالوج والموقع + تحديث العدّادات (1,176 موديل · قسم النساء 208)"
+            git push
+          fi
