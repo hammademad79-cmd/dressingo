@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 352" width="450" height="352" role="img" aria-label="Outlet and broken series">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffefb"/>
+      <stop offset="55%" stop-color="#f7f0e2"/>
+      <stop offset="100%" stop-color="#efe4ce"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#b88a4a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#e5c88a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#d4af6a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="garment" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#2d251d"/>
+      <stop offset="58%" stop-color="#211b15"/>
+      <stop offset="100%" stop-color="#18130e"/>
+    </linearGradient>
+    <linearGradient id="garmentAlt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5b432c"/>
+      <stop offset="100%" stop-color="#362617"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1d696"/>
+      <stop offset="52%" stop-color="#d4ad5c"/>
+      <stop offset="100%" stop-color="#b8872e"/>
+    </linearGradient>
+    <style>
+    .ring{transform-box:fill-box;transform-origin:center;animation:rot 48s linear infinite}
+    .garment{transform-box:fill-box;transform-origin:center;animation:flt 4.4s ease-in-out -2.7s infinite}
+    .shadow{transform-box:fill-box;transform-origin:center;animation:shd 4.4s ease-in-out -2.7s infinite}
+    .sparks{transform-box:fill-box;transform-origin:center;animation:twk 3s ease-in-out -2.7s infinite}
+    @keyframes rot{to{transform:rotate(360deg)}}
+    @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    @keyframes shd{0%,100%{transform:scaleX(1);opacity:.13}50%{transform:scaleX(.88);opacity:.08}}
+    @keyframes twk{0%,100%{opacity:.52;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+    @media (prefers-reduced-motion:reduce){.ring,.garment,.shadow,.sparks{animation:none}}
+  </style>
+</defs>
+  <rect width="450" height="352" fill="url(#bg)"/>
+  <ellipse cx="225" cy="176" rx="158" ry="134" fill="url(#halo)"/>
+  <circle cx="225" cy="176" r="118" fill="none" stroke="#c89f54" stroke-opacity="0.30" stroke-width="1.3" stroke-dasharray="3 6" class="ring"/>
+  <circle cx="225" cy="176" r="127" fill="none" stroke="#c89f54" stroke-opacity="0.13" stroke-width="0.9"/>
+  <ellipse class="shadow" cx="225" cy="300" rx="86" ry="8" fill="#18130d" fill-opacity="0.13"/>
+  <g stroke="#c89f54" stroke-opacity="0.42" stroke-width="1.3" stroke-linecap="round" fill="none">
+    <path d="M26 42 V26 H42"/>
+    <path d="M408 26 H424 V42"/>
+    <path d="M26 310 V326 H42"/>
+    <path d="M408 326 H424 V310"/>
+  </g>
+  <g class="sparks" stroke="none" fill="#c89b44" fill-opacity="0.58">
+    <path d="M92 118 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z"/>
+    <path d="M358 222 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z"/>
+    <circle cx="348" cy="112" r="2.2"/>
+    <circle cx="102" cy="242" r="1.9"/>
+  </g>
+  <g class="garment" fill="none" stroke="#120e0a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="116" y="218" width="212" height="44" rx="14" fill="url(#garmentAlt)"/>
+    <path d="M122 240 H322" stroke="#e5c47d" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <rect x="128" y="176" width="188" height="44" rx="14" fill="url(#garment)"/>
+    <path d="M134 198 H310" stroke="#f1d696" stroke-opacity="0.58" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <rect x="140" y="136" width="164" height="42" rx="13" fill="url(#garmentAlt)"/>
+    <path d="M148 157 H296" stroke="#f7ebd0" stroke-opacity="0.34" stroke-width="1.3"/>
+    <rect x="211" y="134" width="22" height="130" rx="2" fill="url(#gold)" stroke="#6d4c14" stroke-width="1.4"/>
+    <path d="M222 134 C195 102 171 114 187 132 C195 140 211 137 222 134 Z" fill="url(#gold)" stroke="#6d4c14" stroke-width="1.6"/>
+    <path d="M222 134 C249 102 273 114 257 132 C249 140 233 137 222 134 Z" fill="url(#gold)" stroke="#6d4c14" stroke-width="1.6"/>
+    <circle cx="222" cy="134" r="6.5" fill="#fffdf8" stroke="#8c641f" stroke-width="1.8"/>
+    <path d="M233 218 Q266 232 284 246" stroke="#c89b44" stroke-width="1.7" fill="none"/>
+    <g transform="rotate(10 318 250)">
+      <path d="M286 222 L338 222 L354 250 L338 278 L286 278 Z" fill="#7a1f2b" stroke="#e5c47d" stroke-width="2.1"/>
+      <circle cx="299" cy="250" r="3.6" fill="#f7f0e2" stroke="#c89b44" stroke-width="1.2"/>
+      <circle cx="319" cy="240" r="4" fill="none" stroke="#f5dfa8" stroke-width="1.9"/>
+      <circle cx="332" cy="260" r="4" fill="none" stroke="#f5dfa8" stroke-width="1.9"/>
+      <path d="M317 262 L334 238" stroke="#f5dfa8" stroke-width="2.1"/>
+    </g>
+
+  </g>
+</svg>

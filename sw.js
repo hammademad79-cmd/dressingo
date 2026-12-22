@@ -1,33 +1,26 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v26';
+var V = 'dg-v54';
 var CORE = [
-  './', './index.html', './new.html',
+  './', './index.html', './all.html', './new.html',
   './women.html', './men.html', './modest.html', './sets.html', './shorts.html',
   './lingerie.html', './women_underwear.html', './men_underwear.html', './socks.html',
-  './kids.html', './broken_series.html', './model.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
-  './blog/', './blog/index.html',
+  './broken_series.html', './model.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
+  './blog/', './blog/index.html', './blog/blog.css?v=3', './blog/blog.js?v=1',
+  './blog/dressingo-complete-guide.html', './blog/avoid-wholesale-scams-turkey.html',
+  './blog/profit-margin-pricing-turkish-clothes.html', './blog/start-clothing-shop-small-budget.html',
   './blog/choose-pyjamas-homewear-by-season.html', './blog/customs-paperwork-basics.html',
   './blog/import-clothes-from-turkey.html', './blog/order-from-dressingo-whatsapp.html',
   './blog/shipping-istanbul-to-arab-countries.html', './blog/what-is-seri-turkish-wholesale.html',
-  './data/catalog.json', './data/groups.json', './data/prices.json', './data/mn.json', './data/dg.css?v=2',
-  './styles.css?v=19', './script.js?v=22', './lang.js?v=5', './track.js?v=5', './engage.js?v=3',
+  './data/catalog.json', './data/groups.json', './data/prices.json', './data/mn.json', './data/dg.css?v=14',
+  './styles.css?v=54', './script.js?v=35', './track.js?v=26', './engage.js?v=20',
   './data/pixel.json', './data/site.json',
   './manifest.webmanifest',
   './img/pwa-192.png', './img/pwa-512.png', './img/logo-mark.svg',
-  './img/cats/women.webp',
-  './img/cats/men.webp',
-  './img/cats/modest.webp',
-  './img/cats/sets.webp',
-  './img/cats/shorts.webp',
-  './img/cats/lingerie.webp',
-  './img/cats/socks.webp',
-  './img/cats/women_underwear.webp',
-  './img/cats/men_underwear.webp',
-  './img/cats/kids.webp',
-  './img/cats/broken_series.webp',
-  './img/cats/wa.webp',
-  './fonts/tajawal-regular.woff2', './fonts/tajawal-medium.woff2', './fonts/tajawal-bold.woff2'
+  './img/cats/women.svg?v=5', './img/cats/men.svg?v=5', './img/cats/modest.svg?v=5',
+  './img/cats/sets.svg?v=5', './img/cats/shorts.svg?v=5', './img/cats/lingerie.svg?v=5',
+  './img/cats/socks.svg?v=5', './img/cats/women_underwear.svg?v=5', './img/cats/men_underwear.svg?v=5',
+  './img/cats/broken_series.svg?v=5'
 ];
 var MAX_IMAGES = 450;
 var IMG_RE = /\.(webp|jpe?g|png|gif|avif|svg|ico)$/i;

@@ -11,7 +11,7 @@
     var p = location.pathname.replace(/\/en\//, '/');
     var f = p.split('/').pop() || 'index.html';
     if (f === 'model.html') return '../index.html';
-    if (/^(index|women|men|modest|sets|shorts|lingerie|women_underwear|men_underwear|socks|broken_series|cart|shipping|about|privacy|terms|returns)\.html$/i.test(f)) return '../' + f.toLowerCase();
+    if (/^(index|all|new|women|men|modest|sets|shorts|lingerie|women_underwear|men_underwear|socks|broken_series|cart|shipping|about|privacy|terms|returns)\.html$/i.test(f)) return '../' + f.toLowerCase();
     return '../index.html';
   }
   function mountSwitch() {

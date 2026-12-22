@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 352" width="450" height="352" role="img" aria-label="Women pyjamas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffefb"/>
+      <stop offset="55%" stop-color="#f7f0e2"/>
+      <stop offset="100%" stop-color="#efe4ce"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#c97a92" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#e5c88a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#d4af6a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="garment" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#7c3e52"/>
+      <stop offset="58%" stop-color="#652f41"/>
+      <stop offset="100%" stop-color="#4f2231"/>
+    </linearGradient>
+    <linearGradient id="garmentAlt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9c596e"/>
+      <stop offset="100%" stop-color="#6b3446"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1d696"/>
+      <stop offset="52%" stop-color="#d4ad5c"/>
+      <stop offset="100%" stop-color="#b8872e"/>
+    </linearGradient>
+    <style>
+    .ring{transform-box:fill-box;transform-origin:center;animation:rot 48s linear infinite}
+    .garment{transform-box:fill-box;transform-origin:center;animation:flt 4.4s ease-in-out 0s infinite}
+    .shadow{transform-box:fill-box;transform-origin:center;animation:shd 4.4s ease-in-out 0s infinite}
+    .sparks{transform-box:fill-box;transform-origin:center;animation:twk 3s ease-in-out 0s infinite}
+    @keyframes rot{to{transform:rotate(360deg)}}
+    @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    @keyframes shd{0%,100%{transform:scaleX(1);opacity:.13}50%{transform:scaleX(.88);opacity:.08}}
+    @keyframes twk{0%,100%{opacity:.52;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+    @media (prefers-reduced-motion:reduce){.ring,.garment,.shadow,.sparks{animation:none}}
+  </style>
+</defs>
+  <rect width="450" height="352" fill="url(#bg)"/>
+  <ellipse cx="225" cy="176" rx="158" ry="134" fill="url(#halo)"/>
+  <circle cx="225" cy="176" r="118" fill="none" stroke="#c89f54" stroke-opacity="0.30" stroke-width="1.3" stroke-dasharray="3 6" class="ring"/>
+  <circle cx="225" cy="176" r="127" fill="none" stroke="#c89f54" stroke-opacity="0.13" stroke-width="0.9"/>
+  <ellipse class="shadow" cx="225" cy="300" rx="86" ry="8" fill="#18130d" fill-opacity="0.13"/>
+  <g stroke="#c89f54" stroke-opacity="0.42" stroke-width="1.3" stroke-linecap="round" fill="none">
+    <path d="M26 42 V26 H42"/>
+    <path d="M408 26 H424 V42"/>
+    <path d="M26 310 V326 H42"/>
+    <path d="M408 326 H424 V310"/>
+  </g>
+  <g class="sparks" stroke="none" fill="#c89b44" fill-opacity="0.58">
+    <path d="M92 118 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z"/>
+    <path d="M358 222 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z"/>
+    <circle cx="348" cy="112" r="2.2"/>
+    <circle cx="102" cy="242" r="1.9"/>
+  </g>
+  <g class="garment" fill="none" stroke="#1c1215" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Trousers -->
+    <path d="M188 182 L262 182 L276 286 C276 290 272 293 268 293 L236 293 C232 293 230 289 229 285 L225 224 L221 285 C220 289 218 293 214 293 L182 293 C178 293 174 290 174 286 Z" fill="url(#garmentAlt)"/>
+    <path d="M188 194 H262" stroke="#f1d696" stroke-width="2.1"/>
+    <path d="M225 190 V200" stroke="#f5dfa8" stroke-width="1.8" stroke-dasharray="2 2"/>
+    <path d="M178 282 H218 M232 282 H272" stroke="#e5c47d" stroke-width="1.8"/>
+    <path d="M198 226 Q202 252 198 276 M252 226 Q248 252 252 276" stroke="#fff6e6" stroke-opacity="0.24" stroke-width="1.4"/>
+    <!-- Shirt -->
+    <path d="M196 64 L166 76 L138 128 L161 140 L176 112 L176 184 L274 184 L274 112 L289 140 L312 128 L284 76 L254 64 Z" fill="url(#garment)"/>
+    <path d="M196 64 Q225 82 254 64 L244 88 L225 104 L206 88 Z" fill="url(#garmentAlt)"/>
+    <path d="M196 64 L182 88 L201 98 L206 88" fill="url(#garmentAlt)" stroke="#e5c47d" stroke-width="1.3"/>
+    <path d="M254 64 L268 88 L249 98 L244 88" fill="url(#garmentAlt)" stroke="#e5c47d" stroke-width="1.3"/>
+    <path d="M225 104 V184" stroke="#e5c47d" stroke-width="1.8"/>
+    <path d="M143 121 L165 133 M307 121 L285 133" stroke="#f1d696" stroke-width="2.1"/>
+    <path d="M176 177 H274" stroke="#e5c47d" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="225" cy="118" r="2.7" fill="url(#gold)" stroke="#2b121a" stroke-width="0.9"/>
+    <circle cx="225" cy="136" r="2.7" fill="url(#gold)" stroke="#2b121a" stroke-width="0.9"/>
+    <circle cx="225" cy="154" r="2.7" fill="url(#gold)" stroke="#2b121a" stroke-width="0.9"/>
+    <circle cx="225" cy="172" r="2.7" fill="url(#gold)" stroke="#2b121a" stroke-width="0.9"/>
+    <path d="M240 124 H260 V142 Q250 148 240 142 Z" fill="url(#garmentAlt)" stroke="#e5c47d" stroke-width="1.4"/>
+    <path d="M240 129 H260" stroke="#f1d696" stroke-width="1.6"/>
+    <path d="M188 108 Q186 138 188 164" stroke="#fff6e6" stroke-opacity="0.22" stroke-width="1.8"/>
+
+  </g>
+</svg>

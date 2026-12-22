@@ -1,6 +1,7 @@
 /* Dressingo — «شو بدك؟» نافذة الخدمات الجاهزة بصفحة الرئيسية.
-   بتحقن الـCSS والـHTML بصفحة الرئيسية بس، بدون تعديل أي ملف HTML (نفس طريقة lang.js).
-   البطاقات: الكتالوج (PDF بلا أسعار — الكامل أو قسم) · الأسعار (Excel — الكاملة أو قسم) · الشحن لبلدك · المقاسات والسيري · اطلب على واتساب · وصل جديد. */
+   بتحقن الـCSS والـHTML بصفحة الرئيسية بس، بدون تعديل أي ملف HTML.
+   البطاقتان الرئيسيتان: الكتالوج الكامل (PDF) · قائمة الأسعار الكاملة (Excel).
+   الشبكة الفرعية (4 بطاقات غير مكررة): كتالوج قسم معيّن · أسعار قسم معيّن · الشحن لبلدك · المقاسات والسيري. */
 (function () {
 'use strict';
 try {
@@ -8,53 +9,90 @@ try {
   if (document.getElementById('svc')) return;
   if (!document.querySelector('.hero') || !document.getElementById('cats')) return;
 
-  var CSS = `/* نافذة الخدمات الجاهزة «شو بدك؟» — بلا تعديل على styles.css */
-.svc{max-width:var(--wrap);margin:0 auto;padding:44px var(--gut) 8px}
-.svc>h2{display:flex;align-items:center;gap:12px;font-size:var(--f-h2);line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:0}
-.svc>h2::before{content:"";width:6px;height:.95em;border-radius:3px;background:var(--gd);flex:none}
-.svc>.muted{margin:0 0 4px;font-size:var(--f-b);max-width:660px}
-.svc-big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 6px}
-.svc-bigc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--bk);color:#fff;border:1px solid #3a352b;border-radius:var(--r);padding:18px 16px;text-decoration:none;min-height:112px;justify-content:center}
-.svc-bigc:hover{background:#161511;border-color:var(--gd)}
-.svc-bigc .svc-bigi{color:var(--gd2);display:block;margin-bottom:2px}
-.svc-bigc b{font-size:18px;font-weight:800;line-height:1.35;color:#fff}
-.svc-bigc small{font-size:12.5px;color:#cfc6b5;line-height:1.5}
-.svc-bigi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.svc-more{font-size:13px;color:var(--mu);margin:4px 0 0}
-@media (max-width:420px){.svc-big{grid-template-columns:1fr}}
-.svc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;grid-auto-rows:1fr}
+  var CSS = `/* «شو بدك؟» — v37 couture espresso & ivory */
+.svc{max-width:var(--wrap);margin:0 auto;padding:44px var(--gut) 20px}
+.svc>h2{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;font-size:var(--f-h2);line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:0}
+.svc>h2::before{display:none}
+.svc>h2::after{content:"";display:block;width:46px;height:2.5px;border-radius:999px;background:linear-gradient(90deg,transparent,#c89f54,transparent);margin:0 auto}
+.svc>.muted{text-align:center;margin:0 auto 18px;max-width:460px;font-size:13.5px;line-height:1.7;color:#5e5548;text-wrap:pretty}
+
+.svc-big{display:grid;grid-template-columns:1fr;gap:10px;margin:0}
+@media (min-width:680px){.svc-big{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.svc-bigc{
+  display:flex;flex-direction:row;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#241f18 0%,#15120e 100%);
+  color:#fff;border:1px solid rgba(212,175,106,.34);border-radius:16px;
+  padding:14px 15px;min-height:0;text-decoration:none;
+  box-shadow:0 8px 22px rgba(17,14,10,.16);
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.svc-bigc:hover{border-color:#e6c98c;transform:translateY(-2px);box-shadow:0 12px 26px rgba(17,14,10,.22)}
+.svc-bigi{
+  width:44px;height:44px;border-radius:12px;flex:none;
+  background:rgba(212,175,106,.14);border:1px solid rgba(212,175,106,.32);
+  color:#ebd091;display:grid;place-items:center;
+}
+.svc-bigi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-bigt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start}
+.svc-bigt b{font-size:15px;font-weight:700;line-height:1.35;color:#fff}
+.svc-bigt small{font-size:12px;font-weight:400;color:#cfc6b5;line-height:1.45}
+.svc-bigb{
+  flex:none;display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:999px;
+  background:linear-gradient(135deg,#ebd091,#c79a43);
+  color:#16120c;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap;
+}
+.svc-bigb svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.svc-more{text-align:center;font-size:12px;font-weight:600;color:#8a7d6a;margin:16px 0 0;letter-spacing:.2px}
+
+.svc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;grid-auto-rows:1fr}
 .svc-g:has(details[open]){grid-auto-rows:auto}
-.svc-c{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--sh1);transition:border-color .15s,transform .15s,box-shadow .15s;min-height:150px}
-.svc-c:hover{border-color:var(--gd);box-shadow:var(--sh2);transform:translateY(-2px)}
-.svc-i{width:46px;height:46px;border-radius:13px;background:var(--gd-soft);color:var(--gd-ink);display:grid;place-items:center;margin:0 0 4px;flex:none}
-.svc-i svg{width:25px;height:25px;display:block}
-.svc-c b{font-size:17px;font-weight:800;line-height:1.35}
-.svc-d{color:var(--mu);font-size:var(--f-xs);line-height:1.55;flex:1}
-.svc-a{display:inline-flex;align-items:center;gap:6px;color:var(--gd-ink);font-weight:800;font-size:var(--f-s);margin-top:6px}
-.svc-a::after{content:"←";font-weight:700;line-height:1}
-.svc-wa .svc-i{background:var(--wa);color:#fff}
-.svc-wa .svc-a{color:var(--wa)}
+@media (min-width:900px){.svc-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.svc-c{
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+  background:#fff;border:1px solid #e6dbc7;border-radius:15px;
+  padding:15px 12px 13px;text-decoration:none;color:#191611;
+  box-shadow:0 3px 12px rgba(27,25,21,.045);min-height:0;
+  transition:border-color .15s,transform .15s,box-shadow .15s;
+}
+.svc-c:hover{border-color:#c89f54;box-shadow:0 10px 22px rgba(27,25,21,.08);transform:translateY(-2px)}
+.svc-i{
+  width:40px;height:40px;border-radius:12px;flex:none;
+  background:#faf4e7;border:1px solid #eddcb9;color:#87611d;
+  display:grid;place-items:center;margin:0 auto 4px;
+}
+.svc-i svg{width:20px;height:20px;display:block}
+.svc-c b{font-size:14px;font-weight:700;line-height:1.35;color:#191611;text-align:center}
+.svc-d{color:#6e6456;font-size:12px;font-weight:400;line-height:1.55;flex:1 1 auto;text-wrap:pretty;text-align:center}
+.svc-a{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  color:#8c631c;font-weight:600;font-size:12px;margin-top:auto;padding-top:6px;line-height:1.2;
+}
+.svc-arr{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .2s ease}
+html[dir='ltr'] .svc-arr-nav{transform:scaleX(-1)}
+
 details.svc-x{cursor:pointer}
-details.svc-x summary{display:flex;flex-direction:column;gap:6px;list-style:none;height:100%}
+details.svc-x summary{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;list-style:none;height:100%;width:100%}
 details.svc-x summary::-webkit-details-marker{display:none}
 details.svc-x summary::marker{content:""}
-details.svc-x[open]{grid-column:1/-1;border-color:var(--gd)}
-details.svc-x[open] .svc-a::after{content:"↑"}
-.svc-txt{margin:10px 0 0;padding:12px 14px;background:var(--gd-soft);border:1px solid var(--line2);border-radius:var(--r-s);color:var(--ink2);font-size:var(--f-s);line-height:1.8}
-.svc-txt p{margin:0 0 6px}
+details.svc-x[open]{grid-column:1/-1;border-color:#c89f54}
+details.svc-x[open] .svc-arr{transform:rotate(180deg)}
+
+.svc-txt{margin:10px 0 0;padding:12px 14px;width:100%;text-align:start;background:#faf5ea;border:1px solid #eadcbe;border-radius:12px;color:#3d362c;font-size:13px;line-height:1.8}
+.svc-txt p{margin:0 0 6px;text-wrap:pretty}
 .svc-txt p:last-child{margin:0}
-.svc-txt b{color:var(--ink)}
-.svc-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.svc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--card);color:var(--ink);text-decoration:none;font-size:var(--f-s);font-weight:700;line-height:1.45;transition:border-color .15s,background .15s}
+.svc-txt b{color:#191611}
+.svc-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px;width:100%;text-align:start}
+.svc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #eadcbe;border-radius:12px;background:#fff;color:#191611;text-decoration:none;font-size:13.5px;font-weight:600;line-height:1.45;transition:border-color .15s,background .15s}
 .svc-row>span:first-child{flex:1;min-width:0}
-.svc-row small{display:block;color:var(--mu);font-size:var(--f-xs);font-weight:400;margin-top:2px}
-.svc-row:hover{border-color:var(--gd);background:var(--gd-soft)}
-.svc-dl{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--gd-soft);color:var(--gd-ink);font-weight:800;font-size:var(--f-xs);white-space:nowrap}
-.svc-row:hover .svc-dl{background:var(--gd);color:#fff}
-.svc-all{border-color:var(--gd)}
-@media (max-width:379px){.svc-c{padding:14px 12px 12px}.svc-c b{font-size:15.5px}.svc-i{width:42px;height:42px}}
-@media (min-width:760px){.svc-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.svc-c{padding:20px 18px 16px}}
-@media (min-width:980px){.svc{padding-top:60px}}`;
+.svc-row small{display:block;color:#786e5e;font-size:11.5px;font-weight:400;margin-top:2px}
+.svc-row:hover{border-color:#c89f54;background:#faf5ea}
+.svc-dl{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:#faf4e7;border:1px solid #ead8b2;color:#7d5a1a;font-weight:700;font-size:11.5px;white-space:nowrap}
+.svc-row:hover .svc-dl{background:#c89f54;border-color:#c89f54;color:#fff}
+.svc-all{border-color:#c89f54}
+@media (max-width:379px){.svc-bigc{padding:12px 13px;gap:10px}.svc-bigt b{font-size:14px}.svc-bigt small{font-size:11.5px}.svc-c{padding:13px 11px 12px}.svc-c b{font-size:13.5px}}
+@media (min-width:980px){.svc{padding:58px var(--gut) 30px}}`;
 
   var DRIVE = 'https://drive.google.com/file/d/';
   var FULL_CAT = '16oxm4HDiIEJ3PBWC22Dq0vjMv5Ri-hDx';
@@ -95,51 +133,63 @@ details.svc-x[open] .svc-a::after{content:"↑"}
     return rows.join('');
   }
 
+  var DL_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>';
+  var CHEV_DN = '<svg class="svc-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var CHEV_NAV = '<svg class="svc-arr svc-arr-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+
   var HTML = `<section class="svc" id="svc" aria-labelledby="svc-h">
  <h2 id="svc-h">شو بدك؟</h2>
- <p class="muted">خدمات جاهزة بضغطة — الملف أو الصفحة توصلك على طول بلا ما تستنى رد.</p>
+ <p class="muted">خدمات جاهزة بضغطة — الملف أو الصفحة توصلك فوراً بلا انتظار.</p>
  <div class="svc-big">
-  <a class="svc-bigc" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span class="svc-bigi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><b>الكتالوج الكامل</b><small>1,187 موديل بكل الأقسام · PDF بلا أسعار</small></a>
-  <a class="svc-bigc" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span class="svc-bigi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11M3 14.5h18"/></svg></span><b>قائمة الأسعار</b><small>1,187 موديل بكل الأقسام · Excel بأسعار الجملة</small></a>
+  <a class="svc-bigc" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener">
+   <span class="svc-bigi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+   <span class="svc-bigt"><b>الكتالوج الكامل</b><small>1,185 موديل بكل الأقسام · بلا أسعار</small></span>
+   <span class="svc-bigb">PDF ${DL_IC}</span>
+  </a>
+  <a class="svc-bigc" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener">
+   <span class="svc-bigi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11M3 14.5h18"/></svg></span>
+   <span class="svc-bigt"><b>قائمة الأسعار الكاملة</b><small>1,185 موديل · أسعار الجملة بالدولار</small></span>
+   <span class="svc-bigb">Excel ${DL_IC}</span>
+  </a>
  </div>
- <p class="svc-more">وبعدها: أي قسم بملف جاهز، الشحن، المقاسات، أو اسألنا على واتساب.</p>
+ <p class="svc-more">أو اختر خدمة محددة</p>
  <div class="svc-g">
   <details class="svc-c svc-x">
    <summary>
     <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-    <b>الكتالوج</b>
-    <span class="svc-d">PDF بلا أسعار — الكتالوج الكامل أو كتالوج قسمك</span>
-    <span class="svc-a">اختر القسم</span>
+    <b>كتالوج قسم معيّن</b>
+    <span class="svc-d">ملف PDF بلا أسعار للقسم اللي تختاره</span>
+    <span class="svc-a">اختر القسم ${CHEV_DN}</span>
    </summary>
    <div class="svc-opts">
-    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>1,187 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>1,185 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
     ${opts('pdf')}
    </div>
   </details>
   <details class="svc-c svc-x">
    <summary>
     <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
-    <b>الأسعار</b>
-    <span class="svc-d">Excel بأسعار الجملة — القائمة الكاملة أو أسعار قسمك</span>
-    <span class="svc-a">اختر القسم</span>
+    <b>أسعار قسم معيّن</b>
+    <span class="svc-d">ملف Excel بأسعار الجملة لقسمك</span>
+    <span class="svc-a">اختر القسم ${CHEV_DN}</span>
    </summary>
    <div class="svc-opts">
-    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span>القائمة الكاملة<small>1,187 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span>القائمة الكاملة<small>1,185 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
     ${opts('xls')}
    </div>
   </details>
   <a class="svc-c" href="shipping.html">
    <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span>
    <b>الشحن لبلدك</b>
-   <span class="svc-d">كيف توصل بضاعتك وشركات الشحن لبلدك</span>
-   <span class="svc-a">افتح الصفحة</span>
+   <span class="svc-d">طرق التوصيل وشركات الشحن المتاحة</span>
+   <span class="svc-a">تفاصيل الشحن ${CHEV_NAV}</span>
   </a>
   <details class="svc-c svc-x">
    <summary>
     <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span>
     <b>المقاسات والسيري</b>
-    <span class="svc-d">شو يعني «سيري» ومقاسات كل موديل</span>
-    <span class="svc-a">اعرض النص</span>
+    <span class="svc-d">شرح السيري وعدد القطع والمقاسات</span>
+    <span class="svc-a">اعرف التفاصيل ${CHEV_DN}</span>
    </summary>
    <div class="svc-txt">
     <p><b>المقاسات:</b> مقاسات كل موديل مكتوبة بصفحته عالموقع — أغلب الموديلات من S لـXXL، وفيه مقاسات كبيرة لحد 4XL و5XL. الجوارب بمقاسات معيارية: رجالي 40–44 تقريباً، نسائي 36–41.</p>
@@ -147,18 +197,6 @@ details.svc-x[open] .svc-a::after{content:"↑"}
     <p><b>طلبية تجربة:</b> سيري واحد من كل موديل بيعجبك، لحد ما تكمّل الكرتونة.</p>
    </div>
   </details>
-  <a class="svc-c svc-wa" href="https://wa.me/905334491040?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Dressingo%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D9%85%D8%AD%D9%84%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9." target="_blank" rel="noopener">
-   <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
-   <b>اطلب على واتساب</b>
-   <span class="svc-d">ابعت الأكواد أو اسأل عن أي موديل — ومنرد عليك بالألوان والمقاسات المتوفرة</span>
-   <span class="svc-a">افتح واتساب</span>
-  </a>
-  <a class="svc-c" href="#newin">
-   <span class="svc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg></span>
-   <b>وصل جديد</b>
-   <span class="svc-d">آخر الموديلات اللي نزلت هالأسبوع</span>
-   <span class="svc-a">شوف الجديد</span>
-  </a>
  </div>
 </section>`;
 

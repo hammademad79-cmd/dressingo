@@ -14,7 +14,7 @@
       var code = p.split('/').pop().replace(/\.html$/i, '');
       return 'en/model.html?c=' + encodeURIComponent(code);
     }
-    var m = p.match(/\/(index\.html|women\.html|men\.html|modest\.html|sets\.html|shorts\.html|lingerie\.html|women_underwear\.html|men_underwear\.html|socks\.html|broken_series\.html|cart\.html|shipping\.html|about\.html|privacy\.html|terms\.html|returns\.html)$/i);
+    var m = p.match(/\/(index\.html|all\.html|new\.html|women\.html|men\.html|modest\.html|sets\.html|shorts\.html|lingerie\.html|women_underwear\.html|men_underwear\.html|socks\.html|broken_series\.html|cart\.html|shipping\.html|about\.html|privacy\.html|terms\.html|returns\.html)$/i);
     if (m) return 'en/' + m[1].toLowerCase();
     if (/\/blog\//.test(p)) return 'en/';
     return 'en/';

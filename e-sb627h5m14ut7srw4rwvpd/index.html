@@ -5,219 +5,571 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com https://dressingo-visits.sites.tab.bot; font-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="theme-color" content="#0b0b0b">
-<title>تعديل الموقع · Dressingo</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' blob: data:; connect-src 'self' https://api.github.com https://dressingo-visits.sites.tab.bot; font-src 'self' https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#1b1813">
+<link rel="icon" href="../img/icon.png" sizes="192x192">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap">
+<title>لوحة الإدارة · Dressingo</title>
 <style>
 @font-face{font-family:Tajawal;src:url(../fonts/tajawal-bold.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--bk:#0b0b0b;--bk2:#191712;--ln:#2e2a22;--gd:#c9a24a;--gd2:#e3c477;--tx:#f4efe4;--mu:#a9a090;--ok:#1fa855;--bad:#d9534f}
+:root{
+ --bg:#f6f1e7;
+ --card:#ffffff;
+ --surf:#faf6ee;
+ --ink:#191611;
+ --ink2:#3e372d;
+ --mu:#6e6456;
+ --line:#e4d7be;
+ --line2:#d5c3a1;
+ --esp:#1b1813;
+ --esp2:#120f0b;
+ --gd:#c89f54;
+ --gd2:#f5dfa8;
+ --gd-ink:#7a5616;
+ --gd-soft:#fbf2dd;
+ --wa:#0f7f43;
+ --wa2:#159b52;
+ --wa-soft:#eaf6ee;
+ --bad:#b3261e;
+ --bad-soft:#fdecea;
+ --r:18px;
+ --sh1:0 4px 16px rgba(20,17,12,.05);
+ --sh2:0 12px 30px rgba(20,17,12,.08);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bk);color:var(--tx);font:500 17px/1.55 Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:120px}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(11,11,11,.97);border-bottom:1px solid var(--ln)}
-header b{font-family:Georgia,serif;letter-spacing:2px;color:var(--gd2)}
-header small{display:block;color:var(--mu);font-size:13px}
-main{max-width:640px;margin:0 auto;padding:16px}
-h1{font-size:24px;margin:8px 0 14px;color:var(--gd2)}
-h2{font-size:20px;margin:22px 0 10px;color:var(--gd2)}
+html{background:var(--bg);color:var(--ink)}
+body{
+ margin:0;
+ background:var(--bg);
+ background-image:linear-gradient(to right,rgba(200,159,84,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(200,159,84,.055) 1px,transparent 1px);
+ background-size:44px 44px;
+ color:var(--ink);
+ font:400 15px/1.65 'Alexandria',Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;
+ padding-bottom:108px;
+ -webkit-font-smoothing:antialiased;
+}
+
+/* Header — Warm Espresso + Gold Dressingo Bar */
+header.top{
+ position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:10px 16px;
+ background:linear-gradient(180deg,#1d1914 0%,#120f0b 100%);
+ border-bottom:1px solid rgba(212,175,106,.34);
+ box-shadow:0 6px 20px rgba(14,11,8,.22);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:#f4efe4}
+.brand img{width:38px;height:38px;flex:none;display:block}
+.brand-t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-t b{
+ font-family:'Playfair Display',Georgia,serif;
+ font-size:21px;font-weight:800;letter-spacing:.35px;
+ background:linear-gradient(90deg,#f5dfa8 0%,#d4af6a 50%,#fff1c9 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-t small{font-size:11px;font-weight:500;color:#b8ad99;white-space:nowrap}
+.top-acts{display:flex;align-items:center;gap:8px;flex:none}
+.top-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ height:38px;min-height:38px;padding:0 13px;border-radius:999px;
+ border:1px solid rgba(212,175,106,.42);background:rgba(255,255,255,.06);
+ color:#f5dfa8;font:600 12.5px/1 'Alexandria',Tajawal,sans-serif;
+ text-decoration:none;cursor:pointer;white-space:nowrap;
+ transition:background .15s,border-color .15s,color .15s;
+}
+.top-btn:hover{background:rgba(212,175,106,.18);border-color:#f5dfa8;color:#fff}
+.top-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Layout & Typography */
+main{max-width:780px;margin:0 auto;padding:20px 16px 24px}
+.page-h{text-align:center;margin:4px 0 18px}
+.page-h h1{margin:0 0 6px;font-size:clamp(22px,5vw,28px);font-weight:700;color:var(--ink);line-height:1.3}
+.page-h h1::after{content:"";display:block;width:46px;height:2.5px;border-radius:999px;background:linear-gradient(90deg,transparent,var(--gd),transparent);margin:9px auto 0}
+.page-h p{margin:6px auto 0;max-width:560px;font-size:13.5px;color:var(--mu);line-height:1.65}
+h1{font-size:clamp(21px,5vw,26px);font-weight:700;margin:6px 0 12px;color:var(--ink);line-height:1.35}
+h2{font-size:16.5px;font-weight:700;margin:22px 0 10px;color:var(--ink);display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:1em;border-radius:999px;background:linear-gradient(180deg,#e5c686,#b88936);flex:none}
 p{margin:8px 0}
-.mu{color:var(--mu);font-size:15px}
-button,.btn{font:inherit;cursor:pointer;border-radius:14px;border:1px solid var(--gd);background:var(--bk2);color:var(--tx);padding:14px 16px;min-height:54px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.big{display:flex;width:100%;font-size:19px;font-weight:700;margin:10px 0}
-.pri{background:var(--gd);color:#111;border-color:var(--gd);font-weight:800}
-.danger{border-color:var(--bad);color:#ffb3b0}
-.sm{min-height:44px;padding:8px 12px;font-size:15px}
-.ghost{border-color:var(--ln);background:transparent}
-label{display:block;margin:14px 0 6px;font-weight:700}
-label small{font-weight:500;color:var(--mu)}
-input,select,textarea{width:100%;font:inherit;font-size:17px;padding:13px 12px;border-radius:12px;border:1px solid var(--ln);background:#111;color:var(--tx)}
-textarea{min-height:90px}
+.mu{color:var(--mu);font-size:13.5px;line-height:1.6}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Buttons */
+button,.btn{
+ font:600 14px/1.2 'Alexandria',Tajawal,sans-serif;cursor:pointer;
+ border-radius:13px;border:1px solid var(--line2);background:var(--card);color:var(--ink);
+ padding:12px 16px;min-height:48px;text-decoration:none;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ transition:background .15s,border-color .15s,transform .15s,color .15s,box-shadow .15s;
+}
+button:hover,.btn:hover{border-color:var(--gd);background:var(--gd-soft)}
+button:active,.btn:active{transform:scale(.985)}
+.big{display:flex;width:100%;font-size:14.5px;font-weight:700;margin:10px 0;min-height:50px}
+.pri{
+ background:linear-gradient(135deg,#241f18 0%,#120f0b 100%);
+ color:var(--gd2);border:1.5px solid rgba(212,175,106,.58);
+ box-shadow:0 8px 20px rgba(20,17,12,.14);
+}
+.pri:hover{background:linear-gradient(135deg,#2e281f 0%,#18140f 100%);border-color:var(--gd2);color:#fff}
+.gold{
+ background:linear-gradient(135deg,#e5c686 0%,#cfa04b 100%);
+ color:#14110c;border:0;font-weight:700;
+ box-shadow:0 8px 20px rgba(200,159,84,.28);
+}
+.gold:hover{filter:brightness(1.05);background:linear-gradient(135deg,#ebd094 0%,#d4a652 100%);color:#14110c}
+.danger{border-color:#e5a9a4;background:var(--bad-soft);color:var(--bad)}
+.danger:hover{border-color:var(--bad);background:#fadbd8;color:#8a1c15}
+.sm{min-height:40px;padding:7px 13px;font-size:13px;border-radius:11px}
+.ghost{border-color:var(--line2);background:transparent;color:var(--ink2)}
+.ghost:hover{background:var(--surf);border-color:var(--gd);color:var(--ink)}
+
+/* Cards & Surfaces */
+.card{
+ border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:12px 0;
+ background:var(--card);box-shadow:var(--sh1);
+}
+.form-card{
+ border:1px solid var(--line);border-top:3.5px solid var(--gd);
+ border-radius:20px;padding:20px;margin:12px 0;background:var(--card);box-shadow:var(--sh2);
+}
+.auth-card{
+ max-width:460px;margin:18px auto 0;
+ border:1px solid var(--line);border-top:3.5px solid var(--gd);
+ border-radius:22px;padding:26px 22px;background:var(--card);box-shadow:var(--sh2);
+}
+.auth-emblem{
+ width:56px;height:56px;margin:0 auto 12px;border-radius:16px;
+ background:linear-gradient(135deg,#241f18,#120f0b);
+ border:1px solid rgba(212,175,106,.5);display:grid;place-items:center;
+ box-shadow:0 8px 22px rgba(20,17,12,.16);
+}
+.auth-emblem img{width:34px;height:34px;display:block}
+.auth-card h1{text-align:center;margin:0 0 6px;font-size:22px}
+.auth-card>p.mu{text-align:center;margin:0 0 16px}
+
+/* Inputs & Labels */
+label{display:block;margin:14px 0 6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+label small{font-weight:500;color:var(--mu);font-size:12px}
+input,select,textarea{
+ width:100%;font:500 14.5px/1.35 'Alexandria',Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;
+ padding:11px 13px;border-radius:12px;border:1.5px solid #d9cbb3;
+ background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s;
+}
+select{
+ height:46px;padding-inline-end:34px;cursor:pointer;
+ -webkit-appearance:none;appearance:none;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c6723' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+ background-repeat:no-repeat;background-size:15px;background-position:left 11px center;
+}
+textarea{min-height:92px;resize:vertical}
 input[dir=ltr]{text-align:left}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gd);border-color:var(--gd)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gd);box-shadow:0 0 0 3px rgba(200,159,84,.2)}
+.check{
+ display:flex;align-items:center;gap:10px;margin:14px 0;
+ font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer;
+}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--esp);cursor:pointer}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{border:1px solid var(--ln);border-radius:16px;padding:14px;margin:12px 0;background:var(--bk2)}
-.row{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--ln);border-radius:14px;margin:8px 0;background:var(--bk2);width:100%;text-align:right;min-height:72px}
-.row img{width:54px;height:66px;object-fit:cover;border-radius:8px;background:#222;flex:none}
+@media(max-width:440px){.grid2-sm{grid-template-columns:1fr}}
+
+/* Home Dashboard KPIs & Tiles */
+.adm-hero{
+ background:linear-gradient(155deg,#1f1a14 0%,#120f0b 100%);
+ border:1.5px solid rgba(212,175,106,.48);border-radius:22px;
+ padding:20px 18px;margin-bottom:18px;color:#f4efe4;
+ box-shadow:0 16px 36px rgba(15,12,8,.2);
+}
+.adm-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.adm-hero-top h1{margin:0;color:var(--gd2);font-size:20px}
+.adm-pill{
+ display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+ background:rgba(212,175,106,.16);border:1px solid rgba(212,175,106,.38);
+ color:var(--gd2);font-size:11.5px;font-weight:600;
+}
+.adm-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.adm-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.adm-kpi{
+ background:rgba(255,255,255,.055);border:1px solid rgba(212,175,106,.22);
+ border-radius:14px;padding:11px 10px;text-align:center;
+}
+.adm-kpi b{display:block;font-size:20px;font-weight:800;color:var(--gd2);line-height:1.2;font-variant-numeric:tabular-nums}
+.adm-kpi span{display:block;font-size:11px;color:#c9bca4;margin-top:2px;font-weight:500}
+.adm-kpi.hot{background:rgba(15,127,67,.22);border-color:rgba(31,168,85,.5)}
+.adm-kpi.hot b{color:#8df0b4}
+.adm-info{margin:12px 0 0;font-size:12px;color:#b8ad99;text-align:center}
+
+.adm-sec-t{font-size:12px;font-weight:700;color:var(--gd-ink);letter-spacing:.3px;margin:18px 4px 8px}
+.adm-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.adm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.adm-tile{
+ display:flex;align-items:center;gap:12px;width:100%;min-height:66px;
+ padding:14px 15px;border-radius:16px;
+ border:1px solid var(--line);background:var(--card);color:var(--ink);
+ text-align:right;cursor:pointer;text-decoration:none;
+ box-shadow:var(--sh1);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.adm-tile:hover{transform:translateY(-2px);border-color:var(--gd);background:#fff;box-shadow:var(--sh2)}
+.adm-tile.feat{
+ background:linear-gradient(135deg,#241f18 0%,#14110c 100%);
+ border:1.5px solid rgba(212,175,106,.56);color:#f4efe4;
+}
+.adm-tile.feat:hover{border-color:var(--gd2)}
+.adm-tile.feat .at-ic{background:rgba(212,175,106,.18);border-color:rgba(212,175,106,.42);color:var(--gd2)}
+.adm-tile.feat .at-t b{color:var(--gd2)}
+.adm-tile.feat .at-t small{color:#cbbda4}
+.at-ic{
+ width:42px;height:42px;border-radius:12px;flex:none;
+ background:var(--gd-soft);border:1px solid #e6d2a4;color:var(--gd-ink);
+ display:grid;place-items:center;
+}
+.at-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.at-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.at-t b{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.at-t small{font-size:12px;font-weight:400;color:var(--mu);line-height:1.4}
+#ord-badge:not(:empty){
+ display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+ background:var(--wa);color:#fff;font-size:11px;font-weight:700;
+}
+.adm-foot-acts{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+ margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
+}
+
+/* Model Rows & Reorder */
+.row{
+ display:flex;align-items:center;gap:12px;padding:10px 12px;
+ border:1px solid var(--line);border-radius:15px;margin:8px 0;
+ background:var(--card);width:100%;text-align:right;min-height:76px;
+ box-shadow:0 2px 10px rgba(20,17,12,.035);contain:layout style;
+}
+.row img{width:56px;height:72px;object-fit:cover;object-position:50% 10%;border-radius:10px;background:var(--surf);border:1px solid var(--line);flex:none}
 .row .t{flex:1;min-width:0}
-.row .t b{display:block;direction:ltr;text-align:right;font-size:18px}
-.row .t span{color:var(--mu);font-size:14px}
-.badge{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);margin-inline-start:6px}
-.b-off{border-color:var(--bad);color:#ffb3b0}.b-f{border-color:var(--gd);color:var(--gd2)}
-.ord{display:flex;gap:6px;flex:none}.ord button{min-height:48px;min-width:48px;padding:4px;border-radius:12px}
+.row .t b{display:block;direction:ltr;text-align:right;font-size:16px;font-weight:700;color:var(--ink)}
+.row .t span{color:var(--mu);font-size:12.5px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);margin-inline-start:6px}
+.b-off{background:var(--bad-soft);border-color:#e5a9a4;color:var(--bad)}
+.b-f{background:var(--gd-soft);border-color:#e2cf9e;color:var(--gd-ink)}
+.ord{display:flex;gap:5px;flex:none}
+.ord button{min-height:42px;min-width:42px;padding:4px;border-radius:11px;background:var(--surf);border-color:var(--line2)}
+.ord button:hover{background:var(--gd-soft);border-color:var(--gd)}
+
+/* Photo Uploader */
 .ph{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
 .ph .p{position:relative;width:96px}
-.ph img{width:96px;height:120px;object-fit:cover;border-radius:10px;background:#222}
-.ph .p button{position:absolute;top:4px;left:4px;min-height:34px;min-width:34px;padding:0;border-radius:99px;background:rgba(0,0,0,.75);font-size:16px}
-.ph .p .m{position:absolute;bottom:4px;right:4px;font-size:12px;background:var(--gd);color:#111;border-radius:6px;padding:0 6px}
-.check{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:700}
-.check input{width:26px;height:26px;flex:none}
+.ph img{width:96px;height:122px;object-fit:cover;border-radius:12px;background:var(--surf);border:1px solid var(--line);display:block}
+.ph .p button{
+ position:absolute;top:5px;left:5px;min-height:30px;min-width:30px;padding:0;
+ border-radius:999px;background:rgba(20,17,12,.86);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:13px;
+}
+.ph .p .m{
+ position:absolute;bottom:5px;right:5px;font-size:10.5px;font-weight:700;
+ background:var(--esp);color:var(--gd2);border:1px solid rgba(212,175,106,.55);border-radius:999px;padding:1px 7px;
+}
+
+/* Order & Customer Cards */
+.oc{
+ border:1px solid var(--line);border-inline-start:4px solid var(--gd);
+ border-radius:18px;padding:0;margin:12px 0;background:var(--card);
+ box-shadow:var(--sh1);overflow:hidden;contain:layout style;
+}
+.oc-h{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+ padding:11px 15px;background:linear-gradient(135deg,#fcf7ea 0%,#f7eed9 100%);
+ border-bottom:1px solid #ece0c7;
+}
+.oc-h b{color:var(--esp);font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.oc-h .tm{color:var(--mu);font-size:12.5px;direction:ltr;font-variant-numeric:tabular-nums}
+.oc-body{padding:12px 15px 14px}
+.oc>.who,.oc>.ln,.oc>ul,.oc>div:not(.oc-h),.oc>label,.oc>select,.oc>.wa-l{margin-inline:15px}
+.oc>div:not(.oc-h){margin-top:10px}
+.oc .who{font-weight:700;font-size:16px;color:var(--ink);margin:8px 15px 4px}
+.oc .ln{font-size:13.5px;color:var(--ink2);margin:3px 15px;overflow-wrap:anywhere}
+.oc .ln a{color:var(--gd-ink);font-weight:600}
+.oc ul{
+ margin:10px 15px;padding:10px 26px 10px 12px;font-size:13.5px;
+ background:var(--surf);border:1px solid #ebe0cc;border-radius:12px;color:var(--ink);
+}
+.oc ul li{margin:4px 0}
+.oc ul b{direction:ltr;display:inline-block;color:var(--gd-ink)}
+.tag{
+ display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;
+ border:1px solid var(--line);background:var(--surf);color:var(--ink2);
+ border-radius:999px;padding:2px 10px;margin:0 0 0 6px;
+}
+.tag.wa{background:var(--wa-soft);border-color:#a8d5b7;color:var(--wa)}
+.tag.ok{background:var(--gd-soft);border-color:#e2cf9e;color:var(--gd-ink)}
+.tag.test{background:var(--bad-soft);border-color:#e5a9a4;color:var(--bad)}
+.st-sel{width:auto;min-width:160px;height:40px;font-size:13.5px;padding:6px 12px;padding-inline-end:32px;margin:0 15px 14px}
+.st-new{border-color:var(--gd);background-color:var(--gd-soft);color:var(--gd-ink);font-weight:700}
+.wa-l{
+ display:inline-flex;align-items:center;gap:6px;margin:6px 15px 14px;
+ background:linear-gradient(135deg,var(--wa2),var(--wa));color:#fff;border:0;
+ border-radius:11px;padding:9px 14px;text-decoration:none;font-size:13px;font-weight:700;
+ box-shadow:0 4px 12px rgba(15,127,67,.22);
+}
+.wa-l:hover{filter:brightness(1.06)}
+
 .hide{display:none!important}
-#toast{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:620px;margin:0 auto;border-radius:16px;padding:16px;background:#1c1a15;border:1px solid var(--gd);box-shadow:0 8px 30px rgba(0,0,0,.6);font-size:17px}
-#toast.ok{border-color:var(--ok)}#toast.bad{border-color:var(--bad)}
-#toast .x{display:flex;gap:8px;margin-top:10px}
-.home a{color:var(--gd2)}
-.tr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;margin:8px 0}
-.more{margin:10px 0}
-.oc{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--bk2)}
-.oc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.oc-h b{color:var(--gd2);font-size:18px}
-.oc-h .tm{color:var(--mu);font-size:14px;direction:ltr}
-.oc .who{font-weight:800;font-size:18px;margin:6px 0 2px}
-.oc .ln{font-size:15px;margin:2px 0;overflow-wrap:anywhere}
-.oc .ln a{color:var(--gd2)}
-.oc ul{margin:8px 0;padding:0 18px 0 0;font-size:15px}
-.oc ul li{margin:2px 0}.oc ul b{direction:ltr;display:inline-block}
-.tag{display:inline-block;font-size:13px;border:1px solid var(--ln);border-radius:999px;padding:2px 10px;margin:0 0 0 6px;color:var(--mu)}
-.tag.wa{border-color:#1fa855;color:#7fe0a5}.tag.ok{border-color:var(--gd);color:var(--gd2)}.tag.test{border-color:#d9534f;color:#ffb3b0}
-.st-sel{width:auto;min-width:150px;font-size:15px;padding:8px 10px}
-.st-new{outline:2px solid var(--gd)}
-.wa-l{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:1px solid #1fa855;color:#7fe0a5;border-radius:12px;padding:8px 12px;text-decoration:none;font-size:15px}
+.more{margin:12px 0}
+.toolbar-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.toolbar-row>*{flex:1;min-width:140px}
+
+/* Floating Dark-Espresso Toast */
+#toast{
+ position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;
+ max-width:620px;margin:0 auto;border-radius:18px;padding:16px 18px;
+ background:linear-gradient(135deg,#211c15 0%,#120f0b 100%);
+ color:#f4efe4;border:1.5px solid rgba(212,175,106,.55);
+ box-shadow:0 16px 40px rgba(10,8,6,.42);font-size:14.5px;line-height:1.6;
+}
+#toast .mu{color:#c9bca4;font-size:12.5px}
+#toast.ok{border-color:#22c55e}
+#toast.bad{border-color:#e57373}
+#toast .x{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#toast .x button{min-height:38px;padding:6px 14px;font-size:13px;border-radius:999px}
+#toast .x button:not(.pri){background:rgba(255,255,255,.08);border-color:rgba(212,175,106,.35);color:#f4efe4}
+#toast .x button.pri{background:linear-gradient(135deg,#e5c686,#cfa04b);color:#14110c;border:0}
 </style>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:10px"><img src="../img/logo-mark.svg" alt="" width="38" height="38"><div><b>DRESSINGO</b><small>صفحة التعديل الخاصة</small></div></div><button type="button" class="sm ghost hide" id="b-home">🏠 الرئيسية</button></header>
+<header class="top">
+ <div class="brand">
+  <img src="../img/logo-mark.svg" alt="" width="38" height="38">
+  <div class="brand-t"><b>Dressingo</b><small>لوحة الإدارة · إسطنبول</small></div>
+ </div>
+ <div class="top-acts">
+  <a class="top-btn" href="../" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span>الموقع</span></a>
+  <button type="button" class="top-btn hide" id="b-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v9h12v-9"/></svg><span>الرئيسية</span></button>
+ </div>
+</header>
 <main>
-<noscript><p>لازم تشغّل JavaScript بالمتصفح.</p></noscript>
+<noscript><div class="card"><p>لازم تشغّل JavaScript بالمتصفح لتعمل لوحة الإدارة.</p></div></noscript>
 
 <section id="v-login" class="hide">
- <h1>أهلاً عماد 👋</h1>
- <p>اكتب كلمة السر لتفتح صفحة التعديل.</p>
- <label for="pw">كلمة السر</label>
- <input id="pw" type="password" dir="ltr" autocomplete="current-password" autocapitalize="off" spellcheck="false">
- <label class="check"><input type="checkbox" id="pw-rem"> تذكرني على هالتلفون</label>
- <button type="button" class="big pri" id="b-pw">دخول</button>
- <p class="mu">بدون «تذكرني» بتضل داخل لحد ما تسكّر الصفحة.</p>
- <p style="margin-top:28px"><a href="#" id="show-paste" class="mu" style="color:var(--mu)">عندي مفتاح GitHub (طريقة تانية)</a></p>
- <div id="paste-box" class="hide card">
- <a class="btn big" id="mk-token" href="https://github.com/settings/personal-access-tokens/new?name=dressingo-editor-manual&amp;description=Dressingo%20site%20editor%20(dressingo%20repo%20only)&amp;expires_in=none&amp;contents=write" target="_blank" rel="noopener noreferrer">🔑 اعمل مفتاح جديد على GitHub</a>
- <p class="mu">بالصفحة اللي بتفتح: عند Repository access اختار Only select repositories ← dressingo، وتأكد إنو Contents = Read and write، بعدين Generate token وانسخه.</p>
- <label for="tok">الصق المفتاح هون <small>(بيبلّش بـ github_pat_)</small></label>
- <input id="tok" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
- <button type="button" class="big" id="b-login">✅ حفظ ودخول</button>
+ <div class="auth-card">
+  <div class="auth-emblem"><img src="../img/logo-mark.svg" alt="" width="34" height="34"></div>
+  <h1>أهلاً بك في لوحة Dressingo</h1>
+  <p class="mu">أدخل كلمة السر لفتح إدارة الموديلات والطلبيات.</p>
+  <label for="pw">كلمة السر</label>
+  <input id="pw" type="password" dir="ltr" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="••••••••••">
+  <label class="check"><input type="checkbox" id="pw-rem"> تذكرني على هذا الجهاز</label>
+  <button type="button" class="big pri" id="b-pw">دخول للوحة التحكم</button>
+  <p class="mu" style="text-align:center">بدون «تذكرني» تبقى الجلسة مفتوحة حتى إغلاق الصفحة.</p>
+  <p style="margin-top:20px;text-align:center"><a href="#" id="show-paste" class="mu" style="color:var(--gd-ink);font-weight:600;text-decoration:none">عندي مفتاح GitHub (طريقة بديلة)</a></p>
+  <div id="paste-box" class="hide card" style="background:var(--surf);margin-top:12px">
+   <a class="btn big gold" id="mk-token" href="https://github.com/settings/personal-access-tokens/new?name=dressingo-editor-manual&amp;description=Dressingo%20site%20editor%20(dressingo%20repo%20only)&amp;expires_in=none&amp;contents=write" target="_blank" rel="noopener noreferrer">إنشاء مفتاح جديد على GitHub</a>
+   <p class="mu">عند Repository access اختار Only select repositories ← dressingo، وتأكد أن Contents = Read and write، ثم Generate token وانسخه.</p>
+   <label for="tok">الصق المفتاح هنا <small>(يبدأ بـ github_pat_)</small></label>
+   <input id="tok" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+   <button type="button" class="big pri" id="b-login">حفظ ودخول</button>
+  </div>
  </div>
 </section>
 
 <section id="v-pw" class="hide">
- <h1>🔒 تغيير كلمة السر</h1>
- <label for="pw-old">كلمة السر الحالية</label>
- <input id="pw-old" type="password" dir="ltr" autocomplete="current-password" autocapitalize="off" spellcheck="false">
- <label for="pw-new">كلمة السر الجديدة <small>(10 أحرف أو أكتر)</small></label>
- <input id="pw-new" type="password" dir="ltr" autocomplete="new-password" autocapitalize="off" spellcheck="false">
- <label for="pw-new2">كلمة السر الجديدة مرة تانية</label>
- <input id="pw-new2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="off" spellcheck="false">
- <button type="button" class="big pri" id="b-pw-save">✅ غيّر كلمة السر</button>
- <p class="mu">نصيحة: خليها طويلة وما بتنحزر (مثلاً كلمتين ورقم). لا تبعتها لحدا.</p>
+ <div class="page-h"><h1>تغيير كلمة السر</h1><p>اختر كلمة سر قوية من 10 أحرف أو أكثر لحماية لوحة التحكم.</p></div>
+ <div class="form-card">
+  <label for="pw-old">كلمة السر الحالية</label>
+  <input id="pw-old" type="password" dir="ltr" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+  <label for="pw-new">كلمة السر الجديدة <small>(10 أحرف أو أكثر)</small></label>
+  <input id="pw-new" type="password" dir="ltr" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+  <label for="pw-new2">تأكيد كلمة السر الجديدة</label>
+  <input id="pw-new2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+  <button type="button" class="big pri" id="b-pw-save">حفظ كلمة السر الجديدة</button>
+  <button type="button" class="big ghost" data-back>رجوع للرئيسية</button>
+ </div>
 </section>
 
 <section id="v-home" class="hide home">
- <h1>شو بدك تعدّل؟</h1>
- <button type="button" class="big pri" data-go="add">➕ إضافة موديل جديد</button>
- <button type="button" class="big" data-go="list">📦 الموديلات: تعديل، إخفاء، حذف، تمييز</button>
- <button type="button" class="big" data-go="order">↕️ ترتيب الموديلات بالقسم</button>
- <button type="button" class="big" data-go="texts">✏️ النصوص ورقم الواتساب</button>
- <button type="button" class="big" data-go="pdfs">📄 روابط كتالوجات PDF</button>
- <button type="button" class="big pri" data-go="orders">🧾 الطلبيات <span id="ord-badge"></span></button>
- <button type="button" class="big" data-go="customers">👥 العملاء</button>
- <p class="mu" id="home-info"></p>
- <p><a href="../" target="_blank" rel="noopener">🌐 افتح الموقع</a></p>
- <p class="mu">كل حفظ بيطلع عالموقع خلال دقيقة أو دقيقتين.</p>
- <button type="button" class="big" data-go="pw">🔒 تغيير كلمة السر</button>
- <button type="button" class="sm ghost" id="b-logout">🚪 خروج</button>
+ <div class="adm-hero">
+  <div class="adm-hero-top">
+   <h1>لوحة إدارة الكتالوج والطلبيات</h1>
+   <span class="adm-pill">تحديث تلقائي خلال 1–2 دقيقة</span>
+  </div>
+  <div class="adm-kpis">
+   <div class="adm-kpi"><b id="kpi-vis">—</b><span>موديل ظاهر</span></div>
+   <div class="adm-kpi"><b id="kpi-hid">—</b><span>مخفي</span></div>
+   <div class="adm-kpi" id="kpi-new-box"><b id="kpi-new">—</b><span>طلبيات جديدة</span></div>
+   <div class="adm-kpi"><b id="kpi-cats">—</b><span>الأقسام</span></div>
+  </div>
+  <p class="adm-info" id="home-info"></p>
+ </div>
+
+ <p class="adm-sec-t">إدارة الكتالوج</p>
+ <div class="adm-grid">
+  <button type="button" class="adm-tile feat" data-go="add">
+   <span class="at-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+   <span class="at-t"><b>إضافة موديل جديد</b><small>رفع الصور والكود والمقاسات والألوان</small></span>
+  </button>
+  <button type="button" class="adm-tile" data-go="list">
+   <span class="at-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5Z"/><path d="M3 8.5 12 13l9-4.5M12 13v7"/></svg></span>
+   <span class="at-t"><b>إدارة الموديلات</b><small>تعديل، إخفاء، حذف، وتمييز للرئيسية</small></span>
+  </button>
+  <button type="button" class="adm-tile" data-go="order">
+   <span class="at-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></span>
+   <span class="at-t"><b>ترتيب الموديلات</b><small>تحديد أولوية الظهور داخل كل قسم</small></span>
+  </button>
+  <button type="button" class="adm-tile" data-go="pdfs">
+   <span class="at-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg></span>
+   <span class="at-t"><b>روابط كتالوجات PDF</b><small>تحديث روابط Google Drive لكل قسم</small></span>
+  </button>
+ </div>
+
+ <p class="adm-sec-t">الطلبيات والعملاء</p>
+ <div class="adm-grid">
+  <button type="button" class="adm-tile feat" data-go="orders">
+   <span class="at-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+   <span class="at-t"><b>الطلبيات <span id="ord-badge"></span></b><small>متابعة طلبات السلة وتغيير الحالة وتصدير CSV</small></span>
+  </button>
+  <button type="button" class="adm-tile" data-go="customers">
+   <span class="at-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.2 0 4 1.3 4 3.5"/></svg></span>
+   <span class="at-t"><b>العملاء</b><small>سجل أصحاب المحلات والموافقين على العروض</small></span>
+  </button>
+ </div>
+
+ <p class="adm-sec-t">الإعدادات والأمان</p>
+ <div class="adm-grid">
+  <button type="button" class="adm-tile" data-go="texts">
+   <span class="at-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/></svg></span>
+   <span class="at-t"><b>النصوص ورقم الواتساب</b><small>تحديث العناوين والخطوات ورقم التواصل</small></span>
+  </button>
+  <button type="button" class="adm-tile" data-go="pw">
+   <span class="at-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+   <span class="at-t"><b>تغيير كلمة السر</b><small>تحديث كلمة المرور المشفّرة للوحة التحكم</small></span>
+  </button>
+ </div>
+
+ <div class="adm-foot-acts">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <a class="btn sm" href="../" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span>فتح الموقع</span></a>
+   <button type="button" class="sm" id="b-backup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>نسخة احتياطية JSON</span></button>
+  </div>
+  <button type="button" class="sm danger" id="b-logout"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>تسجيل الخروج</span></button>
+ </div>
 </section>
 
 <section id="v-orders" class="hide">
- <h1>🧾 الطلبيات</h1>
- <p class="mu">كل طلب بيوصل من «السلة» بالموقع: «أرسل الطلب» (نموذج) أو «أرسل عالواتساب». الأحدث فوق. غيّر الحالة لما تتواصل أو تبيع.</p>
- <div class="grid2"><select id="ord-f" aria-label="فلترة حسب الحالة"><option value="">كل الحالات</option></select><button type="button" class="sm" id="ord-reload">🔄 تحديث</button></div>
- <label class="check"><input type="checkbox" id="ord-tests"> اعرض طلبات التجربة كمان</label>
- <p class="mu" id="ord-sum"></p>
- <div id="ord-list"></div>
- <button type="button" class="big" id="ord-csv">⬇️ تنزيل الطلبيات (Excel / CSV)</button>
- <button type="button" class="big ghost" data-back>↩️ رجوع</button>
-</section>
-<section id="v-customers" class="hide">
- <h1>👥 العملاء</h1>
- <p class="mu">كل زبون مرة وحدة حسب رقم الهاتف: عدد طلباته وآخر طلب. «✅ عروض» يعني وافق يوصله عروض وموديلات جديدة.</p>
- <label class="check"><input type="checkbox" id="cus-consent"> بس اللي وافقوا على العروض</label>
- <p class="mu" id="cus-sum"></p>
- <div id="cus-list"></div>
- <button type="button" class="big" id="cus-csv">⬇️ تنزيل العملاء (Excel / CSV)</button>
- <button type="button" class="big ghost" data-back>↩️ رجوع</button>
-</section>
-<section id="v-form" class="hide">
- <h1 id="f-title">➕ موديل جديد</h1>
- <label>الصور <small>(أول صورة هي الرئيسية، لحد 4 صور)</small></label>
- <div class="ph" id="f-photos"></div>
- <label class="btn big" for="f-file" style="margin:6px 0">📷 اختار صورة / صوّر</label>
- <input type="file" id="f-file" accept="image/*" multiple class="hide">
- <label for="f-code">الكود <small>(إجباري)</small></label>
- <input id="f-code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="مثلاً 1740-2">
- <label for="f-cat">القسم</label>
- <select id="f-cat"></select>
- <label for="f-group">المجموعة <small>(اختياري)</small></label>
- <select id="f-group"></select>
- <input id="f-group-new" class="hide" placeholder="اسم المجموعة الجديدة" style="margin-top:8px">
- <label for="f-sizes">المقاسات <small>(اختياري)</small></label>
- <input id="f-sizes" dir="ltr" placeholder="M-L-XL-XXL">
- <label for="f-fabric">القماش <small>(اختياري)</small></label>
- <input id="f-fabric" placeholder="قطن، بامبو…">
- <label for="f-colors">الألوان <small>(اختياري)</small></label>
- <input id="f-colors" placeholder="أسود، كحلي…">
- <label class="check"><input type="checkbox" id="f-feat"> ⭐ اعرضه بالصفحة الرئيسية</label>
- <div id="f-pos-w"><label for="f-pos">وين يطلع بالقسم؟</label><select id="f-pos"><option value="top">بأول القسم</option><option value="bottom">بآخر القسم</option></select></div>
- <button type="button" class="big pri" id="f-save">💾 حفظ</button>
- <div id="f-edit-actions" class="hide">
-  <button type="button" class="big" id="f-hide">🙈 إخفاء من الموقع</button>
-  <button type="button" class="big danger" id="f-del">🗑️ حذف الموديل نهائياً</button>
+ <div class="page-h"><h1>الطلبيات</h1><p>كل طلب يصل من «السلة» بالموقع (نموذج أو واتساب) — الأحدث في الأعلى.</p></div>
+ <div class="card">
+  <div class="grid2"><select id="ord-f" aria-label="فلترة حسب الحالة"><option value="">كل الحالات</option></select><button type="button" class="sm" id="ord-reload">تحديث الطلبيات</button></div>
+  <label class="check" style="margin-bottom:4px"><input type="checkbox" id="ord-tests"> عرض طلبات التجربة أيضاً</label>
+  <p class="mu" id="ord-sum" style="margin-bottom:0"></p>
  </div>
- <button type="button" class="big ghost" data-back>↩️ رجوع</button>
+ <div id="ord-list"></div>
+ <div class="grid2 grid2-sm" style="margin-top:14px">
+  <button type="button" class="big pri" id="ord-csv" style="margin:0">تنزيل الطلبيات (Excel / CSV)</button>
+  <button type="button" class="big ghost" data-back style="margin:0">رجوع للرئيسية</button>
+ </div>
+</section>
+
+<section id="v-customers" class="hide">
+ <div class="page-h"><h1>العملاء</h1><p>كل عميل مرة واحدة حسب رقم الهاتف مع عدد طلباته وآخر طلب.</p></div>
+ <div class="card">
+  <label class="check" style="margin-top:0;margin-bottom:4px"><input type="checkbox" id="cus-consent"> فقط من وافقوا على استلام العروض</label>
+  <p class="mu" id="cus-sum" style="margin-bottom:0"></p>
+ </div>
+ <div id="cus-list"></div>
+ <div class="grid2 grid2-sm" style="margin-top:14px">
+  <button type="button" class="big pri" id="cus-csv" style="margin:0">تنزيل العملاء (Excel / CSV)</button>
+  <button type="button" class="big ghost" data-back style="margin:0">رجوع للرئيسية</button>
+ </div>
+</section>
+
+<section id="v-form" class="hide">
+ <div class="page-h"><h1 id="f-title">موديل جديد</h1><p>أضف صور الموديل وتفاصيله ليظهر مباشرة في الكتالوج.</p></div>
+ <div class="form-card">
+  <label style="margin-top:0">الصور <small>(أول صورة هي الرئيسية، حتى 4 صور)</small></label>
+  <div class="ph" id="f-photos"></div>
+  <label class="btn big gold" for="f-file" style="margin:8px 0">اختيار صور / تصوير</label>
+  <input type="file" id="f-file" accept="image/*" multiple class="hide">
+  <div class="grid2 grid2-sm">
+   <div><label for="f-code">الكود <small>(إجباري)</small></label><input id="f-code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="مثلاً 1740-2"></div>
+   <div><label for="f-cat">القسم</label><select id="f-cat"></select></div>
+  </div>
+  <label for="f-group">المجموعة <small>(اختياري)</small></label>
+  <select id="f-group"></select>
+  <input id="f-group-new" class="hide" placeholder="اسم المجموعة الجديدة" style="margin-top:8px">
+  <div class="grid2 grid2-sm">
+   <div><label for="f-price">السعر بالدولار <small>(اختياري)</small></label><input id="f-price" dir="ltr" type="number" step="0.01" min="0" placeholder="مثلاً 11.05"></div>
+   <div><label for="f-unit">وحدة السعر</label><select id="f-unit"><option value="1">للقطعة</option><option value="2">للطقم</option><option value="3">للدزينة</option></select></div>
+  </div>
+  <label for="f-factory">المصنع <small>(اختياري — لتجميع الكرتونة)</small></label>
+  <select id="f-factory"><option value="">— بدون تعيين —</option><option value="1">مصنع 1</option><option value="2">مصنع 2</option><option value="3">مصنع 3</option><option value="4">مصنع 4</option><option value="5">مصنع 5</option><option value="6">مصنع 6</option><option value="7">مصنع 7</option><option value="8">مصنع 8</option></select>
+  <div class="grid2 grid2-sm">
+   <div><label for="f-sizes">المقاسات <small>(اختياري)</small></label><input id="f-sizes" dir="ltr" placeholder="M-L-XL-XXL"></div>
+   <div><label for="f-fabric">القماش <small>(اختياري)</small></label><input id="f-fabric" placeholder="قطن، بامبو…"></div>
+  </div>
+  <label for="f-colors">الألوان <small>(اختياري)</small></label>
+  <input id="f-colors" placeholder="أسود، كحلي…">
+  <label class="check"><input type="checkbox" id="f-feat"> عرض الموديل في الصفحة الرئيسية (مميز)</label>
+  <div id="f-pos-w"><label for="f-pos">مكان الظهور بالقسم</label><select id="f-pos"><option value="top">بأول القسم</option><option value="bottom">بآخر القسم</option></select></div>
+  <button type="button" class="big pri" id="f-save">حفظ الموديل</button>
+  <div id="f-edit-actions" class="hide grid2 grid2-sm" style="margin-top:8px">
+   <button type="button" class="big" id="f-hide" style="margin:0">إخفاء من الموقع</button>
+   <button type="button" class="big danger" id="f-del" style="margin:0">حذف الموديل نهائياً</button>
+  </div>
+  <button type="button" class="big ghost" data-back>رجوع</button>
+ </div>
 </section>
 
 <section id="v-list" class="hide">
- <h1>📦 الموديلات</h1>
- <select id="l-cat"></select><input id="l-q" dir="ltr" type="search" placeholder="ابحث بالكود…" autocomplete="off" style="margin-top:10px">
- <p class="mu" id="l-n"></p>
+ <div class="page-h"><h1>إدارة الموديلات</h1><p>اختر أي موديل لتعديله أو إخفائه أو حذفه.</p></div>
+ <div class="card">
+  <div class="grid2 grid2-sm">
+   <select id="l-cat" aria-label="القسم"></select>
+   <input id="l-q" dir="ltr" type="search" placeholder="ابحث بالكود…" autocomplete="off">
+  </div>
+  <p class="mu" id="l-n" style="margin:10px 0 0;font-weight:600;color:var(--gd-ink)"></p>
+ </div>
  <div id="l-rows"></div>
  <button type="button" class="big ghost more hide" id="l-more">عرض المزيد</button>
 </section>
 
 <section id="v-order" class="hide">
- <h1>↕️ ترتيب الموديلات</h1>
- <p class="mu">اختار القسم، حرّك الموديلات بالأسهم، وبالآخر اضغط «حفظ الترتيب».</p>
- <select id="o-cat"></select>
- <button type="button" class="big pri" id="o-save">💾 حفظ الترتيب</button>
+ <div class="page-h"><h1>ترتيب الموديلات</h1><p>اختر القسم، حرّك الموديلات بالأسهم، ثم اضغط «حفظ الترتيب».</p></div>
+ <div class="card">
+  <select id="o-cat" aria-label="اختر القسم"></select>
+  <button type="button" class="big pri" id="o-save" style="margin-bottom:0">حفظ الترتيب</button>
+ </div>
  <div id="o-rows"></div>
- <button type="button" class="big pri" id="o-save2">💾 حفظ الترتيب</button>
+ <button type="button" class="big pri" id="o-save2">حفظ الترتيب</button>
 </section>
 
 <section id="v-texts" class="hide">
- <h1>✏️ النصوص والواتساب</h1>
- <label for="t-wa">رقم الواتساب <small>(مع رمز البلد)</small></label>
- <input id="t-wa" dir="ltr" inputmode="tel" placeholder="+90 533 449 10 40">
- <label for="t-hero">العنوان الكبير بالصفحة الرئيسية <small>(سطرين)</small></label>
- <textarea id="t-hero" rows="2"></textarea>
- <label for="t-lead">الجملة تحت العنوان</label>
- <textarea id="t-lead" rows="3"></textarea>
- <label for="t-ft">عنوان قسم الموديلات المميزة</label>
- <input id="t-ft">
- <label for="t-fs">جملة تحته</label>
- <input id="t-fs">
- <h2>كيف تطلب؟ (الخطوات)</h2>
- <div id="t-steps"></div>
- <h2>شروط الطلب</h2>
- <div id="t-terms"></div>
- <button type="button" class="sm" id="t-add-term">➕ سطر جديد</button>
- <button type="button" class="big pri" id="t-save">💾 حفظ النصوص</button>
+ <div class="page-h"><h1>النصوص ورقم الواتساب</h1><p>تعديل العناوين الرئيسية وخطوات الطلب ورقم التواصل.</p></div>
+ <div class="form-card">
+  <label for="t-wa" style="margin-top:0">رقم الواتساب <small>(مع رمز البلد)</small></label>
+  <input id="t-wa" dir="ltr" inputmode="tel" placeholder="+90 533 449 10 40">
+  <label for="t-hero">العنوان الكبير بالصفحة الرئيسية <small>(سطرين)</small></label>
+  <textarea id="t-hero" rows="2"></textarea>
+  <label for="t-lead">الجملة التوضيحية تحت العنوان</label>
+  <textarea id="t-lead" rows="3"></textarea>
+  <div class="grid2 grid2-sm">
+   <div><label for="t-ft">عنوان قسم الموديلات المميزة</label><input id="t-ft"></div>
+   <div><label for="t-fs">جملة تحت العنوان</label><input id="t-fs"></div>
+  </div>
+  <h2>كيف تطلب؟ (الخطوات)</h2>
+  <div id="t-steps"></div>
+  <h2>شروط الطلب</h2>
+  <div id="t-terms"></div>
+  <button type="button" class="sm" id="t-add-term">+ إضافة سطر جديد</button>
+  <button type="button" class="big pri" id="t-save">حفظ النصوص</button>
+ </div>
 </section>
 
 <section id="v-pdfs" class="hide">
- <h1>📄 روابط كتالوجات PDF</h1>
- <p class="mu">غيّر رابط أي قسم (رابط Google Drive عام بدون أسعار)، أو اتركه فاضي لإخفاء زر التحميل عن القسم.</p>
- <div id="pdf-fields"></div>
- <button type="button" class="big pri" id="pdf-save">💾 حفظ روابط الكتالوجات</button>
+ <div class="page-h"><h1>روابط كتالوجات PDF</h1><p>غيّر رابط أي قسم (رابط Google Drive عام بدون أسعار)، أو اتركه فارغاً لإخفاء زر التحميل.</p></div>
+ <div class="form-card">
+  <div id="pdf-fields"></div>
+  <button type="button" class="big pri" id="pdf-save">حفظ روابط الكتالوجات</button>
+  <button type="button" class="big ghost" data-back>رجوع للرئيسية</button>
+ </div>
 </section>
 
 <div id="toast" class="hide" role="status" aria-live="polite"><div id="toast-m"></div><div class="x" id="toast-x"></div></div>
 </main>
-<script src="app.js?v=202611291620"></script>
+<script src="app.js?v=20261222v54"></script>
 </body>
 </html>
