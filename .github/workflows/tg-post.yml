@@ -1,0 +1,50 @@
+name: Telegram post
+on:
+  schedule:
+    # 11:00 and 20:00 Asia/Jerusalem. Jerusalem is UTC+2 in winter, UTC+3 in
+    # summer (DST), so each slot has two crons; the script posts only what is
+    # due and pending, so the extra run is a no-op.
+    - cron: '0 8 * * *'
+    - cron: '0 9 * * *'
+    - cron: '0 17 * * *'
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+    inputs:
+      only_code:
+        description: 'كود منشور محدد ينشر الآن (مثال 529) — اتركه فاضي للنشر المجدول'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: telegram-post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pillow
+        run: python3 -m pip install --quiet pillow
+      - name: Post due items
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: '@Dressingo_Toptan'
+          ONLY_CODE: ${{ github.event.inputs.only_code }}
+        run: python3 tools/tg_post.py
+      - name: Commit queue state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telegram_queue.json
+          if git diff --cached --quiet; then
+            echo "No queue changes"
+          else
+            git commit -m "تيليجرام: تحديث طابور النشر"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
