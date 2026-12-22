@@ -1,0 +1,53 @@
+name: Apply site v54 (owner zip)
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-v54.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apply-v54
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download owner v54 patch and apply
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/v54_patch.zip "https://drive.google.com/uc?export=download&id=1iq2CbgpUcZFVt_qtVu1QojLibG6Y3m9F"
+          echo "eb41f563759b8f322ee51e3d1af471a2dc46f1ff48477e78d218859f714946b2  /tmp/v54_patch.zip" | sha256sum -c -
+          unzip -oq /tmp/v54_patch.zip -d .
+          python3 _v54_apply_models.py .
+          rm -f _v54_apply_models.py
+          test -f all.html && test -f new.html && test -f en/all.html && test -f en/new.html
+          test -f blog/avoid-wholesale-scams-turkey.html && test -f img/cats/women.svg && test -f data/dg.css
+          grep -q "dg-v54" sw.js
+          grep -q "styles.css?v=54" index.html
+          test -f telegram_queue.json && test -f tools/tg_post.py && test -f .github/workflows/tg-post.yml
+          python3 - <<'CHECK'
+          import glob,io,hashlib
+          m=glob.glob('model/*.html'); assert len(m)==1187, len(m)
+          assert not any('styles.css?v=19' in io.open(p,encoding='utf-8').read() for p in m)
+          def h(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()
+          assert h('styles.css')=='c702d560045a1c9c8ab42203243a52e41d16aae957968299aca0714841e9b8fc'
+          assert h('script.js')=='e7bc2018871c4aad4ffd4ca43ad79f9ac2c32e051a0d0b19fea7128a3775409c'
+          assert h('en.js')=='24f91ceb3235985f3918f5b4fbd58a9e82a435a6487e9434a21cf6aa9d39a58e'
+          assert h('index.html')=='e86e947492a762cc30fdfa01824febf60b00238d8c97dfb7ef0d0690a7f4075c'
+          assert h('all.html')=='538dacfd6a4dea335e1f851ebd250fe8128a55c3f03837685037fa902742b0ca'
+          print('v54 sanity OK')
+          CHECK
+      - name: Commit
+        run: |
+          git config user.name "hammademad79-cmd"
+          git config user.email "hammademad79@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "v54: تحديث الموقع من نسخة المالك — كل المنتجات/وصل جديد، سلة جديدة، 4 مقالات مدونة، خطوط Alexandria/Playfair، أيقونات أقسام SVG، وتحديث 1,187 صفحة موديل"
+          git pull --rebase --autostash origin main || true
+          git push
