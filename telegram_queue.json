@@ -1,14 +1,18 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-22T11:30:00+02:00",
+  "updated": "2026-12-22T20:35:15+02:00",
   "items": [
     {
       "code": "529",
       "run_at": "2026-12-22T11:00:00+02:00",
       "file": "telegram/img/529.webp",
       "caption": "بيجامة ساتان أبيض — قميص وبنطال بشرائط دانتيل.\n#529 — أبيض ودانتيل ملوّن، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-22T20:35:15+02:00",
+      "message_id": 54604,
+      "post_url": "https://t.me/Dressingo_Toptan/54604"
     },
     {
       "code": "960",
