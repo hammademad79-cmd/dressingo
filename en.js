@@ -1062,7 +1062,7 @@
            '<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>' +
           '</form>' +
           '<div class="dg-dbody">' +
-           '<a class="dg-ditem dg-ditem-all' + (isCur('all.html') ? ' on" aria-current="page' : '') + '" href="all.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>All products</span><em class="dg-dpill">1,185</em></a>' +
+           '<a class="dg-ditem dg-ditem-all' + (isCur('all.html') ? ' on" aria-current="page' : '') + '" href="all.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>All products</span><em class="dg-dpill">1,176</em></a>' +
            '<a class="dg-ditem dg-ditem-new' + (isCur('new.html') ? ' on" aria-current="page' : '') + '" href="new.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg><span>New arrivals</span><em class="dg-dpill">New</em></a>' +
            '<div class="dg-dquick">' +
             '<a class="dg-dq" href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2 11h10l2-7H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Cart</span><em class="dg-dbadge" id="dgDrCartN" hidden></em></a>' +
