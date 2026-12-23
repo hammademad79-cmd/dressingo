@@ -1,0 +1,29 @@
+name: Revert cleanup pass 3 (fixed)
+on:
+  push:
+    paths:
+      - '.github/workflows/revert-137d.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: revert-137d
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore tree of 817e26f (state after pass 2) and drop cleanup files
+        run: |
+          git checkout 817e26f303faff1277c2bad9e615f54468ed2067 -- .
+          git rm -q .github/workflows/cleanup-137c.yml tools/rm137c.py tools/rm137_codes.json .github/workflows/revert-137c.yml .github/workflows/revert-137d.yml || true
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "رجوع لحالة ما بعد جولة 2: استرجاع 51 ملف انحذفوا بالغلط + الملفات المعدلة"
+          git push
