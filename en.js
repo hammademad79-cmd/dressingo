@@ -4,7 +4,7 @@
   var WA = '905334491040', KEY = 'dt_cart_v1';
   var BASE = '../';
   var GLETTER = {"\u0623":1,"\u0628":2,"\u062c":3,"\u062f":4,"\u0647":5,"\u0648":6,"\u0632":7,"\u062d":8};
-  var NEW24 = {"900":1,"901":1,"902":1,"918":1,"929":1,"940":1,"942":1,"723":1,"340":1,"205":1,"960":1,"354":1,"061":1,"091":1,"2078":1,"532":1,"529":1,"574":1,"346":1,"355":1,"8945-7":1,"021":1,"4101":1,"335":1};
+  var NEW24 = {"900":1,"901":1,"918":1,"929":1,"940":1,"942":1,"723":1,"340":1,"205":1,"354":1,"061":1,"2078":1,"532":1,"529":1,"574":1,"346":1,"8945-7":1,"021":1,"4101":1,};
   var CAT_EN = {women:"Women's pyjamas & homewear",men:"Men's pyjamas & sets",modest:"Women's sets & dresses",sets:"Satin sleep sets & robes",shorts:"Satin sets",lingerie:"Lingerie",socks:"Socks",women_underwear:"Women's underwear",men_underwear:"Men's underwear",kids:"Kids",broken_series:"Outlet & broken series"};
   var GROUP_EN = {
     "\u0623\u0637\u0642\u0645 \u0634\u0648\u0631\u062a \u0648\u0643\u0627\u0628\u0631\u064a \u0631\u062c\u0627\u0644\u064a\u0629":"Men's shorts & capri sets",

@@ -1,62 +1,43 @@
 {
-  "channel": "@Dressingo_Toptan",
-  "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-23T20:18:47+02:00",
-  "items": [
-    {
-      "code": "529",
-      "run_at": "2026-12-22T11:00:00+02:00",
-      "file": "telegram/img/529.webp",
-      "caption": "بيجامة ساتان أبيض — قميص وبنطال بشرائط دانتيل.\n#529 — أبيض ودانتيل ملوّن، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "sent",
-      "attempts": 1,
-      "sent_at": "2026-12-22T20:35:15+02:00",
-      "message_id": 54604,
-      "post_url": "https://t.me/Dressingo_Toptan/54604"
-    },
-    {
-      "code": "960",
-      "run_at": "2026-12-22T20:00:00+02:00",
-      "file": "telegram/img/960.webp",
-      "caption": "طقم جارتير — كورساج وشورت دانتيل.\n#960 — أسود وأحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#لانجري #جملة_ملابس",
-      "status": "missed",
-      "missed_at": "2026-12-22T23:44:12+02:00"
-    },
-    {
-      "code": "532",
-      "run_at": "2026-12-23T11:00:00+02:00",
-      "file": "telegram/img/532.webp",
-      "caption": "بيجامة ساتان — قميص وبنطال.\n#532 — برتقالي وكريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_ملابس",
-      "status": "sent",
-      "attempts": 1,
-      "sent_at": "2026-12-23T11:38:50+02:00",
-      "message_id": 54605,
-      "post_url": "https://t.me/Dressingo_Toptan/54605"
-    },
-    {
-      "code": "902",
-      "run_at": "2026-12-23T20:00:00+02:00",
-      "file": "telegram/img/902.webp",
-      "caption": "طقم شورت — توب ساتان وشورت مطبوع.\n#902 — بنفسجي وأوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_تركية",
-      "status": "sent",
-      "attempts": 1,
-      "sent_at": "2026-12-23T20:18:47+02:00",
-      "message_id": 54606,
-      "post_url": "https://t.me/Dressingo_Toptan/54606"
-    },
-    {
-      "code": "918",
-      "run_at": "2026-12-24T11:00:00+02:00",
-      "file": "telegram/img/918.webp",
-      "caption": "طقم شورت — توب دانتيل وشورت مطبوع.\n#918 — أوف وايت وزهور حمراء، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_ملابس",
-      "status": "pending"
-    },
-    {
-      "code": "205",
-      "run_at": "2026-12-24T20:00:00+02:00",
-      "file": "telegram/img/205.webp",
-      "caption": "قميص نوم قصير مطبوع بدانتيل.\n#205 — أحمر داكن وأسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
-      "status": "pending"
-    }
-  ]
+ "channel": "@Dressingo_Toptan",
+ "timezone": "Asia/Jerusalem",
+ "updated": "2026-12-23T20:18:47+02:00",
+ "items": [
+  {
+   "code": "529",
+   "run_at": "2026-12-22T11:00:00+02:00",
+   "file": "telegram/img/529.webp",
+   "caption": "بيجامة ساتان أبيض — قميص وبنطال بشرائط دانتيل.\n#529 — أبيض ودانتيل ملوّن، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
+   "status": "sent",
+   "attempts": 1,
+   "sent_at": "2026-12-22T20:35:15+02:00",
+   "message_id": 54604,
+   "post_url": "https://t.me/Dressingo_Toptan/54604"
+  },
+  {
+   "code": "532",
+   "run_at": "2026-12-23T11:00:00+02:00",
+   "file": "telegram/img/532.webp",
+   "caption": "بيجامة ساتان — قميص وبنطال.\n#532 — برتقالي وكريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_ملابس",
+   "status": "sent",
+   "attempts": 1,
+   "sent_at": "2026-12-23T11:38:50+02:00",
+   "message_id": 54605,
+   "post_url": "https://t.me/Dressingo_Toptan/54605"
+  },
+  {
+   "code": "918",
+   "run_at": "2026-12-24T11:00:00+02:00",
+   "file": "telegram/img/918.webp",
+   "caption": "طقم شورت — توب دانتيل وشورت مطبوع.\n#918 — أوف وايت وزهور حمراء، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_ملابس",
+   "status": "pending"
+  },
+  {
+   "code": "205",
+   "run_at": "2026-12-24T20:00:00+02:00",
+   "file": "telegram/img/205.webp",
+   "caption": "قميص نوم قصير مطبوع بدانتيل.\n#205 — أحمر داكن وأسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
+   "status": "pending"
+  }
+ ]
 }
