@@ -1,0 +1,33 @@
+name: Cleanup - final sweep of 137
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-137-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cleanup-137-final
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Final sweep
+        run: python3 tools/clean137_final.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/cleanup-137-final.yml tools/clean137_final.py tools/rm137_codes.json
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "تنظيف نهائي لبقايا الـ137: 048-L + بطاقة en + قوائم mw + الطابورين + feed_test"
+            git push
+          fi
