@@ -1,0 +1,33 @@
+name: Cleanup - remove 137 finished models
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-137.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cleanup-137
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Remove 137 models (89 Pijamoni + 48 UST GRUP)
+        run: python3 tools/rm137.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/cleanup-137.yml tools/rm137.py tools/rm137_codes.json
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "إزالة 137 موديل خلص من Pijamoni وUST GRUP (1,178 -> 1,041) + تحديث العدّادات"
+            git push
+          fi
