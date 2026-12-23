@@ -1,0 +1,60 @@
+name: Apply clean images 8 (restored)
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-clean-images-8.yml'
+permissions:
+  contents: write
+concurrency:
+  group: apply-clean-images-8
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - name: Download the clean-8 zip from Drive
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/imgs/x
+          python3 -m pip install --quiet gdown pillow
+          id=1rxsc030EOiOCj7Tr5HzQ_3AfvjLaQT11
+          ok=0
+          for try in 1 2 3; do
+            rm -f /tmp/imgs/clean8.zip
+            python3 -m gdown "https://drive.google.com/uc?id=$id" -O /tmp/imgs/clean8.zip || true
+            if [ "$(head -c2 /tmp/imgs/clean8.zip 2>/dev/null || true)" = "PK" ]; then ok=1; break; fi
+            curl -fsSL -o /tmp/imgs/clean8.zip "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" || true
+            if [ "$(head -c2 /tmp/imgs/clean8.zip 2>/dev/null || true)" = "PK" ]; then ok=1; break; fi
+            sleep 4
+          done
+          test "$ok" = "1"
+          ls -la /tmp/imgs/clean8.zip
+          unzip -oq /tmp/imgs/clean8.zip -d /tmp/imgs/x
+          n=$(ls /tmp/imgs/x/img/p/*.webp | wc -l)
+          echo "downloaded $n images"
+          test "$n" -eq 8
+          python3 -c "from PIL import Image; import glob; files=sorted(glob.glob('/tmp/imgs/x/img/p/*.webp')); bad=[f for f in files if Image.open(f).size!=(1080,1440)]; assert len(files)==8, len(files); assert not bad, bad[:5]; print('all 8 images are 1080x1440')"
+          ls /tmp/imgs/x/img/p > /tmp/imgs/names.txt
+          cp -f /tmp/imgs/x/img/p/*.webp img/p/
+      - name: Apply dims, catalog and cache bump + verify
+        run: python3 tools/apply_clean_8.py /tmp/imgs/names.txt
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/apply-clean-images-8.yml tools/apply_clean_8.py
+          git add -A
+          git diff --cached --stat | tail -30
+          if git diff --cached --quiet; then echo "no changes"; exit 1; fi
+          git commit -q -m "الصور النظيفة الـ8 الناقصة (1080×1440 بلا شريط جانبي) + أبعاد الصفحات الـ12 والكتالوج + dg-v56"
+          for try in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase -q origin main || true
+            sleep 3
+          done
+          exit 1
