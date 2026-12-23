@@ -118,7 +118,7 @@ var SCRIPT=(document.currentScript&&document.currentScript.src)||"/dressingo/tra
 var BASE=SCRIPT.replace(/track\.js(\?.*)?$/,"");
 var DATA=null,MAP={},BYID={},BYCODE={},CATS={},MODELS=[],busy=false,lastShown="";
 var RANGE={min:50,max:80,note:"تقريبي — ممكن يوصل 20 لفساتين الأعراس"};
-var MW=["723","529","902","960"];
+var MW=["723","529"];
 var TERMS="الحد الأدنى: كرتونة واحدة — تقديري تقريباً من 50 إلى 80 قطعة (يزيد أو ينقص حسب القطعة — ممكن يوصل 20 لفساتين الأعراس) أو 30 كيلو. الأسعار بالدولار للقطعة أو للطقم كما هو مكتوب · قابلة للتغيير · الكميات الكبيرة لها سعر أفضل. فيك تخلط موديلات من أقسام مختلفة — وكل مجموعة إلها كرتونة لحال.";
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function getJSON(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()})}

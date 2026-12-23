@@ -1,160 +1,134 @@
 {
-  "channel": "@Dressingo_Toptan",
-  "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-23T21:20:00+02:00",
-  "items": [
-    {
-      "code": "529",
-      "run_at": "2026-12-22T11:00:00+02:00",
-      "file": "telegram/img/529.webp",
-      "caption": "بيجامة ساتان أبيض — قميص وبنطال بشرائط دانتيل.\n#529 — أبيض ودانتيل ملوّن، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "sent",
-      "attempts": 1,
-      "sent_at": "2026-12-22T20:35:15+02:00",
-      "message_id": 54604,
-      "post_url": "https://t.me/Dressingo_Toptan/54604"
-    },
-    {
-      "code": "960",
-      "run_at": "2026-12-22T20:00:00+02:00",
-      "file": "telegram/img/960.webp",
-      "caption": "طقم جارتير — كورساج وشورت دانتيل.\n#960 — أسود وأحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#لانجري #جملة_ملابس",
-      "status": "missed",
-      "missed_at": "2026-12-22T23:44:12+02:00"
-    },
-    {
-      "code": "532",
-      "run_at": "2026-12-23T11:00:00+02:00",
-      "file": "telegram/img/532.webp",
-      "caption": "بيجامة ساتان — قميص وبنطال.\n#532 — برتقالي وكريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_ملابس",
-      "status": "sent",
-      "attempts": 1,
-      "sent_at": "2026-12-23T11:38:50+02:00",
-      "message_id": 54605,
-      "post_url": "https://t.me/Dressingo_Toptan/54605"
-    },
-    {
-      "code": "902",
-      "run_at": "2026-12-23T20:00:00+02:00",
-      "file": "telegram/img/902.webp",
-      "caption": "طقم شورت — توب ساتان وشورت مطبوع.\n#902 — بنفسجي وأوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_تركية",
-      "status": "sent",
-      "attempts": 1,
-      "sent_at": "2026-12-23T20:18:47+02:00",
-      "message_id": 54606,
-      "post_url": "https://t.me/Dressingo_Toptan/54606"
-    },
-    {
-      "code": "C840-963",
-      "run_at": "2026-12-24T11:00:00+02:00",
-      "file": "img/p/w-c840-963-0.webp",
-      "caption": "بيجامة منزلية نسائية قطن — قميص وبنطال.\n#C840-963 — زهري وأخضر، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "6400-12",
-      "run_at": "2026-12-24T20:00:00+02:00",
-      "file": "img/p/m-6400-12-0.webp",
-      "caption": "بيجامة شتوي رجالي مايكرو سوفت — قميص وبنطال.\n#6400-12 — أخضر، مقاسات M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_ملابس",
-      "status": "pending"
-    },
-    {
-      "code": "C832-001",
-      "run_at": "2026-12-25T11:00:00+02:00",
-      "file": "img/p/s-c832-001-0.webp",
-      "caption": "جوارب نسائية بامبو — ون سايز.\n#C832-001 — أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "2078",
-      "run_at": "2026-12-25T20:00:00+02:00",
-      "file": "img/p/s-2078-0.webp",
-      "caption": "روب + قميص نوم طويل أحمر بدانتيل.\n#2078 — أحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نوم #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "C841-015",
-      "run_at": "2026-12-26T11:00:00+02:00",
-      "file": "img/p/w-c841-015-0.webp",
-      "caption": "بيجامة منزلية نسائية قطن إنترلوك — قميص وبنطال.\n#C841-015 — أسود وأحمر، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "115",
-      "run_at": "2026-12-26T20:00:00+02:00",
-      "file": "img/p/dr-115.jpg",
-      "caption": "بنطال حراري / تايت أطفال فيلوفت بوليستر.\n#115 — أسود وأبيض، مقاسات 4-6 · 6-8 · 8-10 · 10-12 · 12-14 سنة، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطفال #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "10985",
-      "run_at": "2026-12-27T11:00:00+02:00",
-      "file": "img/p/cm-10985-0.webp",
-      "caption": "طقم قطعتين قطن — قميص وبنطال.\n#10985 — كحلي، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "C940-027",
-      "run_at": "2026-12-27T20:00:00+02:00",
-      "file": "img/p/m-c940-027-0.webp",
-      "caption": "بيجامة رجالي مودال — قميص وبنطال.\n#C940-027 — خمري وأسود وكحلي، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_ملابس",
-      "status": "pending"
-    },
-    {
-      "code": "8945-7",
-      "run_at": "2026-12-28T11:00:00+02:00",
-      "file": "img/p/w-8945-7-0.webp",
-      "caption": "بيجامة شتوي نسائية وافل.\n#8945-7 — أسود، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_شتوي #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "235",
-      "run_at": "2026-12-28T20:00:00+02:00",
-      "file": "img/p/dr-235.jpg",
-      "caption": "تيشيرت داخلي أطفال فيلوفت بوليستر.\n#235 — أبيض، مقاسات 4-6 · 6-8 · 8-10 · 10-12 · 12-14 سنة، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطفال #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "3767",
-      "run_at": "2026-12-29T11:00:00+02:00",
-      "file": "img/p/cm-3767-0.webp",
-      "caption": "فستان قطعتين قطن.\n#3767 — أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#فساتين #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "C932-017",
-      "run_at": "2026-12-29T20:00:00+02:00",
-      "file": "img/p/s-c932-017-0.webp",
-      "caption": "جوارب رجالية قطن — ون سايز.\n#C932-017 — أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب_رجالية #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "C840-923",
-      "run_at": "2026-12-30T11:00:00+02:00",
-      "file": "img/p/w-c840-923-0.webp",
-      "caption": "بيجامة منزلية نسائية قطن — توب وبنطال.\n#C840-923 — بودرة ورمادي، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "6500-6",
-      "run_at": "2026-12-30T20:00:00+02:00",
-      "file": "img/p/m-6500-6-0.webp",
-      "caption": "بيجامة شتوي رجالي قطن سوفت.\n#6500-6 — زيتي، مقاسات M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "918",
-      "run_at": "2026-12-31T11:00:00+02:00",
-      "file": "telegram/img/918.webp",
-      "caption": "طقم شورت — توب دانتيل وشورت مطبوع.\n#918 — أوف وايت وزهور حمراء، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_ملابس",
-      "status": "pending"
-    },
-    {
-      "code": "205",
-      "run_at": "2026-12-31T20:00:00+02:00",
-      "file": "telegram/img/205.webp",
-      "caption": "قميص نوم قصير مطبوع بدانتيل.\n#205 — أحمر داكن وأسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
-      "status": "pending"
-    }
-  ]
+ "channel": "@Dressingo_Toptan",
+ "timezone": "Asia/Jerusalem",
+ "updated": "2026-12-23T21:20:00+02:00",
+ "items": [
+  {
+   "code": "529",
+   "run_at": "2026-12-22T11:00:00+02:00",
+   "file": "telegram/img/529.webp",
+   "caption": "بيجامة ساتان أبيض — قميص وبنطال بشرائط دانتيل.\n#529 — أبيض ودانتيل ملوّن، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
+   "status": "sent",
+   "attempts": 1,
+   "sent_at": "2026-12-22T20:35:15+02:00",
+   "message_id": 54604,
+   "post_url": "https://t.me/Dressingo_Toptan/54604"
+  },
+  {
+   "code": "532",
+   "run_at": "2026-12-23T11:00:00+02:00",
+   "file": "telegram/img/532.webp",
+   "caption": "بيجامة ساتان — قميص وبنطال.\n#532 — برتقالي وكريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_ملابس",
+   "status": "sent",
+   "attempts": 1,
+   "sent_at": "2026-12-23T11:38:50+02:00",
+   "message_id": 54605,
+   "post_url": "https://t.me/Dressingo_Toptan/54605"
+  },
+  {
+   "code": "C840-963",
+   "run_at": "2026-12-24T11:00:00+02:00",
+   "file": "img/p/w-c840-963-0.webp",
+   "caption": "بيجامة منزلية نسائية قطن — قميص وبنطال.\n#C840-963 — زهري وأخضر، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "6400-12",
+   "run_at": "2026-12-24T20:00:00+02:00",
+   "file": "img/p/m-6400-12-0.webp",
+   "caption": "بيجامة شتوي رجالي مايكرو سوفت — قميص وبنطال.\n#6400-12 — أخضر، مقاسات M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_ملابس",
+   "status": "pending"
+  },
+  {
+   "code": "C832-001",
+   "run_at": "2026-12-25T11:00:00+02:00",
+   "file": "img/p/s-c832-001-0.webp",
+   "caption": "جوارب نسائية بامبو — ون سايز.\n#C832-001 — أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "2078",
+   "run_at": "2026-12-25T20:00:00+02:00",
+   "file": "img/p/s-2078-0.webp",
+   "caption": "روب + قميص نوم طويل أحمر بدانتيل.\n#2078 — أحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نوم #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "C841-015",
+   "run_at": "2026-12-26T11:00:00+02:00",
+   "file": "img/p/w-c841-015-0.webp",
+   "caption": "بيجامة منزلية نسائية قطن إنترلوك — قميص وبنطال.\n#C841-015 — أسود وأحمر، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "115",
+   "run_at": "2026-12-26T20:00:00+02:00",
+   "file": "img/p/dr-115.jpg",
+   "caption": "بنطال حراري / تايت أطفال فيلوفت بوليستر.\n#115 — أسود وأبيض، مقاسات 4-6 · 6-8 · 8-10 · 10-12 · 12-14 سنة، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطفال #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "10985",
+   "run_at": "2026-12-27T11:00:00+02:00",
+   "file": "img/p/cm-10985-0.webp",
+   "caption": "طقم قطعتين قطن — قميص وبنطال.\n#10985 — كحلي، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "C940-027",
+   "run_at": "2026-12-27T20:00:00+02:00",
+   "file": "img/p/m-c940-027-0.webp",
+   "caption": "بيجامة رجالي مودال — قميص وبنطال.\n#C940-027 — خمري وأسود وكحلي، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_ملابس",
+   "status": "pending"
+  },
+  {
+   "code": "8945-7",
+   "run_at": "2026-12-28T11:00:00+02:00",
+   "file": "img/p/w-8945-7-0.webp",
+   "caption": "بيجامة شتوي نسائية وافل.\n#8945-7 — أسود، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_شتوي #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "235",
+   "run_at": "2026-12-28T20:00:00+02:00",
+   "file": "img/p/dr-235.jpg",
+   "caption": "تيشيرت داخلي أطفال فيلوفت بوليستر.\n#235 — أبيض، مقاسات 4-6 · 6-8 · 8-10 · 10-12 · 12-14 سنة، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطفال #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "3767",
+   "run_at": "2026-12-29T11:00:00+02:00",
+   "file": "img/p/cm-3767-0.webp",
+   "caption": "فستان قطعتين قطن.\n#3767 — أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#فساتين #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "C932-017",
+   "run_at": "2026-12-29T20:00:00+02:00",
+   "file": "img/p/s-c932-017-0.webp",
+   "caption": "جوارب رجالية قطن — ون سايز.\n#C932-017 — أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب_رجالية #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "C840-923",
+   "run_at": "2026-12-30T11:00:00+02:00",
+   "file": "img/p/w-c840-923-0.webp",
+   "caption": "بيجامة منزلية نسائية قطن — توب وبنطال.\n#C840-923 — بودرة ورمادي، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
+   "status": "pending"
+  },
+  {
+   "code": "918",
+   "run_at": "2026-12-31T11:00:00+02:00",
+   "file": "telegram/img/918.webp",
+   "caption": "طقم شورت — توب دانتيل وشورت مطبوع.\n#918 — أوف وايت وزهور حمراء، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_ملابس",
+   "status": "pending"
+  },
+  {
+   "code": "205",
+   "run_at": "2026-12-31T20:00:00+02:00",
+   "file": "telegram/img/205.webp",
+   "caption": "قميص نوم قصير مطبوع بدانتيل.\n#205 — أحمر داكن وأسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
+   "status": "pending"
+  }
+ ]
 }
