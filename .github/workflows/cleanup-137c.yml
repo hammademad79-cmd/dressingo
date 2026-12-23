@@ -1,0 +1,33 @@
+name: Cleanup - pass 3 (lowercase, hs-cards, js lists)
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-137c.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cleanup-137c
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Remove lowercase dirs, hs-cards, js list entries
+        run: python3 tools/rm137c.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/cleanup-137c.yml tools/rm137c.py tools/rm137_codes.json
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "تنظيف بقايا الـ137 — جولة 3"
+            git push
+          fi
