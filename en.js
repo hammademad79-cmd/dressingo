@@ -772,7 +772,7 @@
       if (!sugHost) return;
       var inCart = {}, gns = {};
       it.forEach(function (x) { inCart[x.id] = 1; if (x.gn) gns[String(x.gn)] = 1; });
-      var gnList = Object.keys(gns), mw = ['723','529','902','960'], picks = [], seen = {};
+      var gnList = Object.keys(gns), mw = ['723','529',], picks = [], seen = {};
       var heading = gnList.length === 1 ? ('Most requested from Factory ' + gnList[0]) : (gnList.length > 1 ? 'Most requested from your factories' : 'Most requested');
       if (gnList.length) {
         var same = (cat.models || []).filter(function (m) { return !m.off && !inCart[m.id] && m.img && m.img.length && gns[String(m.gn || '')]; });
