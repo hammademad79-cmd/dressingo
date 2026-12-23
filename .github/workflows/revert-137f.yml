@@ -1,0 +1,29 @@
+name: Revert cleanup pass 3 (force rm)
+on:
+  push:
+    paths:
+      - '.github/workflows/revert-137f.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: revert-137f
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reset tree to state after pass 2 and drop cleanup files
+        run: |
+          git read-tree --reset -u 817e26f303faff1277c2bad9e615f54468ed2067
+          git rm -f -q --ignore-unmatch .github/workflows/cleanup-137c.yml tools/rm137c.py tools/rm137_codes.json .github/workflows/revert-137c.yml .github/workflows/revert-137d.yml .github/workflows/revert-137e.yml .github/workflows/revert-137f.yml
+          ls .github/workflows/
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "رجوع لحالة ما بعد جولة 2: استرجاع 51 ملف انحذفوا بالغلط"
+          git push
