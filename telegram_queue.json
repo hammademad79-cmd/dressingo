@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-23T11:38:50+02:00",
+  "updated": "2026-12-23T20:18:47+02:00",
   "items": [
     {
       "code": "529",
@@ -38,7 +38,11 @@
       "run_at": "2026-12-23T20:00:00+02:00",
       "file": "telegram/img/902.webp",
       "caption": "طقم شورت — توب ساتان وشورت مطبوع.\n#902 — بنفسجي وأوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-23T20:18:47+02:00",
+      "message_id": 54606,
+      "post_url": "https://t.me/Dressingo_Toptan/54606"
     },
     {
       "code": "918",
