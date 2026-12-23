@@ -1,4 +1,4 @@
-name: Cleanup - pass 2 (cards, maps, queue)
+name: Cleanup - pass 2b (cards, maps, queue)
 on:
   push:
     paths:
@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -q .github/workflows/cleanup-137b.yml tools/rm137b.py
+          git rm -q .github/workflows/cleanup-137b.yml tools/rm137b.py tools/rm137_codes.json
           git add -A
           if git diff --cached --quiet; then
             echo "No changes"
