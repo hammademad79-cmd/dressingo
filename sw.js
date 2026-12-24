@@ -1,11 +1,11 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v56';
+var V = 'dg-v57';
 var CORE = [
   './', './index.html', './all.html', './new.html',
   './women.html', './men.html', './modest.html', './sets.html', './shorts.html',
   './lingerie.html', './women_underwear.html', './men_underwear.html', './socks.html',
-  './broken_series.html', './model.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
+  './broken_series.html', './model.html', './quote.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
   './blog/', './blog/index.html', './blog/blog.css?v=3', './blog/blog.js?v=1',
   './blog/dressingo-complete-guide.html', './blog/avoid-wholesale-scams-turkey.html',
   './blog/profit-margin-pricing-turkish-clothes.html', './blog/start-clothing-shop-small-budget.html',
@@ -13,7 +13,7 @@ var CORE = [
   './blog/import-clothes-from-turkey.html', './blog/order-from-dressingo-whatsapp.html',
   './blog/shipping-istanbul-to-arab-countries.html', './blog/what-is-seri-turkish-wholesale.html',
   './data/catalog.json', './data/groups.json', './data/prices.json', './data/mn.json', './data/dg.css?v=14',
-  './styles.css?v=54', './script.js?v=35', './track.js?v=26', './engage.js?v=20',
+  './styles.css?v=54', './script.js?v=35', './track.js?v=27', './engage.js?v=20',
   './data/pixel.json', './data/site.json',
   './manifest.webmanifest',
   './img/pwa-192.png', './img/pwa-512.png', './img/logo-mark.svg',

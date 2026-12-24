@@ -607,6 +607,17 @@ function initCart(){
    rebuild(true);fireCart();
   });
  };
+ var qB=document.getElementById("cart-quote");
+ if(qB&&!qB.dataset.dgWired){qB.dataset.dgWired="1";qB.addEventListener("click",function(){
+  try{
+   var b={};try{b=JSON.parse(localStorage.getItem("dt_buyer_v2")||"{}")||{}}catch(e){}
+   var gv=function(id){var x=document.getElementById(id);return x?String(x.value||"").trim():""};
+   if(gv("o-name"))b.name=gv("o-name");if(gv("o-phone"))b.phone=gv("o-phone");if(gv("o-email"))b.email=gv("o-email");
+   if(gv("o-country"))b.country=gv("o-country");if(gv("o-city"))b.city=gv("o-city");if(gv("o-note"))b.note=gv("o-note");
+   try{localStorage.setItem("dt_buyer_v2",JSON.stringify(b))}catch(e){}
+  }catch(e){}
+  location.href=BASE+"quote.html?auto=1";
+ })}
  var prB=document.getElementById("cart-print");
  if(prB&&!prB.dataset.dgWired){prB.dataset.dgWired="1";prB.addEventListener("click",function(){try{window.print()}catch(e){}})}
  bindAdd(sugHost);bindAdd(extra);
