@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-24T12:57:56+02:00",
+  "updated": "2026-12-24T21:43:28+02:00",
   "items": [
     {
       "code": "529",
@@ -41,7 +41,11 @@
       "run_at": "2026-12-24T20:00:00+02:00",
       "file": "img/p/m-6400-12-0.webp",
       "caption": "بيجامة شتوي رجالي مايكرو سوفت — قميص وبنطال.\n#6400-12 — أخضر، مقاسات M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_ملابس",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-24T21:43:28+02:00",
+      "message_id": 54608,
+      "post_url": "https://t.me/Dressingo_Toptan/54608"
     },
     {
       "code": "C832-001",
