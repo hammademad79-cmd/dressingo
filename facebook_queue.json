@@ -2,7 +2,7 @@
   "page": "Dressingo Toptan",
   "page_id": "102001679302800",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-24T15:10:18+02:00",
+  "updated": "2026-12-24T20:04:00+02:00",
   "note": "خطة منشورات صفحة فيسبوك (3 يومياً: 10:00 · 15:00 · 20:00 بتوقيت القدس). كل تشغيل: اقرأ هذا الطابور، خذ أول عنصر pending مستحق (run_at <= الآن)، وانشره بـFACEBOOK_CREATE_PHOTO_POST على page_id (message=caption، photo=file من ملفات اللستخدم)، ثم علّم العنصر sent مع post id والرابط وسجّله في Dressingo_سجل_فيسبوك_2026-12.xlsx. الصور 1080×1350 (أو 800×800) بملف facebook/queue/.",
   "items": [
     {
@@ -38,7 +38,11 @@
       "kind": "photo",
       "file": "facebook/queue/10963.jpg",
       "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#10963 — طقم 3 قطع اويشو، خمري، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-      "status": "pending"
+      "status": "sent",
+      "sent_at": "2026-12-24T20:04:00+02:00",
+      "post_id": "102001679302800_1158397393670793",
+      "photo_id": "1158397370337462",
+      "post_url": "https://www.facebook.com/102001679302800/posts/1158397393670793"
     },
     {
       "code": "C832-011",
