@@ -1,0 +1,40 @@
+name: Quote PDF from cart (idea 2)
+on:
+  push:
+    paths:
+      - '.github/workflows/quote-pdf.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Patch site files
+        run: python3 tools/quote_pdf_patch.py
+      - name: Check quote script syntax + files
+        run: |
+          python3 - <<'PY'
+          import io, re
+          s = io.open('quote.html', encoding='utf-8').read()
+          m = re.search(r'<script>([\s\S]*?)</script>', s)
+          assert m, 'script tag missing'
+          io.open('/tmp/quote.js', 'w', encoding='utf-8').write(m.group(1))
+          PY
+          node --check /tmp/quote.js
+          git diff --stat
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/quote-pdf.yml tools/quote_pdf_patch.py
+          git add -A
+          git commit -m "زر «عرض سعر PDF» بالسلة (quote.html + صلاحية 7 أيام + صور مصغّرة) · إضافة الـ31 Pijamoni لمجموعة pijamoni · dg-v57"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep 4
+          done
