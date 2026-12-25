@@ -2,7 +2,7 @@
   "page": "Dressingo Toptan",
   "page_id": "102001679302800",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-24T20:04:00+02:00",
+  "updated": "2026-12-25T15:00:00+02:00",
   "note": "خطة منشورات صفحة فيسبوك (3 يومياً: 10:00 · 15:00 · 20:00 بتوقيت القدس). كل تشغيل: اقرأ هذا الطابور، خذ أول عنصر pending مستحق (run_at <= الآن)، وانشره بـFACEBOOK_CREATE_PHOTO_POST على page_id (message=caption، photo=file من ملفات اللستخدم)، ثم علّم العنصر sent مع post id والرابط وسجّله في Dressingo_سجل_فيسبوك_2026-12.xlsx. الصور 1080×1350 (أو 800×800) بملف facebook/queue/.",
   "items": [
     {
@@ -51,7 +51,11 @@
       "kind": "photo",
       "file": "facebook/queue/C832-011.jpg",
       "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C832-011 — جوارب نسائية قطن، أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#جوارب #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-      "status": "pending"
+      "status": "sent",
+      "sent_at": "2026-12-25T14:59:00+02:00",
+      "post_id": "102001679302800_1159229593587573",
+      "photo_id": "1159229563587576",
+      "post_url": "https://www.facebook.com/102001679302800/posts/1159229593587573"
     },
     {
       "code": "C840-638",
