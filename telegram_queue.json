@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-24T21:43:28+02:00",
+  "updated": "2026-12-25T11:45:00+02:00",
   "items": [
     {
       "code": "529",
@@ -46,6 +46,13 @@
       "sent_at": "2026-12-24T21:43:28+02:00",
       "message_id": 54608,
       "post_url": "https://t.me/Dressingo_Toptan/54608"
+    },
+    {
+      "code": "GIFT-1225",
+      "run_at": "2026-12-25T12:00:00+02:00",
+      "file": "img/p/s-c832-014-0.webp",
+      "caption": "🎁 هدية مجانية مع أول طلب\nمع أول طلبية لكل محل جديد: دزينة جوارب (12 قطعة — نسائي أو رجالي) هدية منّا — لفترة محدودة.\n\nشبكة مصانع تركية بإسطنبول — توريد مباشر من المصنع بلا معارض.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جملة #جملة_ملابس #جوارب #بيجامات #ملابس_داخلية #istanbul #wholesale #DressingoToptan",
+      "status": "pending"
     },
     {
       "code": "C832-001",
