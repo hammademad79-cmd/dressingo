@@ -1,0 +1,37 @@
+site.json: gift line updated
+sw.js: dg-v58 + catalog-prices.html pre-cached
+women.html: title x4
+women.html: desc x4
+women.html: kw x2
+lingerie.html: title x4
+lingerie.html: desc x4
+lingerie.html: kw x2
+socks.html: title x4
+socks.html: desc x4
+socks.html: kw x2
+shorts.html updated
+404.html updated
+broken_series.html updated
+shipping.html updated
+socks.html updated
+ai-faq.html updated (1,039->1,041 x3)
+lingerie.html updated
+index.html updated (1,039->1,041 x2)
+returns.html updated
+terms.html updated
+cart.html updated
+model.html updated
+women_underwear.html updated
+women.html updated
+privacy.html updated
+new.html updated
+all.html updated
+men_underwear.html updated
+men.html updated
+sets.html updated
+modest.html updated
+about.html updated (1,039->1,041 x1)
+sitemap updated
+removed .github/workflows/site-edit-a.yml
+removed tmp_edit/edit_a.py
+removed tmp_edit/run_a.flag

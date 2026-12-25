@@ -1,8 +1,8 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v57';
+var V = 'dg-v58';
 var CORE = [
-  './', './index.html', './all.html', './new.html',
+  './', './index.html', './all.html', './new.html', './catalog-prices.html',
   './women.html', './men.html', './modest.html', './sets.html', './shorts.html',
   './lingerie.html', './women_underwear.html', './men_underwear.html', './socks.html',
   './broken_series.html', './model.html', './quote.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
