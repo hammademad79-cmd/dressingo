@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-25T11:29:46+02:00",
+  "updated": "2026-12-25T15:20:14+02:00",
   "items": [
     {
       "code": "529",
@@ -63,7 +63,11 @@
       "run_at": "2026-12-25T11:00:00+02:00",
       "file": "img/p/s-c832-001-0.webp",
       "caption": "جوارب نسائية بامبو — ون سايز.\n#C832-001 — أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-25T15:20:14+02:00",
+      "message_id": 54610,
+      "post_url": "https://t.me/Dressingo_Toptan/54610"
     },
     {
       "code": "2078",
