@@ -1,0 +1,47 @@
+name: Fix 235 colour
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-235-colour.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fix colour of 235 and rebuild model pages
+        run: |
+          python3 - <<'PY'
+          import json
+          p = 'data/catalog.json'
+          d = json.load(open(p, encoding='utf-8'))
+          n = 0
+          for m in d['models']:
+              if str(m.get('c')) == '235' and m.get('cat') == 'kids':
+                  if m.get('colors') != 'أسود':
+                      m['colors'] = 'أسود'
+                  n += 1
+          assert n == 1, n
+          with open(p, 'w', encoding='utf-8') as f:
+              json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+          print('updated code 235 models:', n)
+          PY
+          python3 tools/generate_model_pages.py
+          python3 tools/add_offers.py
+      - name: Commit fix and remove temporary workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/fix-235-colour.yml
+          git add data/catalog.json model/235.html
+          git status --short
+          git diff --cached --stat
+          git commit -m "إصلاح لون موديل 235 إلى أسود (catalog.json + صفحة الموديل)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 5
+          done
