@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-25T21:05:00+02:00",
+  "updated": "2026-12-26T11:44:32+02:00",
   "items": [
     {
       "code": "529",
@@ -85,7 +85,11 @@
       "run_at": "2026-12-26T11:00:00+02:00",
       "file": "img/p/m-c940-027-0.webp",
       "caption": "بيجامة رجالي مودال — قميص وبنطال.\n#C940-027 — خمري وأسود وكحلي، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_ملابس",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-26T11:44:32+02:00",
+      "message_id": 54612,
+      "post_url": "https://t.me/Dressingo_Toptan/54612"
     },
     {
       "code": "115",
