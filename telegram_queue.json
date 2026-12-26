@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-26T11:44:32+02:00",
+  "updated": "2026-12-26T21:26:29+02:00",
   "items": [
     {
       "code": "529",
@@ -96,7 +96,11 @@
       "run_at": "2026-12-26T20:00:00+02:00",
       "file": "img/p/dr-115.jpg",
       "caption": "بنطال حراري / تايت أطفال فيلوفت بوليستر.\n#115 — أسود وأبيض، مقاسات 4-6 · 6-8 · 8-10 · 10-12 · 12-14 سنة، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطفال #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-26T21:26:29+02:00",
+      "message_id": 54613,
+      "post_url": "https://t.me/Dressingo_Toptan/54613"
     },
     {
       "code": "C841-015",
