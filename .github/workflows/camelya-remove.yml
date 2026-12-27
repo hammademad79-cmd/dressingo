@@ -1,0 +1,29 @@
+name: Camelya removal
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tmp_edit/run.flag'
+permissions:
+  contents: write
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Remove Camelya models
+        run: python3 tmp_edit/camelya.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "إزالة Camelya (63 موديل cm-) — 840 موديل · 9 أقسام · dg-v65"
+            git push
+          fi
