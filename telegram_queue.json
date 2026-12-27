@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-27T13:35:00+02:00",
+  "updated": "2026-12-27T14:00:00+02:00",
   "items": [
     {
       "code": "529",
@@ -289,13 +289,6 @@
       "status": "pending"
     },
     {
-      "code": "9370P",
-      "run_at": "2027-01-09T11:00:00+02:00",
-      "file": "img/p/dr-out-9370P.jpg",
-      "caption": "#9370P — أوتلت نسائية — فانيلات حمالات نسائية مودال وقطن وإيلاستين، أبيض، مقاسات 3XL-4XL-5XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أوتلت #جملة_تركية",
-      "status": "pending"
-    },
-    {
       "code": "C932-026",
       "run_at": "2027-01-09T20:00:00+02:00",
       "file": "telegram/img/C932-026.webp",
@@ -426,13 +419,6 @@
       "run_at": "2027-01-18T20:00:00+02:00",
       "file": "telegram/img/21103-E.webp",
       "caption": "#21103-E — كلسون وسليب نسائية إيلاستين، أسود، أبيض، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#داخلي_نسائي #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "1795",
-      "run_at": "2027-01-19T11:00:00+02:00",
-      "file": "img/p/dr-out-1795.jpg",
-      "caption": "#1795 — أوتلت رجالية — بوكسرات رجالية مودال وقطن وإيلاستين، بني، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أوتلت #جملة_تركية",
       "status": "pending"
     },
     {
