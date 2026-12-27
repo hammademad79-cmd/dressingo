@@ -1,0 +1,33 @@
+# وصل جديد — الـ152 الجداد (2026-12-27)
+
+- catalog: total 992 | new=152 | multi-run cats=['women', 'lingerie', 'men', 'men_underwear', 'sets', 'women_underwear', 'shorts']
+- catalog first women: ['1150-1', '1150-3', '1150-4', '1150-5', '1150-6', '1150-8', '1155-1', '1155-2', '1155-4', '1155-5', '1155-8', '1155-9', '2805-1', '2805-2']
+- catalog first men: ['6100-20', '6260-3', '6727-1', '6727-2', '6727-3', '6727-4', '6727-5', '6727-6', '6727-7', '6727-8', '6837-1', '6400-12', '12001-A', '12002-A']
+- script.js NEW24 replaced
+- en.js NEW24 replaced
+- generator NEW24 replaced
+- tools/generate_model_pages.py rc=0 | generated 992 model pages patched:
+- tools/add_offers.py rc=0 | offers added: 989 | no price (inquiry): 3 | skipped: 0
+- script.js v37->v38 in 15 files (15 refs)
+- en.js v23->v24 in 19 files
+- sw.js -> dg-v67
+- VERIFY models=992 new=152 set_matches=True | NEW24 script=152 en=152 gen=152 | model_pages=992 | sitemap_urls=1025
+- model/1150-1.html badge=True
+- model/6837-1.html badge=True
+- model/900.html badge=False
+- old NEW24 codes still in catalog: ['900', '901', '723', '061', '4101']
+- women new count=141 | men new count=11
+- women order head: ['1150-1', '1150-3', '1150-4', '1150-5', '1150-6', '1150-8', '1155-1', '1155-2', '1155-4', '1155-5', '1155-8', '1155-9', '2805-1', '2805-2', '2805-3', '2805-4']
+- men order head: ['6100-20', '6260-3', '6727-1', '6727-2', '6727-3', '6727-4', '6727-5', '6727-6', '6727-7', '6727-8', '6837-1', '6400-12', '12001-A', '12002-A']
+- images missing=0 | model pages missing=0
+- cats: {'women': 280, 'lingerie': 54, 'men': 69, 'men_underwear': 113, 'sets': 61, 'women_underwear': 220, 'socks': 48, 'shorts': 145, 'kids': 2}
+- new without price: 0
+- index.html: 992=True 280=True 69=True
+- women.html: 992=False 280=True 69=False
+- men.html: 992=False 280=True 69=True
+- all.html: 992=False 280=True 69=False
+- en/index.html: 992=False 280=True 69=True
+- en/women.html: 992=False 280=True 69=False
+- en/men.html: 992=False 280=True 69=True
+- prices entries=992
+- groups pijamoni=184
