@@ -1,4 +1,4 @@
-name: Satin new method 9
+name: Satin new method batch
 on:
   push:
     paths:
@@ -22,7 +22,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "nothing"; else
-            git commit -m "ستان: 9 صور بالطريقة الجديدة (أصلية بخلفيتها، الكود مشال) + كاش dg-v70"
+            git commit -m "ستان: 10 صور بالطريقة الجديدة (أصلية بخلفيتها، الكود مشال) + كاش dg-v70"
             git pull --rebase --autostash origin main || true
             git push
           fi
