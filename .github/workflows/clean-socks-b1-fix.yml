@@ -1,0 +1,41 @@
+name: Clean images socks batch 1 fix names
+on:
+  push:
+    paths:
+      - '.github/workflows/clean-socks-b1-fix.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply socks batch fixed names
+        run: |
+          set -e
+          curl -fsSL "https://drive.google.com/uc?export=download&id=1_1efyy8m4RIx769nQGMY3f92awgvQPJP" -o /tmp/b.zip
+          unzip -oq /tmp/b.zip -d img/p/
+          python3 - <<'PY'
+          import glob, os, re
+          removed = 0
+          for p in sorted(glob.glob('img/p/s-*-0.webp')):
+              wrong = p[:-9] + '.webp'   # img/p/s-xxx.webp (no -0)
+              if os.path.exists(wrong):
+                  os.remove(wrong)
+                  removed += 1
+          print('wrong-named removed', removed)
+          sw = open('sw.js', encoding='utf-8').read()
+          if "dg-v61" in sw:
+              sw = sw.replace("var V = 'dg-v61';", "var V = 'dg-v62';")
+              open('sw.js', 'w', encoding='utf-8').write(sw)
+              print('sw -> dg-v62')
+          else:
+              m = re.search(r"var V = '(dg-v\d+)'", sw)
+              print('sw stays', m.group(1) if m else '?')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/clean-socks-b1-fix.yml
+          git add -A
+          git commit -m "الصور النظيفة — دفعة الجوارب (48 موديل) محل الصور القديمة"
+          git push
