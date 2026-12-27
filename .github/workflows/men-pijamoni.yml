@@ -1,0 +1,29 @@
+name: Men pijamoni batch
+on:
+  push:
+    paths:
+      - 'tmp_men/run.flag'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo pip3 install -q gdown || pip install gdown
+      - name: Apply
+        run: |
+          mkdir -p /tmp/mn && gdown 1JoEALSqY66bwBzMPTmrdPygeesUUKqOM -O /tmp/mn/z.zip
+          cd /tmp/mn && unzip -q z.zip
+          cp -f /tmp/mn/men_pijamoni_12/*.webp $GITHUB_WORKSPACE/img/p/
+          cd $GITHUB_WORKSPACE
+          sed -i "s/var V = 'dg-v[0-9]*';/var V = 'dg-v83';/" sw.js
+          rm -f .github/workflows/men-pijamoni.yml
+          rm -rf tmp_men
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "رجالي: 12 صورة Pijamoni + كاش dg-v83"
+          git pull --rebase --autostash origin main || true
+          git push
