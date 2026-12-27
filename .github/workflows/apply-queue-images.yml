@@ -12,9 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and unzip images
         run: |
-          curl -fsSL -o /tmp/q.zip "https://drive.google.com/uc?export=download&id=1mYak4XpM7Ba95XaI-zLEG1v7nCMAO6p-" || curl -sL -o /tmp/q.zip "https://drive.usercontent.google.com/download?id=1mYak4XpM7Ba95XaI-zLEG1v7nCMAO6p-&export=download&confirm=t"
-          ls -la /tmp/q.zip
-          file /tmp/q.zip
+          curl -fsSL -o /tmp/q.zip "https://drive.usercontent.google.com/download?id=1mYak4XpM7Ba95XaI-zLEG1v7nCMAO6p-&export=download&confirm=t"
           unzip -o /tmp/q.zip -d .
           ls facebook/queue | wc -l
           ls telegram/img | wc -l
