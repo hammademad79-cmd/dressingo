@@ -39,13 +39,13 @@ HEADER = """<a class="skip" href="%(self)s#main">تخطَّ إلى المحتو�
  <a class="top-link" href="blog/">المدونة</a>
  <a class="top-cart" href="cart.html" aria-label="سلة الطلب">السلة<b class="cart-n" hidden></b></a>
  <a class="top-wa" aria-label="اطلب على واتساب" href="%(wa_home)s" target="_blank" rel="noopener">%(wa_icon)s<span>اطلب على واتساب</span></a>
- <nav class="catnav" aria-label="أقسام الكتالوج"><a href="women.html">بيجامات وملابس منزلية نسائية</a><a href="men.html">بيجامات وأطقم رجالي</a><a href="modest.html">أطقم وفساتين نسائية</a><a href="sets.html">أطقم نوم وروبات ستان</a><a href="shorts.html">أطقم ستان</a><a href="lingerie.html">لانجري</a><a href="women_underwear.html">داخلي نسائي</a><a href="men_underwear.html">داخلي رجالي</a><a href="socks.html">جوارب</a><a href="kids.html">أطفال</a><a href="broken_series.html">سيريات مكسورة</a><a class="cn-sec" href="shipping.html">الشحن</a><a class="cn-sec" href="blog/">المدونة</a></nav>
+ <nav class="catnav" aria-label="أقسام الكتالوج"><a href="women.html">بيجامات وملابس منزلية نسائية</a><a href="men.html">بيجامات وأطقم رجالي</a><a href="sets.html">أطقم نوم وروبات ستان</a><a href="shorts.html">أطقم ستان</a><a href="lingerie.html">لانجري</a><a href="women_underwear.html">داخلي نسائي</a><a href="men_underwear.html">داخلي رجالي</a><a href="socks.html">جوارب</a><a href="kids.html">أطفال</a><a class="cn-sec" href="shipping.html">الشحن</a><a class="cn-sec" href="blog/">المدونة</a></nav>
 </header>"""
 
 FOOTER = """<footer class="foot">
  <div class="foot-in">
   <div class="foot-col"><div class="foot-brand"><img class="logo" src="img/logo-mark.svg" alt="" width="48" height="48" loading="lazy"><div><b>Dressingo Toptan</b><span>جملة أونلاين من إسطنبول إلى العالم العربي: بيجامات، لانجري، ملابس داخلية، لبس بيت، ملابس حوامل وجوارب.</span></div></div></div>
-  <div class="foot-col"><h3>الأقسام</h3><nav class="foot-nav" aria-label="الأقسام"><a href="women.html">بيجامات وملابس منزلية نسائية</a><a href="men.html">بيجامات وأطقم رجالي</a><a href="modest.html">أطقم وفساتين نسائية</a><a href="sets.html">أطقم نوم وروبات ستان</a><a href="shorts.html">أطقم ستان</a><a href="lingerie.html">لانجري</a><a href="women_underwear.html">داخلي نسائي</a><a href="men_underwear.html">داخلي رجالي</a><a href="socks.html">جوارب</a><a href="kids.html">أطفال</a><a href="broken_series.html">سيريات مكسورة</a></nav></div>
+  <div class="foot-col"><h3>الأقسام</h3><nav class="foot-nav" aria-label="الأقسام"><a href="women.html">بيجامات وملابس منزلية نسائية</a><a href="men.html">بيجامات وأطقم رجالي</a><a href="sets.html">أطقم نوم وروبات ستان</a><a href="shorts.html">أطقم ستان</a><a href="lingerie.html">لانجري</a><a href="women_underwear.html">داخلي نسائي</a><a href="men_underwear.html">داخلي رجالي</a><a href="socks.html">جوارب</a><a href="kids.html">أطفال</a></nav></div>
   <div class="foot-col"><h3>تواصل معنا</h3><ul class="foot-info"><li><span>واتساب:</span><a class="foot-c" href="%(wa_home)s" target="_blank" rel="noopener" dir="ltr">+90 533 449 10 40</a></li><li><span>أوقات الرد:</span><b>كل يوم <span dir="ltr">10:00–21:00</span></b></li><li><span>الموقع:</span><b>إسطنبول، تركيا</b></li></ul><div class="foot-soc"><a href="https://www.instagram.com/dressingo.toptan/" target="_blank" rel="noopener">إنستغرام</a><a href="https://t.me/Dressingo_Toptan" target="_blank" rel="noopener">تلغرام</a><a href="https://www.facebook.com/102001679302800" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.snapchat.com/add/dressingotoptan" target="_blank" rel="noopener">سناب شات</a></div></div>
   <p class="foot-links"><a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">الشروط والأحكام</a> · <a href="returns.html">الإرجاع والاستبدال</a></p>
   <p class="foot-s">© 2026 Dressingo Toptan · جملة أونلاين · إسطنبول، تركيا</p>
@@ -347,14 +347,14 @@ def build_sitemap(models, cats):
         lines.append(row)
 
     add(BASE + "/", "1.0")
-    cat_keys = ["women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "broken_series"]
+    cat_keys = ["women", "men", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks"]
     for k in cat_keys:
         add("%s/%s.html" % (BASE, k), "0.8")
     add(BASE + "/shipping.html", "0.8")
     add(BASE + "/blog/", "0.8")
     for tp in ["about.html", "privacy.html", "terms.html", "returns.html"]:
         add("%s/%s" % (BASE, tp), "0.5")
-    for ep in ["index", "women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "broken_series", "shipping", "about", "privacy", "terms", "returns"]:
+    for ep in ["index", "women", "men", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "shipping", "about", "privacy", "terms", "returns"]:
         add("%s/en/%s.html" % (BASE, ep), "0.5")
     blog_posts = [
         "blog/choose-pyjamas-homewear-by-season.html",
@@ -380,7 +380,7 @@ INDEX_NEW_TITLE = "Dressingo Toptan | جملة ملابس تركية من إسط
 INDEX_OLD_DESC = "جملة ملابس تركية من إسطنبول لأصحاب المحلات في العالم العربي: بيجامات، لانجري، ملابس داخلية، لبس بيت، ملابس حوامل وجوارب. اختار الأكواد واطلب على واتساب."
 INDEX_NEW_DESC = "Dressingo Toptan: جملة ملابس تركية من إسطنبول لأصحاب المحلات — بيجامات، لانجري، ملابس داخلية وجوارب بأسعار جملة، توريد مباشر من المصنع. اختار الأكواد واطلب على واتساب."
 
-CAT_PAGES = ["women", "men", "modest", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "kids", "broken_series"]
+CAT_PAGES = ["women", "men", "sets", "shorts", "lingerie", "women_underwear", "men_underwear", "socks", "kids"]
 
 
 def patch_files():

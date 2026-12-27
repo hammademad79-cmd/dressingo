@@ -343,8 +343,8 @@ document.addEventListener("click",function(e){
  wrap.querySelectorAll(".faq-tabs .ftab").forEach(function(x){var on=x===tb;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false")});
  wrap.querySelectorAll("details[data-fcat]").forEach(function(d){d.hidden=(cat!=="all"&&d.getAttribute("data-fcat")!==cat)});
 });
-var CAT_ORDER=["women","sets","shorts","lingerie","men","modest","women_underwear","men_underwear","socks"];
-var AUD_MAP={women_all:["women","sets","shorts","lingerie","modest","women_underwear"],men_all:["men","men_underwear"],socks:["socks"]};
+var CAT_ORDER=["women","sets","shorts","lingerie","men","women_underwear","men_underwear","socks"];
+var AUD_MAP={women_all:["women","sets","shorts","lingerie","women_underwear"],men_all:["men","men_underwear"],socks:["socks"]};
 var AUD_LABELS=[["","الكل"],["women_all","نسائي"],["men_all","رجالي"],["socks","جوارب"]];
 var PR_LABELS={"0-5":"أقل من 5$","5-10":"5$ – 10$","10-15":"10$ – 15$","15-25":"15$ – 25$","25+":"أكثر من 25$"};
 var SORT_LABELS={"new":"الأحدث أولاً","plow":"السعر: الأقل أولاً","phigh":"السعر: الأعلى أولاً"};

@@ -1,9 +1,9 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v64';
+var V = 'dg-v65';
 var CORE = [
   './', './index.html', './all.html', './new.html', './catalog-prices.html',
-  './women.html', './men.html', './modest.html', './sets.html', './shorts.html',
+  './women.html', './men.html', './sets.html', './shorts.html',
   './lingerie.html', './women_underwear.html', './men_underwear.html', './socks.html',
   './model.html', './quote.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
   './blog/', './blog/index.html', './blog/blog.css?v=3', './blog/blog.js?v=1',
@@ -13,11 +13,11 @@ var CORE = [
   './blog/import-clothes-from-turkey.html', './blog/order-from-dressingo-whatsapp.html',
   './blog/shipping-istanbul-to-arab-countries.html', './blog/what-is-seri-turkish-wholesale.html',
   './data/catalog.json', './data/groups.json', './data/prices.json', './data/mn.json', './data/dg.css?v=14',
-  './styles.css?v=54', './script.js?v=36', './track.js?v=28', './engage.js?v=20',
+  './styles.css?v=54', './script.js?v=37', './track.js?v=29', './engage.js?v=20',
   './data/pixel.json', './data/site.json',
   './manifest.webmanifest',
   './img/pwa-192.png', './img/pwa-512.png', './img/logo-mark.svg',
-  './img/cats/women.svg?v=5', './img/cats/men.svg?v=5', './img/cats/modest.svg?v=5',
+  './img/cats/women.svg?v=5', './img/cats/men.svg?v=5',
   './img/cats/sets.svg?v=5', './img/cats/shorts.svg?v=5', './img/cats/lingerie.svg?v=5',
   './img/cats/socks.svg?v=5', './img/cats/women_underwear.svg?v=5', './img/cats/men_underwear.svg?v=5'
 ];

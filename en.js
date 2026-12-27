@@ -5,7 +5,7 @@
   var BASE = '../';
   var GLETTER = {"\u0623":1,"\u0628":2,"\u062c":3,"\u062f":4,"\u0647":5,"\u0648":6,"\u0632":7,"\u062d":8};
   var NEW24 = {"900":1,"901":1,"918":1,"929":1,"940":1,"942":1,"723":1,"340":1,"205":1,"354":1,"061":1,"2078":1,"532":1,"529":1,"574":1,"346":1,"8945-7":1,"021":1,"4101":1,};
-  var CAT_EN = {women:"Women's pyjamas & homewear",men:"Men's pyjamas & sets",modest:"Women's sets & dresses",sets:"Satin sleep sets & robes",shorts:"Satin sets",lingerie:"Lingerie",socks:"Socks",women_underwear:"Women's underwear",men_underwear:"Men's underwear",kids:"Kids"};
+  var CAT_EN = {women:"Women's pyjamas & homewear",men:"Men's pyjamas & sets",sets:"Satin sleep sets & robes",shorts:"Satin sets",lingerie:"Lingerie",socks:"Socks",women_underwear:"Women's underwear",men_underwear:"Men's underwear",kids:"Kids"};
   var GROUP_EN = {
     "\u0623\u0637\u0642\u0645 \u0634\u0648\u0631\u062a \u0648\u0643\u0627\u0628\u0631\u064a \u0631\u062c\u0627\u0644\u064a\u0629":"Men's shorts & capri sets",
     "\u0623\u0637\u0642\u0645 \u0646\u0633\u0627\u0626\u064a\u0629":"Women's sets",
@@ -189,8 +189,8 @@
     var grid = $('grid'); if (!grid || !grid.dataset.cat) return;
     var key = grid.dataset.cat, cats = {}; (cat.cats || []).forEach(function (c) { cats[c.key] = c; });
     var isNew = key === 'new', isAll = key === 'all';
-    var CAT_ORDER = ['women','sets','shorts','lingerie','men','modest','women_underwear','men_underwear','socks'];
-    var AUD_MAP = { women_all: ['women','sets','shorts','lingerie','modest','women_underwear'], men_all: ['men','men_underwear'], socks: ['socks'] };
+    var CAT_ORDER = ['women','sets','shorts','lingerie','men','women_underwear','men_underwear','socks'];
+    var AUD_MAP = { women_all: ['women','sets','shorts','lingerie','women_underwear'], men_all: ['men','men_underwear'], socks: ['socks'] };
     var cool = (cat.models || []).filter(function (m) {
       if (m.off) return false;
       if (isAll) return m.cat !== 'kids' && CAT_ORDER.indexOf(m.cat) >= 0;
@@ -1046,7 +1046,7 @@
         var arHref = f === 'model.html' ? '../index.html' : '../' + f;
         var dCats = [
           ['women.html',"Women's pyjamas",217],['sets.html','Satin robes',68],['shorts.html','Satin sets',176],['lingerie.html','Lingerie',64],
-          ['men.html',"Men's pyjamas",78],['modest.html',"Women's sets",63],['women_underwear.html',"Women's underwear",220],
+          ['men.html',"Men's pyjamas",78],['women_underwear.html',"Women's underwear",220],
           ['men_underwear.html',"Men's underwear",113],['socks.html','Socks',48]
         ];
         var dCatsHtml = dCats.map(function (c) {
@@ -1063,7 +1063,7 @@
            '<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>' +
           '</form>' +
           '<div class="dg-dbody">' +
-           '<a class="dg-ditem dg-ditem-all' + (isCur('all.html') ? ' on" aria-current="page' : '') + '" href="all.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>All products</span><em class="dg-dpill">1,039</em></a>' +
+           '<a class="dg-ditem dg-ditem-all' + (isCur('all.html') ? ' on" aria-current="page' : '') + '" href="all.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>All products</span><em class="dg-dpill">840</em></a>' +
            '<a class="dg-ditem dg-ditem-new' + (isCur('new.html') ? ' on" aria-current="page' : '') + '" href="new.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg><span>New arrivals</span><em class="dg-dpill">New</em></a>' +
            '<div class="dg-dquick">' +
             '<a class="dg-dq" href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2 11h10l2-7H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>Cart</span><em class="dg-dbadge" id="dgDrCartN" hidden></em></a>' +

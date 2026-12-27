@@ -657,7 +657,7 @@ function initCatnavFade(){
 function enUrl2(){
  var p=location.pathname;
  if(/\/model\/[^\/]+\.html$/i.test(p)){var code=p.split('/').pop().replace(/\.html$/i,'');return 'en/model.html?c='+encodeURIComponent(code)}
- var m=p.match(/\/(index\.html|all\.html|new\.html|women\.html|men\.html|modest\.html|sets\.html|shorts\.html|lingerie\.html|women_underwear\.html|men_underwear\.html|socks\.html|broken_series\.html|cart\.html|shipping\.html|about\.html|privacy\.html|terms\.html|returns\.html)$/i);
+ var m=p.match(/\/(index\.html|all\.html|new\.html|women\.html|men\.html|sets\.html|shorts\.html|lingerie\.html|women_underwear\.html|men_underwear\.html|socks\.html|broken_series\.html|cart\.html|shipping\.html|about\.html|privacy\.html|terms\.html|returns\.html)$/i);
  if(m)return 'en/'+m[1].toLowerCase();
  return 'en/';
 }
@@ -699,7 +699,6 @@ function initMenu(){
   ["shorts.html","أطقم ستان","Satin sets",176],
   ["lingerie.html","لانجري","Lingerie",64],
   ["men.html","بيجامات رجالي","Men's pyjamas",78],
-  ["modest.html","أطقم وفساتين","Women's sets",63],
   ["women_underwear.html","داخلي نسائي","Women's underwear",220],
   ["men_underwear.html","داخلي رجالي","Men's underwear",113],
   ["socks.html","جوارب","Socks",48],
@@ -720,7 +719,7 @@ function initMenu(){
    '<button type="submit" aria-label="'+esc(T("بحث","Search"))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>'+
   '</form>'+
   '<div class="dg-dbody">'+
-   '<a class="dg-ditem dg-ditem-all'+(isCur('all.html')?' on" aria-current="page':'')+'" href="'+pre+'all.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>'+esc(T("كل المنتجات","All products"))+'</span><em class="dg-dpill">1,039</em></a>'+
+   '<a class="dg-ditem dg-ditem-all'+(isCur('all.html')?' on" aria-current="page':'')+'" href="'+pre+'all.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>'+esc(T("كل المنتجات","All products"))+'</span><em class="dg-dpill">840</em></a>'+
    '<a class="dg-ditem dg-ditem-new'+(isCur('new.html')?' on" aria-current="page':'')+'" href="'+pre+'new.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg><span>'+esc(T("وصل جديد","New arrivals"))+'</span><em class="dg-dpill">'+esc(T("جديد","New"))+'</em></a>'+
    '<div class="dg-dquick">'+
     '<a class="dg-dq" id="dgDrCart" href="'+pre+'cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2 11h10l2-7H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>'+esc(T("السلة","Cart"))+'</span><em class="dg-dbadge" id="dgDrCartN" hidden></em></a>'+
