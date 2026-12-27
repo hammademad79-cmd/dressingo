@@ -21,6 +21,7 @@ function pageName(){
 function source(){
   var u=(new URLSearchParams(location.search).get("utm_source")||"").toLowerCase(), r="";
   try{r=document.referrer?new URL(document.referrer).hostname.toLowerCase():""}catch(e){}
+  if(!u && (/(^|\.)tinyurl\.com$/.test(r) || /whatsapp|wa\.me/.test(r)))return "whatsapp";
   var s=u+" "+r;
   if(/instagram|^ig\b/.test(s))return "instagram";
   if(/facebook|fb\.|^fb\b|messenger/.test(s))return "facebook";

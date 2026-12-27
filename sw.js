@@ -1,6 +1,6 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v60';
+var V = 'dg-v61';
 var CORE = [
   './', './index.html', './all.html', './new.html', './catalog-prices.html',
   './women.html', './men.html', './modest.html', './sets.html', './shorts.html',
@@ -13,7 +13,7 @@ var CORE = [
   './blog/import-clothes-from-turkey.html', './blog/order-from-dressingo-whatsapp.html',
   './blog/shipping-istanbul-to-arab-countries.html', './blog/what-is-seri-turkish-wholesale.html',
   './data/catalog.json', './data/groups.json', './data/prices.json', './data/mn.json', './data/dg.css?v=14',
-  './styles.css?v=54', './script.js?v=35', './track.js?v=27', './engage.js?v=20',
+  './styles.css?v=54', './script.js?v=35', './track.js?v=28', './engage.js?v=20',
   './data/pixel.json', './data/site.json',
   './manifest.webmanifest',
   './img/pwa-192.png', './img/pwa-512.png', './img/logo-mark.svg',
