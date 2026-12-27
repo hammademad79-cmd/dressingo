@@ -14,7 +14,7 @@ DATA_ID = "17a5rk34xdmltaqKhU7HYwEg7j-qx_kiH"
 os.makedirs("/tmp/pijzips", exist_ok=True)
 _dj = "/tmp/pijzips/pij152_data.json"
 if not os.path.exists(_dj):
-    r = subprocess.run(["gdown", "--id", DATA_ID, "-O", _dj], capture_output=True, text=True)
+    r = subprocess.run(["gdown", DATA_ID, "-O", _dj], capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit("data download failed: " + (r.stderr or r.stdout)[-300:])
 sd = json.load(open(_dj, encoding="utf-8"))
@@ -27,7 +27,7 @@ os.makedirs("/tmp/pijzips", exist_ok=True)
 for zid in sd.get("zips", []):
     out = "/tmp/pijzips/%s.zip" % zid
     if not os.path.exists(out):
-        r = subprocess.run(["gdown", "--id", zid, "-O", out], capture_output=True, text=True)
+        r = subprocess.run(["gdown", zid, "-O", out], capture_output=True, text=True)
         note("gdown %s rc=%s %s" % (zid, r.returncode, (r.stderr or r.stdout)[-200:].replace("\n", " ")))
         if r.returncode != 0:
             raise SystemExit("download failed for " + zid)
