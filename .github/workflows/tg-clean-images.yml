@@ -1,0 +1,31 @@
+name: tg-clean-images
+on:
+  push:
+    paths:
+      - .github/workflows/tg-clean-images.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download clean telegram images zip
+        run: |
+          pip install -q gdown
+          gdown --id 16DovpoIuQriXOn98_d8NFr_KBzf-ZiiV -O /tmp/tgclean.zip
+          unzip -o /tmp/tgclean.zip -d .
+      - name: Commit images and updated queue
+        run: |
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add telegram/img telegram_queue.json
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Telegram queue: use clean 1080 images for 40 pending posts" && git push; fi
+      - name: Remove temporary workflow
+        run: |
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git rm .github/workflows/tg-clean-images.yml
+          git commit -m "Remove temporary telegram clean-images workflow"
+          git push
