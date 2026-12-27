@@ -1,0 +1,31 @@
+name: Big batch 1
+on:
+  push:
+    paths:
+      - 'tmp_big/run.flag'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && (sudo pip3 install -q gdown || pip install gdown)
+      - name: Apply
+        run: |
+          mkdir -p /tmp/b1 /tmp/b2
+          gdown 12RAP7_vo-h5UGxysbXtNyMgqnC5SqmTI -O /tmp/b1/a.zip
+          gdown 1VqCX0KRhQdnct5qEz--CUkpJq1XXNmMz -O /tmp/b2/b.zip
+          cd /tmp/b1 && unzip -q a.zip
+          cd /tmp/b2 && unzip -q b.zip
+          cp -f /tmp/b1/*.webp /tmp/b2/*.webp $GITHUB_WORKSPACE/img/p/
+          cd $GITHUB_WORKSPACE
+          sed -i "s/var V = 'dg-v[0-9]*';/var V = 'dg-v85';/" sw.js
+          rm -f .github/workflows/big-batch1.yml
+          rm -rf tmp_big
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "دفعة الصور الكبيرة: 86 صورة + كاش dg-v85"
+          git pull --rebase --autostash origin main || true
+          git push
