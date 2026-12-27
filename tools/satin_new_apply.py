@@ -3,7 +3,7 @@
 import os, re, glob, subprocess, zipfile, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-ZIP_ID = "1HcI5I2vXzcfVyprlSy5VpFH6lWHAsi5d"
+ZIP_ID = "1QmbgaSe4u1_eK5c4IQEIxsyedNvA-95n"
 os.makedirs('/tmp/sn', exist_ok=True)
 zp = '/tmp/sn/z.zip'
 r = subprocess.run(['gdown', ZIP_ID, '-O', zp], capture_output=True, text=True)
