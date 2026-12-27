@@ -84,9 +84,12 @@ REPL = [
     ("840 موديل", "992 موديل"), ("840 models", "992 models"),
     ("<b>139</b> موديل", "<b>280</b> موديل"), ("139 موديل", "280 موديل"),
     ("<b>58</b> موديل", "<b>69</b> موديل"), ("58 موديل", "69 موديل"),
+    ("139 models", "280 models"), ("139 model", "280 model"),
+    ("58 models", "69 models"), ("58 model", "69 model"),
 ]
 files = ["index.html", "women.html", "men.html", "catalog-prices.html", "svc.js", "llms.txt",
-         "about.html", "ai-faq.html", "shipping.html", "all.html"]
+         "about.html", "ai-faq.html", "shipping.html", "all.html",
+         "en/index.html", "en/women.html", "en/men.html", "en/ai-faq.html", "en/about.html"]
 for fn in files:
     if not os.path.exists(fn):
         continue
