@@ -1,0 +1,31 @@
+name: Men batch 3
+on:
+  push:
+    paths:
+      - 'tmp_men/run.flag'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install gdown
+      - name: Apply
+        run: |
+          mkdir -p /tmp/mn && gdown 1Og4GSK3Mc8-9GeFWWWUHjGGQJb7DqNJh -O /tmp/mn/z.zip
+          cd /tmp/mn && unzip -q z.zip
+          cp -f /tmp/mn/men_b_2/*.webp $GITHUB_WORKSPACE/img/p/
+          cd $GITHUB_WORKSPACE
+          sed -i "s/var V = 'dg-v[0-9]*';/var V = 'dg-v82';/" sw.js
+          rm -f .github/workflows/men-batch3.yml
+          rm -rf tmp_men
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "رجالي: 28 صورة CONFEO + كاش dg-v82"
+          git pull --rebase --autostash origin main || true
+          git push
