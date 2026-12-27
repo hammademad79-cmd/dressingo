@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "tools/fb_queue_restore.b64"
+      - ".github/workflows/fb-queue-restore.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Restore queue
         run: |
-          base64 -d tools/fb_queue_restore.b64 | gunzip > facebook_queue.json
+          if head -c 4 tools/fb_queue_restore.b64 | grep -q H4sI; then
+            base64 -d tools/fb_queue_restore.b64 | gunzip > facebook_queue.json
+          else
+            gunzip -c tools/fb_queue_restore.b64 > facebook_queue.json
+          fi
+          python3 -c "import json;d=json.load(open('facebook_queue.json'));print('items',len(d['items']))"
           rm -f tools/fb_queue_restore.b64 test_b64_tmp.txt
       - name: Commit
         run: |
