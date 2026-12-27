@@ -1,0 +1,70 @@
+name: UTM whatsapp from tinyurl
+on:
+  push:
+    paths:
+      - '.github/workflows/utm-whatsapp.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Patch track.js source and cache bump
+        run: |
+          python3 - <<'PY'
+          import io, re, glob
+
+          def load(p):
+              return io.open(p, encoding='utf-8').read()
+
+          # 1) track.js: tinyurl.com (main short link, no utm) and wa.me/whatsapp referrer => source "whatsapp" when no utm_source
+          s0 = load('track.js')
+          s = s0
+          old = '  try{r=document.referrer?new URL(document.referrer).hostname.toLowerCase():""}catch(e){}\n  var s=u+" "+r;'
+          new = '  try{r=document.referrer?new URL(document.referrer).hostname.toLowerCase():""}catch(e){}\n  if(!u && (/(^|\\.)tinyurl\\.com$/.test(r) || /whatsapp|wa\\.me/.test(r)))return "whatsapp";\n  var s=u+" "+r;'
+          if old in s:
+              s = s.replace(old, new, 1)
+          elif new in s:
+              print('track.js already patched')
+          else:
+              raise SystemExit('track.js source block not found')
+          if s != s0:
+              io.open('track.js', 'w', encoding='utf-8').write(s)
+              print('patched track.js')
+
+          # 2) bump track.js cache version in HTML pages and sw.js CORE, bump sw cache version
+          n = 0
+          for p in glob.glob('**/*.html', recursive=True):
+              s0 = load(p)
+              s = re.sub(r'track\.js\?v=\d+', 'track.js?v=28', s0)
+              if s != s0:
+                  io.open(p, 'w', encoding='utf-8').write(s)
+                  n += 1
+          print('html pages bumped', n)
+
+          s0 = load('sw.js')
+          s = s0.replace("'./track.js?v=27'", "'./track.js?v=28'")
+          s = s.replace("var V = 'dg-v60';", "var V = 'dg-v61';")
+          if "var V = 'dg-v61';" not in s:
+              raise SystemExit('sw.js V not bumped')
+          if s != s0:
+              io.open('sw.js', 'w', encoding='utf-8').write(s)
+              print('patched sw.js')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "تتبّع واتساب: زائر tinyurl.com/dressingo (بلا UTM) يُحسب مصدره whatsapp + كاش dg-v61 وtrack.js?v=28"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
