@@ -1,0 +1,24 @@
+name: Revert men pijamoni
+on:
+  push:
+    paths:
+      - 'tmp_revert/run.flag'
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git revert --no-edit efb48787ada72222935ebb09c9fa4755cbe57fc4 || true
+          sed -i "s/var V = 'dg-v[0-9]*';/var V = 'dg-v84';/" sw.js
+          rm -f .github/workflows/revert-menij.yml
+          rm -rf tmp_revert
+          git add -A
+          git commit -m "رجوع: رجّع الرجالي الـ12 القديمة + كاش dg-v84" || true
+          git push
