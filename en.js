@@ -4,7 +4,7 @@
   var WA = '905334491040', KEY = 'dt_cart_v1';
   var BASE = '../';
   var GLETTER = {"\u0623":1,"\u0628":2,"\u062c":3,"\u062f":4,"\u0647":5,"\u0648":6,"\u0632":7,"\u062d":8};
-  var NEW24 = {"1150-1":1,"1150-3":1,"1150-4":1,"1150-5":1,"1150-6":1,"1150-8":1,"1155-1":1,"1155-2":1,"1155-4":1,"1155-5":1,"1155-8":1,"1155-9":1,"2805-1":1,"2805-2":1,"2805-3":1,"2805-4":1,"2805-5":1,"2805-6":1,"4200-24":1,"4200-28":1,"4210-17":1,"4220-11":1,"4220-12":1,"4220-13":1,"4220-15":1,"4220-16":1,"4220-17":1,"4220-18":1,"4220-19":1,"5655-29":1,"5660-33":1,"7520-36":1,"7520-37":1,"7520-38":1,"7520-40":1,"7520-41":1,"7520-42":1,"7520-43":1,"7520-44":1,"7520-45":1,"7520-46":1,"7520-47":1,"7520-48":1,"7520-49":1,"7600-35":1,"7600-36":1,"7600-37":1,"7600-38":1,"7600-39":1,"7600-40":1,"7600-41":1,"7600-43":1,"7600-44":1,"7600-45":1,"7600-46":1,"7600-47":1,"7666-54":1,"7666-59":1,"7666-60":1,"7666-61":1,"7666-62":1,"7666-63":1,"7666-64":1,"7666-65":1,"7666-66":1,"8700-8":1,"8700-12":1,"8700-15":1,"8700-18":1,"8700-19":1,"8700-20":1,"8700-21":1,"8710-4":1,"8710-5":1,"8710-7":1,"8710-8":1,"8710-13":1,"8710-14":1,"8710-15":1,"8710-16":1,"8710-17":1,"8710-18":1,"8710-19":1,"8710-20":1,"8710-21":1,"8720-1":1,"8720-10":1,"8720-11":1,"8720-12":1,"8720-13":1,"8760-1":1,"8760-2":1,"8760-7":1,"8760-8":1,"8760-9":1,"8760-10":1,"8801-1":1,"8801-2":1,"8801-3":1,"8801-4":1,"8801-5":1,"8801-6":1,"8801-7":1,"8811-1":1,"8811-5":1,"8811-8":1,"8811-9":1,"8811-13":1,"8811-14":1,"8811-15":1,"8811-16":1,"8811-17":1,"8811-18":1,"8811-19":1,"8811-20":1,"8820-3":1,"8820-4":1,"8820-5":1,"8820-7":1,"8860-11":1,"8910-20":1,"8940-1":1,"8940-2":1,"8940-3":1,"8940-8":1,"8940-9":1,"8940-10":1,"8940-11":1,"8950-1":1,"8950-2":1,"8960-1":1,"8980-8":1,"8980-9":1,"8980-10":1,"8980-11":1,"8980-12":1,"8980-13":1,"8980-14":1,"8980-15":1,"8980-16":1,"8980-17":1,"6100-20":1,"6260-3":1,"6727-1":1,"6727-2":1,"6727-3":1,"6727-4":1,"6727-5":1,"6727-6":1,"6727-7":1,"6727-8":1,"6837-1":1};
+  /* NEW24 retired: new = catalog flag */
   var CAT_EN = {women:"Women's pyjamas & homewear",men:"Men's pyjamas & sets",sets:"Satin sleep sets & robes",shorts:"Satin sets",lingerie:"Lingerie",socks:"Socks",women_underwear:"Women's underwear",men_underwear:"Men's underwear",kids:"Kids"};
   var GROUP_EN = {
     "\u0623\u0637\u0642\u0645 \u0634\u0648\u0631\u062a \u0648\u0643\u0627\u0628\u0631\u064a \u0631\u062c\u0627\u0644\u064a\u0629":"Men's shorts & capri sets",
@@ -149,7 +149,7 @@
   function card(m, catTitle) {
     var c = esc(m.c), t = esc(catTitle), g = gName(m.g) || catTitle;
     var im = (m.img || [])[0];
-    var badge = (m.new && NEW24[m.c]) ? '<span class="nbadge">New</span>' : '';
+    var badge = m.new ? '<span class="nbadge">New</span>' : '';
     var gchip = m.gn ? '<span class="gchip">Factory ' + m.gn + '</span>' : '';
     var fabTxt = m.fabric ? fabricEn(String(m.fabric).split('·')[0].replace(/\d+\s*%/g, '').trim()) : '';
     var colTxt = colSummaryEn(m.colors);
@@ -174,7 +174,7 @@
           var a = P[String(m.c || '').toUpperCase()];
           if (a) { if (a[0]) m.p = a[0]; if (a[1]) m.u = U[a[1] - 1] || m.u; if (a[2]) m.n = a[2]; }
           if (SZ[m.c]) m.sizes = SZ[m.c];
-          if (m.new && !NEW24[m.c]) m.new = 0;
+          
         });
       }
       if (cat && gp && gp.groups && gp.codes) {
@@ -196,7 +196,8 @@
       if (isAll) return m.cat !== 'kids' && CAT_ORDER.indexOf(m.cat) >= 0;
       return isNew ? (m.new && m.cat !== 'kids') : m.cat === key;
     });
-    if (isAll) cool.sort(function (a, b) { return CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat); });
+    if (isAll) cool.sort(function (a, b) { return (CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat)) || ((b.new ? 1 : 0) - (a.new ? 1 : 0)); });
+    else if (!isNew) cool.sort(function (a, b) { return (b.new ? 1 : 0) - (a.new ? 1 : 0); });
     var c = cats[key] || { title: key }; var title = isAll ? 'All products' : (isNew ? 'New arrivals' : (CAT_EN[key] || c.title));
     var h1 = document.querySelector('.cat-hero h1'); if (h1) h1.textContent = title;
     var sub = $('cat-sub'); if (sub) sub.textContent = isAll ? (cool.length + ' models · ' + CAT_ORDER.length + ' sections · direct from Istanbul factories') : (cool.length + ' models · wholesale from Istanbul · prices in USD');
@@ -536,7 +537,7 @@
     var nr = $('en-new'), nrail = $('new-rail-en');
     var cats = {}; (cat.cats || []).forEach(function (c) { cats[c.key] = c; });
     var vis = (cat.models || []).filter(function (m) { return !m.off && m.cat !== 'kids'; });
-    var rawNew = vis.filter(function (m) { return m.new && NEW24[m.c]; });
+    var rawNew = vis.filter(function (m) { return m.new; });
     var buckets = {}, order = [], pick = [], idx = 0, more = true;
     rawNew.forEach(function (m) { if (!buckets[m.cat]) { buckets[m.cat] = []; order.push(m.cat); } buckets[m.cat].push(m); });
     while (pick.length < 12 && more) {
@@ -613,7 +614,7 @@
     var link = location.origin + location.pathname + '?c=' + encodeURIComponent(m.id);
     var wtx = 'Hello Dressingo, wholesale price for this model please: code ' + m.c + (t ? ' (' + t + ')' : '') + '\n' + link;
     var on = cHas(m.id);
-    var badges = ((m.new && NEW24[m.c]) ? '<span class="nbadge in">New</span>' : '') + (m.gn ? '<span class="gtag">Factory ' + m.gn + '</span>' : '');
+    var badges = (m.new ? '<span class="nbadge in">New</span>' : '') + (m.gn ? '<span class="gtag">Factory ' + m.gn + '</span>' : '');
     var sn = serN(m);
     var mpPrice = m.p != null
       ? '<div class="mp-price"><div class="mp-pcol"><span class="mp-plab">Unit price</span><b class="mp-pval" dir="ltr">' + fmtP(m.p) + '</b><span class="mp-pnote">' + esc(unitEn(m)) + '</span></div>' +

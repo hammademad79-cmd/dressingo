@@ -1,6 +1,6 @@
 (function(){try{var u=navigator.userAgent||"";if(/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Instagram|Messenger|MessengerLite|; wv\)/.test(u))document.documentElement.classList.add("iab")}catch(e){}})();
 (function(){
-var NEW24={"1150-1":1,"1150-3":1,"1150-4":1,"1150-5":1,"1150-6":1,"1150-8":1,"1155-1":1,"1155-2":1,"1155-4":1,"1155-5":1,"1155-8":1,"1155-9":1,"2805-1":1,"2805-2":1,"2805-3":1,"2805-4":1,"2805-5":1,"2805-6":1,"4200-24":1,"4200-28":1,"4210-17":1,"4220-11":1,"4220-12":1,"4220-13":1,"4220-15":1,"4220-16":1,"4220-17":1,"4220-18":1,"4220-19":1,"5655-29":1,"5660-33":1,"7520-36":1,"7520-37":1,"7520-38":1,"7520-40":1,"7520-41":1,"7520-42":1,"7520-43":1,"7520-44":1,"7520-45":1,"7520-46":1,"7520-47":1,"7520-48":1,"7520-49":1,"7600-35":1,"7600-36":1,"7600-37":1,"7600-38":1,"7600-39":1,"7600-40":1,"7600-41":1,"7600-43":1,"7600-44":1,"7600-45":1,"7600-46":1,"7600-47":1,"7666-54":1,"7666-59":1,"7666-60":1,"7666-61":1,"7666-62":1,"7666-63":1,"7666-64":1,"7666-65":1,"7666-66":1,"8700-8":1,"8700-12":1,"8700-15":1,"8700-18":1,"8700-19":1,"8700-20":1,"8700-21":1,"8710-4":1,"8710-5":1,"8710-7":1,"8710-8":1,"8710-13":1,"8710-14":1,"8710-15":1,"8710-16":1,"8710-17":1,"8710-18":1,"8710-19":1,"8710-20":1,"8710-21":1,"8720-1":1,"8720-10":1,"8720-11":1,"8720-12":1,"8720-13":1,"8760-1":1,"8760-2":1,"8760-7":1,"8760-8":1,"8760-9":1,"8760-10":1,"8801-1":1,"8801-2":1,"8801-3":1,"8801-4":1,"8801-5":1,"8801-6":1,"8801-7":1,"8811-1":1,"8811-5":1,"8811-8":1,"8811-9":1,"8811-13":1,"8811-14":1,"8811-15":1,"8811-16":1,"8811-17":1,"8811-18":1,"8811-19":1,"8811-20":1,"8820-3":1,"8820-4":1,"8820-5":1,"8820-7":1,"8860-11":1,"8910-20":1,"8940-1":1,"8940-2":1,"8940-3":1,"8940-8":1,"8940-9":1,"8940-10":1,"8940-11":1,"8950-1":1,"8950-2":1,"8960-1":1,"8980-8":1,"8980-9":1,"8980-10":1,"8980-11":1,"8980-12":1,"8980-13":1,"8980-14":1,"8980-15":1,"8980-16":1,"8980-17":1,"6100-20":1,"6260-3":1,"6727-1":1,"6727-2":1,"6727-3":1,"6727-4":1,"6727-5":1,"6727-6":1,"6727-7":1,"6727-8":1,"6837-1":1};
+/* NEW24 retired: «جديد» = علم new في data/catalog.json */
 var WA="905334491040",WAD="+90 533 449 10 40",KEY="dt_list_v1",BKEY="dt_buyer_v1";
 var COUNTRIES=["السعودية", "الإمارات", "الكويت", "قطر", "البحرين", "عُمان", "العراق", "الأردن", "فلسطين", "لبنان", "سوريا", "اليمن", "مصر", "ليبيا", "تونس", "الجزائر", "المغرب", "السودان", "موريتانيا", "الصومال", "جيبوتي", "جزر القمر"];
 function load(){try{var l=JSON.parse(localStorage.getItem(KEY))||[];return l.filter(function(it){return it&&it.c}).map(function(it){it.q=Math.max(1,Math.min(99,parseInt(it.q,10)||1));return it})}catch(e){return[]}}
@@ -559,20 +559,20 @@ function applyCatalog(d){
  if(!d)return;
  fixGroups(d);
  var cats={};(d.cats||[]).forEach(function(c){cats[c.key]=c});
- var vis=(d.models||[]).filter(function(m){return !m.off&&cats[m.cat]});vis.forEach(function(m){m.new=!!(m.new&&NEW24[m.c]);m.newD=m.new});
+ var vis=(d.models||[]).filter(function(m){return !m.off&&cats[m.cat]});vis.forEach(function(m){m.new=!!m.new;m.newD=m.new});
  var grid=document.getElementById("grid");
  if(grid&&grid.dataset.cat){
   var k=grid.dataset.cat;
   if(k==="all"){
    var msAll=vis.filter(function(m){return m.cat!=="kids"&&CAT_ORDER.indexOf(m.cat)>=0});
-   msAll.sort(function(a,b){return CAT_ORDER.indexOf(a.cat)-CAT_ORDER.indexOf(b.cat)});
+   msAll.sort(function(a,b){return (CAT_ORDER.indexOf(a.cat)-CAT_ORDER.indexOf(b.cat))||((b.newD?1:0)-(a.newD?1:0))});
    msAll.forEach(function(m){m._ct=(cats[m.cat]||{}).title||""});
    GRID={ms:msAll,t:"كل المنتجات",n:PAGE,na:true,isAll:true,cats:cats};
    var hpA=document.querySelector(".cat-hero p:not(.crumb)");if(hpA)hpA.textContent=msAll.length+" موديل · "+CAT_ORDER.length+" أقسام · توريد مباشر من مصانع إسطنبول";
    buildAllTools(msAll,cats);
    drawGrid();
   }else{
-   var c=k==="new"?{title:"",groups:[],sub:"من أحدث إنتاج — كل الأقسام بمكان واحد"}:(cats[k]||{title:"",groups:[]}),ms=k==="new"?vis.filter(function(m){return m.newD&&m.cat!=="kids"}):vis.filter(function(m){return m.cat===k});if(k==="new")ms.forEach(function(m){m._ct=(cats[m.cat]||{}).title||""});
+   var c=k==="new"?{title:"",groups:[],sub:"من أحدث إنتاج — كل الأقسام بمكان واحد"}:(cats[k]||{title:"",groups:[]}),ms=k==="new"?vis.filter(function(m){return m.newD&&m.cat!=="kids"}):vis.filter(function(m){return m.cat===k});if(k!=="new")ms=ms.slice().sort(function(a,b){return (b.newD?1:0)-(a.newD?1:0)});if(k==="new")ms.forEach(function(m){m._ct=(cats[m.cat]||{}).title||""});
    GRID={ms:ms,t:c.title,n:PAGE,na:k==="new",cats:cats};
    var hp=document.querySelector(".cat-hero p:not(.crumb)");if(hp)hp.textContent=ms.length+" موديل"+(c.sub?" · "+c.sub:"");
    var md=document.querySelector('meta[name="description"]');if(md)md.content=md.content.replace(/^\d+/,ms.length);
@@ -836,7 +836,7 @@ function getCat(){var pre=/\/blog\//.test(location.pathname)?"../":"";return Pro
  if(cat&&gp&&gp.groups&&gp.codes){var L2N=GLETTER,byCode={},gk;
   for(gk in gp.codes){if(!Object.prototype.hasOwnProperty.call(gp.codes,gk))continue;(gp.codes[gk]||[]).forEach(function(x){byCode[String(x).toUpperCase()]=gk})}
   (cat.models||[]).forEach(function(m){var k=byCode[String(m.c||"").toUpperCase()];m.gn=L2N[(gp.groups||{})[k]]||0})}
- if(cat&&cat.models){(cat.models).forEach(function(m){m.new=!!(m.new&&NEW24[m.c]);m.newD=m.new});window.__dgCatMap={};cat.models.forEach(function(m){window.__dgCatMap[m.id]=m})}
+ if(cat&&cat.models){(cat.models).forEach(function(m){m.new=!!m.new;m.newD=m.new});window.__dgCatMap={};cat.models.forEach(function(m){window.__dgCatMap[m.id]=m})}
  return cat}).catch(function(){return null})}
 var needCat=document.getElementById("hsearch")||document.getElementById("mp-body")||document.getElementById("cart-list")||document.getElementById("grid")||document.getElementById("new-rail")||document.querySelector(".tiles")||document.querySelector(".feat .grid");
 Promise.all([get("data/site.json").catch(function(){return null}),needCat?getCat():Promise.resolve(null)]).then(function(r){
