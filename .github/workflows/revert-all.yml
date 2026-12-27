@@ -1,0 +1,26 @@
+name: Full revert
+on:
+  push:
+    paths:
+      - 'tmp_revert/run.flag'
+permissions:
+  contents: write
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout e5882e8d8002c1ea6d7a3c9d97da818f772dd69d -- img/p script.js sw.js "*.html" en blog
+          rm -f .github/workflows/menfix-apply.yml tmp_menfix/run.flag tmp_satin/run.flag tmp_revert/run.flag
+          rm -rf tmp_menfix tmp_satin tmp_revert
+          rm -f tools/menfix_apply.py tools/satin81_apply.py tools/satin_b2a_apply.py tools/satin_fix4_apply.py tools/satin_x706_apply.py tools/satin_new_apply.py
+          git add -A
+          git commit -m "رجو٦ كامل: كل صور اليوم (ستان 55 + رجالي 11) وscript.js والكاش رجعت للنسخة القديمة"
+          git pull --rebase --autostash origin main || true
+          git push
