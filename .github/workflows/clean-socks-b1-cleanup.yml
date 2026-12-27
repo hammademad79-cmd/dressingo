@@ -1,0 +1,32 @@
+name: Clean images socks cleanup stray names
+on:
+  push:
+    paths:
+      - '.github/workflows/clean-socks-b1-cleanup.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove stray socks files
+        run: |
+          set -e
+          python3 - <<'PY'
+          import glob, os
+          removed = 0
+          for p in sorted(glob.glob('img/p/s-*-0.webp')):
+              wrong = p[:-7] + '.webp'
+              if os.path.exists(wrong):
+                  os.remove(wrong)
+                  removed += 1
+                  print('removed', wrong)
+          print('total removed', removed)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/clean-socks-b1-cleanup.yml
+          git add -A
+          git commit -m "تنظيف: حذف أسماء صور الجوارب الزائدة"
+          git push
