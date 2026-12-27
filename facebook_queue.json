@@ -2,7 +2,7 @@
   "page": "Dressingo Toptan",
   "page_id": "102001679302800",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-27T14:00:00+02:00",
+  "updated": "2026-12-27T14:20:00+02:00",
   "note": "خطة منشورات صفحة فيسبوك (3 يومياً: 10:00 · 15:00 · 20:00 بتوقيت القدس). كل تشغيل: اقرأ هذا الطابور، خذ أول عنصر pending مستحق (run_at <= الآن)، وانشره بـFACEBOOK_CREATE_PHOTO_POST على page_id (message=caption، photo=file من ملفات اللستخدم)، ثم علّم العنصر sent مع post id والرابط وسجّله في Dressingo_سجل_فيسبوك_2026-12.xlsx. الصور 1080×1350 (أو 800×800) بملف facebook/queue/.",
   "items": [
     {
@@ -12,24 +12,6 @@
       "kind": "photo",
       "file": "facebook/queue/12094-A.jpg",
       "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#12094-A — طقم شورت-كابري رجالي قطن، رمادي، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_شورت_رجالية #ملابس_رجالية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-      "status": "pending"
-    },
-    {
-      "code": "11113",
-      "run_at": "2026-12-27T20:00:00+02:00",
-      "slot": "20:00",
-      "kind": "photo",
-      "file": "facebook/queue/11113.jpg",
-      "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#11113 — طقم قطعتين اويشو، أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-      "status": "pending"
-    },
-    {
-      "code": "10972",
-      "run_at": "2026-12-28T10:00:00+02:00",
-      "slot": "10:00",
-      "kind": "photo",
-      "file": "facebook/queue/10972.jpg",
-      "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#10972 — طقم 3 قطع قطن، فيروزي، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
       "status": "pending"
     },
     {
@@ -75,15 +57,6 @@
       "kind": "photo",
       "file": "facebook/queue/4210-2.jpg",
       "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#4210-2 — بيجامة شتوي نسائية قطيفة فرنسية، خمري، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#بيجامات_شتوي #بيجامات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-      "status": "pending"
-    },
-    {
-      "code": "11004",
-      "run_at": "2026-12-30T10:00:00+02:00",
-      "slot": "10:00",
-      "kind": "photo",
-      "file": "facebook/queue/11004.jpg",
-      "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#11004 — فستان 3 قطع اويشو، أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#فساتين #أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
       "status": "pending"
     },
     {
@@ -249,15 +222,6 @@
       "status": "pending"
     },
     {
-      "code": "10857",
-      "run_at": "2027-01-05T20:00:00+02:00",
-      "slot": "20:00",
-      "kind": "photo",
-      "file": "facebook/queue/10857.jpg",
-      "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#10857 — طقم 3 قطع اويشو، أسود، أبيض، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-      "status": "pending"
-    },
-    {
       "code": "206",
       "run_at": "2027-01-06T10:00:00+02:00",
       "slot": "10:00",
@@ -321,15 +285,6 @@
       "status": "pending"
     },
     {
-      "code": "10931",
-      "run_at": "2027-01-08T15:00:00+02:00",
-      "slot": "15:00",
-      "kind": "photo",
-      "file": "facebook/queue/10931.jpg",
-      "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#10931 — طقم 3 قطع اويشو، رمادي، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-      "status": "pending"
-    },
-    {
       "code": "C940-101",
       "run_at": "2027-01-08T20:00:00+02:00",
       "slot": "20:00",
@@ -348,30 +303,12 @@
       "status": "pending"
     },
     {
-      "code": "11023",
-      "run_at": "2027-01-09T15:00:00+02:00",
-      "slot": "15:00",
-      "kind": "photo",
-      "file": "facebook/queue/11023.jpg",
-      "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#11023 — طقم 3 قطع اويشو، أبيض، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-      "status": "pending"
-    },
-    {
       "code": "2751-H",
       "run_at": "2027-01-10T10:00:00+02:00",
       "slot": "10:00",
       "kind": "photo",
       "file": "facebook/queue/2751-H.jpg",
       "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#2751-H — كلسون وسليب نسائية قطن وإيلاستين، أسود، أبيض، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#ملابس_داخلية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan #ملابس_نسائية",
-      "status": "pending"
-    },
-    {
-      "code": "11081",
-      "run_at": "2027-01-10T15:00:00+02:00",
-      "slot": "15:00",
-      "kind": "photo",
-      "file": "facebook/queue/11081.jpg",
-      "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#11081 — طقم قطعتين اويشو، أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
       "status": "pending"
     },
     {
@@ -714,15 +651,6 @@
       "kind": "photo",
       "file": "facebook/queue/C841-016.jpg",
       "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C841-016 — بيجامة منزلية نسائية قطن إنترلوك، أسود، مقاسات 3XL-4XL-5XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#بيجامات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan #ملابس_نسائية",
-      "status": "pending"
-    },
-    {
-      "code": "5356",
-      "run_at": "2027-01-23T20:00:00+02:00",
-      "slot": "20:00",
-      "kind": "photo",
-      "file": "facebook/queue/5356.jpg",
-      "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#5356 — تونيك اويشو، أسود، مقاسات 1-1-2-2، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
       "status": "pending"
     },
     {

@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-27T14:00:00+02:00",
+  "updated": "2026-12-27T14:20:00+02:00",
   "items": [
     {
       "code": "529",
@@ -121,13 +121,6 @@
       "status": "pending"
     },
     {
-      "code": "10985",
-      "run_at": "2026-12-28T11:00:00+02:00",
-      "file": "img/p/cm-10985-0.webp",
-      "caption": "طقم قطعتين قطن — قميص وبنطال.\n#10985 — كحلي، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
-      "status": "pending"
-    },
-    {
       "code": "C940-106",
       "run_at": "2026-12-28T20:00:00+02:00",
       "file": "telegram/img/C940-106.webp",
@@ -146,13 +139,6 @@
       "run_at": "2026-12-29T20:00:00+02:00",
       "file": "telegram/img/C932-017.webp",
       "caption": "جوارب رجالية قطن — ون سايز.\n#C932-017 — أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب_رجالية #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "3767",
-      "run_at": "2026-12-30T11:00:00+02:00",
-      "file": "img/p/cm-3767-0.webp",
-      "caption": "فستان قطعتين قطن.\n#3767 — أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#فساتين #جملة_تركية",
       "status": "pending"
     },
     {
@@ -212,13 +198,6 @@
       "status": "pending"
     },
     {
-      "code": "10993",
-      "run_at": "2027-01-03T20:00:00+02:00",
-      "file": "img/p/cm-10993-0.webp",
-      "caption": "#10993 — طقم 3 قطع اويشو، أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
-      "status": "pending"
-    },
-    {
       "code": "C841-021",
       "run_at": "2027-01-04T11:00:00+02:00",
       "file": "telegram/img/C841-021.webp",
@@ -272,13 +251,6 @@
       "run_at": "2027-01-07T20:00:00+02:00",
       "file": "telegram/img/C840-815.webp",
       "caption": "#C840-815 — قميص نوم دانتيل فسكوز وإيلاستين، أسود، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "8319",
-      "run_at": "2027-01-08T11:00:00+02:00",
-      "file": "img/p/cm-8319-0.webp",
-      "caption": "#8319 — طقم 3 قطع مخمل، أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
       "status": "pending"
     },
     {
@@ -387,24 +359,10 @@
       "status": "pending"
     },
     {
-      "code": "3790",
-      "run_at": "2027-01-16T20:00:00+02:00",
-      "file": "img/p/cm-3790-0.webp",
-      "caption": "#3790 — فستان قطعتين قطن، أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
-      "status": "pending"
-    },
-    {
       "code": "12092-A",
       "run_at": "2027-01-17T11:00:00+02:00",
       "file": "telegram/img/12092-A.webp",
       "caption": "#12092-A — طقم شورت وكابري رجالية قطن، رمادي، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_ملابس",
-      "status": "pending"
-    },
-    {
-      "code": "10997",
-      "run_at": "2027-01-17T20:00:00+02:00",
-      "file": "img/p/cm-10997-0.webp",
-      "caption": "#10997 — طقم 3 قطع مودال، أبيض، أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
       "status": "pending"
     },
     {
@@ -426,13 +384,6 @@
       "run_at": "2027-01-19T20:00:00+02:00",
       "file": "telegram/img/C932-004.webp",
       "caption": "#C932-004 — جوارب رجالية بامبو وبولي أميد، أسود، كحلي، رمادي، بيج، بني، فحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "11074",
-      "run_at": "2027-01-20T11:00:00+02:00",
-      "file": "img/p/cm-11074-0.webp",
-      "caption": "#11074 — طقم قطعتين اويشو، رمادي، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
       "status": "pending"
     },
     {
@@ -471,13 +422,6 @@
       "status": "pending"
     },
     {
-      "code": "3784",
-      "run_at": "2027-01-23T11:00:00+02:00",
-      "file": "img/p/cm-3784-0.webp",
-      "caption": "#3784 — فستان قطعتين قطن، أسود، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
-      "status": "pending"
-    },
-    {
       "code": "C801-502",
       "run_at": "2027-01-23T20:00:00+02:00",
       "file": "telegram/img/C801-502.webp",
@@ -503,13 +447,6 @@
       "run_at": "2027-01-25T11:00:00+02:00",
       "file": "img/p/dr-11129.jpg",
       "caption": "#11129 — قميص نوم نسائية قطن ومودال، أبيض، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
-      "status": "pending"
-    },
-    {
-      "code": "11111",
-      "run_at": "2027-01-25T20:00:00+02:00",
-      "file": "img/p/cm-11111-0.webp",
-      "caption": "#11111 — طقم قطعتين اويشو، كحلي، مقاسات 38-40-42-44، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
       "status": "pending"
     },
     {
