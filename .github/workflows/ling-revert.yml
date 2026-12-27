@@ -1,0 +1,31 @@
+name: Ling revert
+on:
+  push:
+    paths:
+      - '.github/workflows/ling-revert.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install gdown
+      - name: Apply
+        run: |
+          mkdir -p /tmp/rv && gdown 188CDY4aN9O6LqW0gsDIAaqKP3huWtdqk -O /tmp/rv/z.zip
+          cd /tmp/rv && unzip -q z.zip
+          cp -f /tmp/rv/ling_revert/*.webp $GITHUB_WORKSPACE/img/p/
+          cd $GITHUB_WORKSPACE && rm -f img/p/dr-11128.webp
+          sed -i "s/var V = 'dg-v[0-9]*';/var V = 'dg-v80';/" sw.js
+          rm -f .github/workflows/ling-batch2.yml .github/workflows/ling-revert.yml
+          rm -rf tmp_ling
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "رجوع 25 صورة لانجري للقديم + كاش dg-v80"
+          git pull --rebase --autostash origin main || true
+          git push
