@@ -3,7 +3,7 @@
 import os, re, glob, subprocess, zipfile, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-ZIP_ID = "1aqun8-myKEl0AoQs6Yk_sldOmccgtwoK"
+ZIP_ID = "1XqXeth4bY-MUVPofY4Km5bb4BavjgpEi"
 os.makedirs('/tmp/sn', exist_ok=True)
 zp = '/tmp/sn/z.zip'
 r = subprocess.run(['gdown', ZIP_ID, '-O', zp], capture_output=True, text=True)
@@ -21,6 +21,10 @@ for p in imgs:
     else:
         print('skip', p)
 print('replaced', n)
+js = open('script.js', encoding='utf-8').read()
+m = re.search(r'var FITP=(\{.*?\});', js, re.S)
+if m:
+    fitp = json.loads(m.group(1)) if False else None
 sw = open('sw.js', encoding='utf-8').read()
 mm = re.search(r"var V = 'dg-v(\d+)';", sw)
 if mm:
