@@ -190,6 +190,8 @@ jobs:
               if not os.path.exists(p): continue
               s = rd(p); s0 = s
               s = re.sub(r'<article class="opt">(?:(?!</article>).)*broken_series\.html.*?</article>\s*', '', s, flags=re.S)
+              s = re.sub(r'<li>(?:(?!</li>).)*الأوتلت والسيريات المكسورة.*?</li>\s*', '', s, flags=re.S)
+              s = re.sub(r'<tr><td>أوتلت وسيريات مكسورة</td>.*?</tr>\s*', '', s, flags=re.S)
               s, n = re.subn(r'<a\b[^>]*\bhref="(?:\.\./|\./)?broken_series\.html"[^>]*>.*?</a>', '', s, flags=re.S)
               removed_links += n
               s = s.replace('script.js?v=35', 'script.js?v=36')
