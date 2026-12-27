@@ -1,0 +1,69 @@
+name: Clean images socks batch 1
+on:
+  push:
+    paths:
+      - '.github/workflows/clean-socks-b1.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply socks batch
+        run: |
+          set -e
+          curl -fsSL "https://drive.google.com/uc?export=download&id=1Bf9WJHI4uDl5B_G46f6AJ2TcFjjNKN8w" -o /tmp/b.zip
+          unzip -oq /tmp/b.zip -d img/p/
+          python3 - <<'PY'
+          import json, re, os, glob
+          newfiles = sorted(os.path.basename(p)[:-5] for p in glob.glob('img/p/s-*.webp'))
+          newset = set(newfiles)
+          p = 'data/catalog.json'
+          cat = json.load(open(p, encoding='utf-8'))
+          n = 0
+          for m in cat.get('models', []):
+              if m.get('id') in newset and int(m.get('w') or 0) < 1080:
+                  m['w'] = 1080
+                  m['h'] = 1440
+                  n += 1
+          json.dump(cat, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+          print('catalog updated', n)
+          html_cnt = 0
+          img_re = re.compile(r'<img[^>]*src="img/p/s-[^"]+"[^>]*>')
+          def fix(mm):
+              t = mm.group(0)
+              return t.replace('width="480"', 'width="1080"').replace('height="640"', 'height="1440"')
+          for fp in glob.glob('**/*.html', recursive=True):
+              s = open(fp, encoding='utf-8').read()
+              o = s
+              s = img_re.sub(fix, s)
+              if s != o:
+                  open(fp, 'w', encoding='utf-8').write(s)
+                  html_cnt += 1
+          print('html files touched', html_cnt)
+          for f in newfiles:
+              fp = 'model/%s.html' % f[2:]
+              if not os.path.exists(fp):
+                  print('missing page', fp)
+                  continue
+              s = open(fp, encoding='utf-8').read()
+              o = s
+              s = s.replace('<meta property="og:image:width" content="480">', '<meta property="og:image:width" content="1080">')
+              s = s.replace('<meta property="og:image:height" content="640">', '<meta property="og:image:height" content="1440">')
+              if s != o:
+                  open(fp, 'w', encoding='utf-8').write(s)
+          sw = open('sw.js', encoding='utf-8').read()
+          mm = re.search(r"var V = 'dg-v(\d+)'", sw)
+          if mm:
+              nv = 'dg-v%d' % (int(mm.group(1)) + 1)
+              sw = sw.replace(mm.group(0), "var V = '%s'" % nv)
+              open('sw.js', 'w', encoding='utf-8').write(sw)
+              print('sw ->', nv)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/clean-socks-b1.yml
+          git add -A
+          git commit -m "الصور النظيفة — دفعة الجوارب (48 موديل)"
+          git push
