@@ -1,0 +1,44 @@
+name: fix-queues
+on:
+  push:
+    paths:
+      - .github/workflows/fix-queues.yml
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean queues
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          BROKEN = {'1721','1732','5583','1795','9370P'}
+          # restore facebook_queue.json from the good revision if it is not valid JSON
+          try:
+              json.load(open('facebook_queue.json', encoding='utf-8'))
+          except Exception:
+              good = subprocess.check_output(['git','show','495dcd37415ebc5dc4815962fd563828e27ae2e6:facebook_queue.json'])
+              open('facebook_queue.json','wb').write(good)
+          for f in ['facebook_queue.json','telegram_queue.json']:
+              q = json.load(open(f, encoding='utf-8'))
+              before = len(q['items'])
+              q['items'] = [i for i in q['items'] if i.get('code') not in BROKEN]
+              q['updated'] = '2026-12-27T14:00:00+02:00'
+              json.dump(q, open(f,'w',encoding='utf-8'), ensure_ascii=False, indent=2)
+              print(f, before, '->', len(q['items']))
+          for c in ['1721','1732','5583']:
+              p = 'facebook/queue/'+c+'.jpg'
+              if os.path.exists(p): os.remove(p)
+          for c in ['1795','9370P']:
+              p = 'telegram/img/'+c+'.webp'
+              if os.path.exists(p): os.remove(p)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A facebook_queue.json telegram_queue.json facebook/queue telegram/img .github/workflows/fix-queues.yml
+          git commit -m "طوابير: شيل أكواد سيريات المكسورة (1721 · 1732 · 5583 · 1795 · 9370P)" || true
+          git push
