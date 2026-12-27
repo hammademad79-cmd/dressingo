@@ -1,0 +1,24 @@
+name: restore fb queue
+on:
+  push:
+    paths:
+      - "tools/fb_queue_restore.b64"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore queue
+        run: |
+          base64 -d tools/fb_queue_restore.b64 | gunzip > facebook_queue.json
+          rm -f tools/fb_queue_restore.b64 test_b64_tmp.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "facebook_queue: month queue 1/1-27/1/2027 (81 posts, 10:00 15:00 20:00, verified catalogue data)"
+          git push
