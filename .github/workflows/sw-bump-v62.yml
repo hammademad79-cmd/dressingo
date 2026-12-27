@@ -1,0 +1,31 @@
+name: bump sw to dg-v62
+on:
+  push:
+    paths:
+      - '.github/workflows/sw-bump-v62.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bump sw
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re
+          sw = open('sw.js', encoding='utf-8').read()
+          m = re.search(r"var V = '(dg-v\d+)';", sw)
+          print('before', m.group(1) if m else '?')
+          sw2 = re.sub(r"var V = 'dg-v\d+';", "var V = 'dg-v62';", sw, count=1)
+          if sw2 != sw:
+              open('sw.js', 'w', encoding='utf-8').write(sw2)
+              print('sw -> dg-v62')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/sw-bump-v62.yml
+          git add -A
+          git commit -m "sw: dg-v62 (صور الجوارب النظيفة)" || echo nochange
+          git push
