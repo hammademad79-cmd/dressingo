@@ -31,7 +31,7 @@
   },
   {
    "t": "السيري",
-   "d": "قطعة من كل مقاس، إلا إذا كان مكتوب غير هيك."
+   "d": "قطعة من كل مقاس، إلا إذا كان مكتوب غيث هيك."
   },
   {
    "t": "الشحن",
@@ -57,9 +57,10 @@
   "sets": "https://drive.google.com/file/d/1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN/view",
   "shorts": "https://drive.google.com/file/d/1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN/view",
   "lingerie": "https://drive.google.com/file/d/1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN/view",
-  "socks": "https://drive.google.com/file/d/1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN/view",
+  "socks": "https://drive.google.com/file/d/1hnINLQsyvi5B-RM_4niZp3ofLXnUW0dW/view",
   "women_underwear": "https://drive.google.com/file/d/1Na9h0JeyymGgwWaOgLBA1MOossbEysk3/view",
   "men_underwear": "https://drive.google.com/file/d/1bRNeX2mUxscWa0aM1YoBc78ujlLq2bzO/view",
   "kids": "https://drive.google.com/file/d/1fTgAnoAAs6rCum2Qj51XoJkaoQLhlobr/view"
- }
+ },
+ "catalog_folder": "https://drive.google.com/drive/folders/1QyTieUdr751TWhpWYbXoOC-Y9cVbUky6"
 }
