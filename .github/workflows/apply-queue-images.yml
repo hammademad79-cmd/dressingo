@@ -12,7 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and unzip images
         run: |
-          curl -fsSL -o /tmp/q.zip "[[file-download-link-V99D]]"
+          pip install --quiet gdown
+          gdown --id 1mYak4XpM7Ba95XaI-zLEG1v7nCMAO6p- -O /tmp/q.zip
           unzip -o /tmp/q.zip -d .
           ls facebook/queue | wc -l
           ls telegram/img | wc -l
