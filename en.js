@@ -5,7 +5,7 @@
   var BASE = '../';
   var GLETTER = {"\u0623":1,"\u0628":2,"\u062c":3,"\u062f":4,"\u0647":5,"\u0648":6,"\u0632":7,"\u062d":8};
   var NEW24 = {"900":1,"901":1,"918":1,"929":1,"940":1,"942":1,"723":1,"340":1,"205":1,"354":1,"061":1,"2078":1,"532":1,"529":1,"574":1,"346":1,"8945-7":1,"021":1,"4101":1,};
-  var CAT_EN = {women:"Women's pyjamas & homewear",men:"Men's pyjamas & sets",modest:"Women's sets & dresses",sets:"Satin sleep sets & robes",shorts:"Satin sets",lingerie:"Lingerie",socks:"Socks",women_underwear:"Women's underwear",men_underwear:"Men's underwear",kids:"Kids",broken_series:"Outlet & broken series"};
+  var CAT_EN = {women:"Women's pyjamas & homewear",men:"Men's pyjamas & sets",modest:"Women's sets & dresses",sets:"Satin sleep sets & robes",shorts:"Satin sets",lingerie:"Lingerie",socks:"Socks",women_underwear:"Women's underwear",men_underwear:"Men's underwear",kids:"Kids"};
   var GROUP_EN = {
     "\u0623\u0637\u0642\u0645 \u0634\u0648\u0631\u062a \u0648\u0643\u0627\u0628\u0631\u064a \u0631\u062c\u0627\u0644\u064a\u0629":"Men's shorts & capri sets",
     "\u0623\u0637\u0642\u0645 \u0646\u0633\u0627\u0626\u064a\u0629":"Women's sets",
@@ -167,6 +167,7 @@
   function load() {
     return Promise.all([get(BASE + 'data/catalog.json'), get(BASE + 'data/prices.json').catch(function () { return null; }), get(BASE + 'data/groups.json').catch(function () { return null; })]).then(function (r) {
       var cat = r[0], pr = r[1], gp = r[2];
+      if (cat && cat.models) { cat.models = cat.models.filter(function (m) { return m.cat !== 'broken_series'; }); cat.cats = (cat.cats || []).filter(function (c) { return c.key !== 'broken_series'; }); }
       if (cat && pr) {
         var U = pr.units || [], P = pr.p || {}, SZ = pr.sizes || {};
         (cat.models || []).forEach(function (m) {
@@ -188,8 +189,8 @@
     var grid = $('grid'); if (!grid || !grid.dataset.cat) return;
     var key = grid.dataset.cat, cats = {}; (cat.cats || []).forEach(function (c) { cats[c.key] = c; });
     var isNew = key === 'new', isAll = key === 'all';
-    var CAT_ORDER = ['women','sets','shorts','lingerie','men','modest','women_underwear','men_underwear','socks','broken_series'];
-    var AUD_MAP = { women_all: ['women','sets','shorts','lingerie','modest','women_underwear'], men_all: ['men','men_underwear'], socks: ['socks'], outlet: ['broken_series'] };
+    var CAT_ORDER = ['women','sets','shorts','lingerie','men','modest','women_underwear','men_underwear','socks'];
+    var AUD_MAP = { women_all: ['women','sets','shorts','lingerie','modest','women_underwear'], men_all: ['men','men_underwear'], socks: ['socks'] };
     var cool = (cat.models || []).filter(function (m) {
       if (m.off) return false;
       if (isAll) return m.cat !== 'kids' && CAT_ORDER.indexOf(m.cat) >= 0;
@@ -205,7 +206,7 @@
     var tl = document.querySelector('.tools');
     var PR_EN = { '0-5': 'Under $5', '5-10': '$5 – $10', '10-15': '$10 – $15', '15-25': '$15 – $25', '25+': 'Over $25' };
     var SORT_EN = { 'new': 'Newest first', 'plow': 'Price: low to high', 'phigh': 'Price: high to low' };
-    var AUDS = [['','All'],['women_all','Women'],['men_all','Men'],['socks','Socks'],['outlet','Outlet']];
+    var AUDS = [['','All'],['women_all','Women'],['men_all','Men'],['socks','Socks']];
     var state = { cat: '', aud: '', ncat: '', line: '', fab: '', col: '', sz: '', pr: '', fac: '', sort: '', nw: false, big: false };
     var colOf = function (m) { return colorsEn(m.colors).split(',').map(function (x) { return x.trim(); }).filter(Boolean); };
     var fabOf = function (m) { return m.fabric ? fabricEn(String(m.fabric).split('·')[0].replace(/\d+\s*%/g, '').trim()) : ''; };
@@ -1046,7 +1047,7 @@
         var dCats = [
           ['women.html',"Women's pyjamas",217],['sets.html','Satin robes',68],['shorts.html','Satin sets',176],['lingerie.html','Lingerie',64],
           ['men.html',"Men's pyjamas",78],['modest.html',"Women's sets",63],['women_underwear.html',"Women's underwear",220],
-          ['men_underwear.html',"Men's underwear",113],['socks.html','Socks',48],['broken_series.html','Outlet series',138]
+          ['men_underwear.html',"Men's underwear",113],['socks.html','Socks',48]
         ];
         var dCatsHtml = dCats.map(function (c) {
           var on = isCur(c[0]);

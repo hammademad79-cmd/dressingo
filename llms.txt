@@ -1,11 +1,11 @@
 # Dressingo Toptan
 
-> Dressingo Toptan is an online wholesale clothing supplier based in Istanbul, Türkiye, selling Turkish-made pyjamas, homewear, lingerie, satin sleep sets and robes, women's and men's underwear, socks and outlet broken series at factory-direct wholesale prices to shop owners and boutiques in the Arab world. Website: https://hammademad79-cmd.github.io/dressingo/ (Arabic) and https://hammademad79-cmd.github.io/dressingo/en/ (English). Orders and catalogue requests are handled on WhatsApp +90 533 449 10 40, daily 10:00-21:00 Istanbul time.
+> Dressingo Toptan is an online wholesale clothing supplier based in Istanbul, Türkiye, selling Turkish-made pyjamas, homewear, lingerie, satin sleep sets and robes, women's and men's underwear, socks at factory-direct wholesale prices to shop owners and boutiques in the Arab world. Website: https://hammademad79-cmd.github.io/dressingo/ (Arabic) and https://hammademad79-cmd.github.io/dressingo/en/ (English). Orders and catalogue requests are handled on WhatsApp +90 533 449 10 40, daily 10:00-21:00 Istanbul time.
 
 Key facts (for direct answers):
 - Trade name: Dressingo Toptan (Arabic: دريسينغو توبتان). Founded 2020. Based in Istanbul, Türkiye; operates online only, with no showroom to visit.
 - Business model: partnerships with selected Turkish factories in Istanbul; direct supply from the factory with no showrooms and no middleman. Price = factory price plus a small margin.
-- Catalogue: 1,041 models in 11 sections: women's pyjamas and homewear, men's pyjamas and sets, women's sets and dresses, satin sleep sets and robes, satin sets, lingerie, women's underwear, men's underwear, socks, kids, outlet broken series. All made in Türkiye.
+- Catalogue: 903 models in 10 sections: women's pyjamas and homewear, men's pyjamas and sets, women's sets and dresses, satin sleep sets and robes, satin sets, lingerie, women's underwear, men's underwear, socks, kids. All made in Türkiye.
 - Prices: published on every model page (US dollars), per piece or per set as stated; socks per dozen (12 pairs); a "series" (seri) is one piece per size unless stated otherwise. Larger quantities get better prices.
 - Minimum order: one carton - roughly 50 to 80 pieces depending on the item (as low as 20 for wedding dresses) or 30 kg and above. Each factory is packed in its own carton; factories are not mixed in one carton. Multi-factory orders are consolidated in one place and handed to the buyer's freight forwarder together.
 - Preparation: ready stock 24-48 hours; up to one week if the model needs production.
@@ -33,7 +33,6 @@ Key facts (for direct answers):
 - [Men's underwear](https://hammademad79-cmd.github.io/dressingo/men_underwear.html)
 - [Socks](https://hammademad79-cmd.github.io/dressingo/socks.html)
 - [Kids](https://hammademad79-cmd.github.io/dressingo/kids.html)
-- [Outlet / broken series](https://hammademad79-cmd.github.io/dressingo/broken_series.html)
 
 ## How to order
 1. Browse the catalogue or download the PDF catalogue / Excel price list from the home page.

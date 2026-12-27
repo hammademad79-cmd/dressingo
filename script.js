@@ -343,9 +343,9 @@ document.addEventListener("click",function(e){
  wrap.querySelectorAll(".faq-tabs .ftab").forEach(function(x){var on=x===tb;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false")});
  wrap.querySelectorAll("details[data-fcat]").forEach(function(d){d.hidden=(cat!=="all"&&d.getAttribute("data-fcat")!==cat)});
 });
-var CAT_ORDER=["women","sets","shorts","lingerie","men","modest","women_underwear","men_underwear","socks","broken_series"];
-var AUD_MAP={women_all:["women","sets","shorts","lingerie","modest","women_underwear"],men_all:["men","men_underwear"],socks:["socks"],outlet:["broken_series"]};
-var AUD_LABELS=[["","الكل"],["women_all","نسائي"],["men_all","رجالي"],["socks","جوارب"],["outlet","أوتلت وسيريات"]];
+var CAT_ORDER=["women","sets","shorts","lingerie","men","modest","women_underwear","men_underwear","socks"];
+var AUD_MAP={women_all:["women","sets","shorts","lingerie","modest","women_underwear"],men_all:["men","men_underwear"],socks:["socks"]};
+var AUD_LABELS=[["","الكل"],["women_all","نسائي"],["men_all","رجالي"],["socks","جوارب"]];
 var PR_LABELS={"0-5":"أقل من 5$","5-10":"5$ – 10$","10-15":"10$ – 15$","15-25":"15$ – 25$","25+":"أكثر من 25$"};
 var SORT_LABELS={"new":"الأحدث أولاً","plow":"السعر: الأقل أولاً","phigh":"السعر: الأعلى أولاً"};
 function colToks(m){if(!m||!m.colors)return[];return String(m.colors).split(/[،,]/).map(function(x){return x.trim()}).filter(Boolean)}
@@ -828,7 +828,7 @@ list=[];
 render();
 try{cUI()}catch(e){}
 function getCat(){var pre=/\/blog\//.test(location.pathname)?"../":"";return Promise.all([get("data/catalog.json"),get("data/prices.json").catch(function(){return null}),get("data/mn.json").catch(function(){return null}),get(pre+"data/groups.json").catch(function(){return null})]).then(function(r){
- var cat=r[0],pr=r[1],mn=r[2],gp=r[3];
+ var cat=r[0],pr=r[1],mn=r[2],gp=r[3];if(cat&&cat.models)cat.models=cat.models.filter(function(m){return m.cat!=="broken_series"});if(cat&&cat.cats)cat.cats=cat.cats.filter(function(c){return c.key!=="broken_series"});
  function fixName(x){return String(x||"").replace(/نسائي(?!ة)/g,"نسائية").replace(/رجالي(?!ة)/g,"رجالية")}
  if(cat&&pr){var U=pr.units||[],P=pr.p||{},SZ=pr.sizes||{};(cat.models||[]).forEach(function(m){var a=P[String(m.c||"").toUpperCase()];if(a){if(a[0])m.p=a[0];if(a[1])m.u=U[a[1]-1]||"للقطعة";if(a[2])m.n=a[2];if(a[3])m.pk=a[3]}if(SZ[m.c])m.sizes=SZ[m.c];if(m.g)m.g=fixName(m.g)});(cat.cats||[]).forEach(function(c){if(c.groups)c.groups=c.groups.map(fixName);if(c.sub)c.sub=String(c.sub).replace("جرابات","جوارب")})}
  if(cat&&mn&&mn.models)mn.models.forEach(function(m){m.g=fixName(m.g);if(!cat.models.some(function(x){return x.id===m.id}))cat.models.push(m)});

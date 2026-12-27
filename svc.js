@@ -107,7 +107,6 @@ details.svc-x[open] .svc-arr{transform:rotate(180deg)}
     {n:'جوارب', c:'48', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1rgcqfCy0rgU0c4gSWnnfldMCBp0t69h5', sp:1},
     {n:'داخلي نسائي', c:'220', pdf:'1Na9h0JeyymGgwWaOgLBA1MOossbEysk3', xls:'1MIJLctElNULgrAxSSFg_OeRebnXUfQhl'},
     {n:'داخلي رجالي', c:'113', pdf:'1bRNeX2mUxscWa0aM1YoBc78ujlLq2bzO', xls:'1EGK38rVx1xJFfAjiEjQFRB59Vcdm0_kb'},
-    {n:'سيريات مكسورة', c:'138', pdf:'1cf4di7R_GAJxsZjJphmSx7D7eXGZxAwP', xls:'1CwsdfnZ8VqM2LG2U8dg3XFIA6XuWJayI'},
     {n:'أطفال حراري', c:'2', pdf:'1fTgAnoAAs6rCum2Qj51XoJkaoQLhlobr', xls:'1nMdl3i10kWr-DDsqjIB5-8qH--CAALQX'}
   ];
   function opts(kind) {
