@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-26T21:26:29+02:00",
+  "updated": "2026-12-27T11:21:33+02:00",
   "items": [
     {
       "code": "529",
@@ -107,7 +107,11 @@
       "run_at": "2026-12-27T11:00:00+02:00",
       "file": "img/p/w-c841-015-0.webp",
       "caption": "بيجامة منزلية نسائية قطن إنترلوك — قميص وبنطال.\n#C841-015 — أسود وأحمر، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-27T11:21:33+02:00",
+      "message_id": 54614,
+      "post_url": "https://t.me/Dressingo_Toptan/54614"
     },
     {
       "code": "11128",
