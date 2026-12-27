@@ -1,0 +1,31 @@
+name: Revert x008
+on:
+  push:
+    paths:
+      - 'tmp_satin/run.flag'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Revert x008
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout e5882e8d8002c1ea6d7a3c9d97da818f772dd69d -- img/p/x-008-0.webp
+          python3 - <<'PY'
+          import re
+          s=open('sw.js',encoding='utf-8').read()
+          s=re.sub(r"var V = 'dg-v\d+';", "var V = 'dg-v76';", s, count=1)
+          open('sw.js','w',encoding='utf-8').write(s)
+          PY
+          rm -f tmp_satin/run.flag
+          git add -A
+          git commit -m "x-008 رجعت للقديم (خط داخلي) + كاش dg-v76"
+          git pull --rebase --autostash origin main || true
+          git push
