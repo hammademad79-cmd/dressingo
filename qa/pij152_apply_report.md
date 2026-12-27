@@ -1,0 +1,27 @@
+# Pijamoni 152 add — 2026-12-27
+
+- gdown 1-iTP65y6Tn_fpmx0P4H5X_kMh3QNMUS7 rc=0 le.com/uc?id=1-iTP65y6Tn_fpmx0P4H5X_kMh3QNMUS7 To: /tmp/pijzips/1-iTP65y6Tn_fpmx0P4H5X_kMh3QNMUS7.zip    0%|          | 0.00/4.38M [00:00<?, ?B/s] 100%|██████████| 4.38M/4.38M [00:00<00:00, 94.4MB/s] 
+- gdown 1ddmXjXxwYtbnX9EW8cPjh7kANf6DkdqB rc=0 le.com/uc?id=1ddmXjXxwYtbnX9EW8cPjh7kANf6DkdqB To: /tmp/pijzips/1ddmXjXxwYtbnX9EW8cPjh7kANf6DkdqB.zip    0%|          | 0.00/4.36M [00:00<?, ?B/s] 100%|██████████| 4.36M/4.36M [00:00<00:00, 91.6MB/s] 
+- gdown 1RLl9lrJ7mylBzpNNlYbcOX7lOmP8DqcY rc=0 le.com/uc?id=1RLl9lrJ7mylBzpNNlYbcOX7lOmP8DqcY To: /tmp/pijzips/1RLl9lrJ7mylBzpNNlYbcOX7lOmP8DqcY.zip    0%|          | 0.00/4.32M [00:00<?, ?B/s] 100%|██████████| 4.32M/4.32M [00:00<00:00, 87.9MB/s] 
+- gdown 1MSwMvSegt4ex1HO8Qs8NLc7BsRvp4qtM rc=0 le.com/uc?id=1MSwMvSegt4ex1HO8Qs8NLc7BsRvp4qtM To: /tmp/pijzips/1MSwMvSegt4ex1HO8Qs8NLc7BsRvp4qtM.zip    0%|          | 0.00/4.34M [00:00<?, ?B/s] 100%|██████████| 4.34M/4.34M [00:00<00:00, 93.1MB/s] 
+- gdown 10rFY-FSkQs3WX3D4bNQ5ObIbF6jdV6nG rc=0 le.com/uc?id=10rFY-FSkQs3WX3D4bNQ5ObIbF6jdV6nG To: /tmp/pijzips/10rFY-FSkQs3WX3D4bNQ5ObIbF6jdV6nG.zip    0%|          | 0.00/2.89M [00:00<?, ?B/s] 100%|██████████| 2.89M/2.89M [00:00<00:00, 70.3MB/s] 
+- images extracted: 152
+- catalog: added 152, total models 992
+- prices: 992 entries
+- groups pijamoni codes: 184
+- counts updated: index.html
+- counts updated: women.html
+- counts updated: men.html
+- counts updated: catalog-prices.html
+- counts updated: svc.js
+- counts updated: llms.txt
+- counts updated: about.html
+- counts updated: ai-faq.html
+- counts updated: en/index.html
+- counts updated: en/women.html
+- counts updated: en/men.html
+- counts updated: en/ai-faq.html
+- sw.js -> dg-v66
+- tools/generate_model_pages.py rc=0 generated 992 model pages patched:  
+- tools/add_offers.py rc=0 offers added: 989 | no price (inquiry): 3 | skipped: 0 
+- VERIFY models=992 img_missing=0 page_missing=0 sitemap_urls=1025

@@ -141,12 +141,12 @@ details.svc-x[open] .svc-arr{transform:rotate(180deg)}
  <div class="svc-big">
   <a class="svc-bigc" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener">
    <span class="svc-bigi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
-   <span class="svc-bigt"><b>الكتالوج الكامل</b><small>840 موديل بكل الأقسام · بلا أسعار</small></span>
+   <span class="svc-bigt"><b>الكتالوج الكامل</b><small>992 موديل بكل الأقسام · بلا أسعار</small></span>
    <span class="svc-bigb">PDF ${DL_IC}</span>
   </a>
   <a class="svc-bigc" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener">
    <span class="svc-bigi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11M3 14.5h18"/></svg></span>
-   <span class="svc-bigt"><b>قائمة الأسعار الكاملة</b><small>840 موديل · أسعار الجملة بالدولار</small></span>
+   <span class="svc-bigt"><b>قائمة الأسعار الكاملة</b><small>992 موديل · أسعار الجملة بالدولار</small></span>
    <span class="svc-bigb">Excel ${DL_IC}</span>
   </a>
  </div>
@@ -160,7 +160,7 @@ details.svc-x[open] .svc-arr{transform:rotate(180deg)}
     <span class="svc-a">اختر القسم ${CHEV_DN}</span>
    </summary>
    <div class="svc-opts">
-    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>840 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_CAT}/view" target="_blank" rel="noopener"><span>الكتالوج الكامل<small>992 موديل بكل الأقسام — PDF بلا أسعار (9MB)</small></span><span class="svc-dl">PDF</span></a>
     ${opts('pdf')}
    </div>
   </details>
@@ -172,7 +172,7 @@ details.svc-x[open] .svc-arr{transform:rotate(180deg)}
     <span class="svc-a">اختر القسم ${CHEV_DN}</span>
    </summary>
    <div class="svc-opts">
-    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span>القائمة الكاملة<small>840 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
+    <a class="svc-row svc-all" href="${DRIVE}${FULL_PRICES}/view" target="_blank" rel="noopener"><span>القائمة الكاملة<small>992 موديل بكل الأقسام — أسعار الجملة بالدولار (Excel)</small></span><span class="svc-dl">Excel</span></a>
     ${opts('xls')}
    </div>
   </details>
