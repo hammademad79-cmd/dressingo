@@ -1,0 +1,59 @@
+name: Men 6400-12 restore
+on:
+  push:
+    paths:
+      - '.github/workflows/men6400-12-apply.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          SRC = 'ad22beef47df69a8568e9cd70e64d6f2ece5eaee'
+          p = 'img/p/m-6400-12-0.webp'
+          data = subprocess.run(['git', 'show', SRC + ':' + p], check=True, stdout=subprocess.PIPE).stdout
+          blob = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
+          assert blob == 'a13528c69d3d64b114b2f5bd0bd5951dfa4e10aa', blob
+          open(p, 'wb').write(data)
+          c = json.loads(open('data/catalog.json', encoding='utf-8').read())
+          m = [x for x in c['models'] if x.get('id') == 'm-6400-12'][0]
+          assert m['c'] == '6400-12' and len(c['models']) == 992
+          m['w'] = 1080
+          m['h'] = 1440
+          open('data/catalog.json', 'w', encoding='utf-8').write(json.dumps(c, ensure_ascii=False, separators=(',', ':')))
+          h = open('model/6400-12.html', encoding='utf-8').read()
+          assert h.count('og:image:width" content="480"') == 1
+          assert h.count('og:image:height" content="640"') == 1
+          assert h.count('width="480" height="640"') == 1
+          h = h.replace('og:image:width" content="480"', 'og:image:width" content="1080"')
+          h = h.replace('og:image:height" content="640"', 'og:image:height" content="1440"')
+          h = h.replace('width="480" height="640"', 'width="1080" height="1440"')
+          open('model/6400-12.html', 'w', encoding='utf-8').write(h)
+          s = open('sw.js', encoding='utf-8').read()
+          assert s.count("var V = 'dg-v88';") == 1
+          s = s.replace("var V = 'dg-v88';", "var V = 'dg-v89';")
+          open('sw.js', 'w', encoding='utf-8').write(s)
+          os.remove('.github/workflows/men6400-12-apply.yml')
+          print('OK', blob, len(data))
+          PY
+      - name: Check JS syntax
+        run: node --check sw.js
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "رجالي Pijamoni 6400-12: رجّع الصورة المنظّفة 1080×1440 (مطابقة الكود بالكتالوج) + كاش dg-v89"
+          git pull --rebase --autostash origin main || true
+          git push
