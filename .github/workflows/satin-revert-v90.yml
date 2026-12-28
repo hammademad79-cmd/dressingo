@@ -1,0 +1,83 @@
+name: Satin revert to pre-clean cards + cache v90
+on:
+  push:
+    paths:
+      - '.github/workflows/satin-revert-v90.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          SRC = '3522a4b91874e09b2fbc58ac13933a8a140b14b2'
+          def get_prev(path):
+              return subprocess.run(['git','show',SRC+':'+path],check=True,stdout=subprocess.PIPE).stdout
+          c=json.load(open('data/catalog.json',encoding='utf-8'))
+          satin=[m for m in c['models'] if m['cat'] in ('sets','shorts')]
+          satin_img={os.path.basename(m['img'][0]):m for m in satin}
+          assert len(satin)==206, len(satin)
+          changed=0
+          for m in satin:
+              p=m['img'][0]
+              data=get_prev(p)
+              open(p,'wb').write(data); changed+=1
+              m['w']=480; m['h']=640
+          print('images',changed)
+          open('data/catalog.json','w',encoding='utf-8').write(json.dumps(c, ensure_ascii=False, separators=(',',':')))
+          imgre=re.compile(r'<img\b[^>]*>')
+          src_re=re.compile(r'src="img/p/([^"?]+)(?:\?[^"]*)?"')
+          ntags=0
+          for root,_,fs in os.walk('.'):
+              if '/.git' in root: continue
+              for f in fs:
+                  if not f.endswith(('.html','.js')): continue
+                  fp=os.path.join(root,f)
+                  s=open(fp,encoding='utf-8').read()
+                  def fix(mt):
+                      global ntags
+                      tag=mt.group(0); mm=src_re.search(tag)
+                      if not mm: return tag
+                      if mm.group(1) not in satin_img: return tag
+                      if 'width="1080"' not in tag: return tag
+                      ntags+=1
+                      return tag.replace('width="1080" height="1440"','width="480" height="640"')
+                  ns=imgre.sub(fix,s)
+                  if ns!=s: open(fp,'w',encoding='utf-8').write(ns)
+          print('tags',ntags)
+          mfiles=set(os.listdir('model'))
+          for m in satin:
+              fn=f"{m['c']}.html" if f"{m['c']}.html" in mfiles else f"{m['c'].lower()}.html"
+              fp=os.path.join('model',fn)
+              s=open(fp,encoding='utf-8').read()
+              s=s.replace('og:image:width" content="1080"','og:image:width" content="480"')
+              s=s.replace('og:image:height" content="1440"','og:image:height" content="640"')
+              s=s.replace('width="1080" height="1440"','width="480" height="640"')
+              open(fp,'w',encoding='utf-8').write(s)
+          s=open('sw.js',encoding='utf-8').read()
+          assert s.count("var V = 'dg-v89';")==1
+          s=s.replace("var V = 'dg-v89';","var V = 'dg-v90';")
+          open('sw.js','w',encoding='utf-8').write(s)
+          os.remove('.github/workflows/satin-revert-v90.yml')
+          print('OK')
+          PY
+      - name: Check JS syntax
+        run: node --check sw.js
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "رجوع قسم الستان (206 موديل: أطقم ستان + أطقم نوم وروبات ستان) لنسخ ما قبل التنظيف (480×640 بالبطاقة الجانبية) + كاش dg-v90"
+          git pull --rebase --autostash origin main || true
+          git push
