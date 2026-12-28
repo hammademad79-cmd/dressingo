@@ -1,6 +1,6 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v87';
+var V = 'dg-v88';
 var CORE = [
   './', './index.html', './all.html', './new.html', './catalog-prices.html',
   './women.html', './men.html', './sets.html', './shorts.html',
@@ -96,7 +96,7 @@ function serve(req, isNav) {
 
 self.addEventListener('fetch', function (e) {
   var req = e.request;
-  if (req.method !== 'GET') return;                       // POST (إشعارات الزوار) بلا تدخل
+  if (req.method !== 'GET') return;                        // POST (ئلارااتالزوار) بلا تدخل
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== location.origin) return;             // واتساب، جوجل ترانسليت، خدمات الـIP: بلا تدخل
