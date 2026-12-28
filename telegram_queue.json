@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-27T20:11:11+02:00",
+  "updated": "2026-12-28T11:40:00+02:00",
   "items": [
     {
       "code": "529",
@@ -125,6 +125,13 @@
       "post_url": "https://t.me/Dressingo_Toptan/54615"
     },
     {
+      "code": "918",
+      "run_at": "2026-12-28T11:00:00+02:00",
+      "file": "telegram/img/918.webp",
+      "caption": "طقم شورت — توب دانتيل وشورت مطبوع.\n#918 — أوف وايت وزهور حمراء، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_ملابس",
+      "status": "pending"
+    },
+    {
       "code": "C940-106",
       "run_at": "2026-12-28T20:00:00+02:00",
       "file": "telegram/img/C940-106.webp",
@@ -143,6 +150,13 @@
       "run_at": "2026-12-29T20:00:00+02:00",
       "file": "telegram/img/C932-017.webp",
       "caption": "جوارب رجالية قطن — ون سايز.\n#C932-017 — أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب_رجالية #جملة_تركية",
+      "status": "pending"
+    },
+    {
+      "code": "1150-1",
+      "run_at": "2026-12-30T11:00:00+02:00",
+      "file": "telegram/img/1150-1.webp",
+      "caption": "#1150-1 — بيجامة شتوي نسائية سلانيك، رمادي، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
       "status": "pending"
     },
     {
@@ -202,6 +216,13 @@
       "status": "pending"
     },
     {
+      "code": "086",
+      "run_at": "2027-01-03T20:00:00+02:00",
+      "file": "telegram/img/086.webp",
+      "caption": "#086 — قميص نوم طويل نسائية ستان، أسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
+      "status": "pending"
+    },
+    {
       "code": "C841-021",
       "run_at": "2027-01-04T11:00:00+02:00",
       "file": "telegram/img/C841-021.webp",
@@ -258,10 +279,24 @@
       "status": "pending"
     },
     {
+      "code": "5660-33",
+      "run_at": "2027-01-08T11:00:00+02:00",
+      "file": "telegram/img/5660-33.webp",
+      "caption": "#5660-33 — بيجامة شتوي نسائية سويت، أحمر، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
+      "status": "pending"
+    },
+    {
       "code": "C840-862",
       "run_at": "2027-01-08T20:00:00+02:00",
       "file": "telegram/img/C840-862.webp",
       "caption": "#C840-862 — قميص نوم وملابس منزلية فسكوز وإيلاستين، أسود، بني، كحلي، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
+      "status": "pending"
+    },
+    {
+      "code": "926",
+      "run_at": "2027-01-09T11:00:00+02:00",
+      "file": "telegram/img/926.webp",
+      "caption": "#926 — بيجامة نسائية ستان، أسود، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
       "status": "pending"
     },
     {
@@ -363,10 +398,24 @@
       "status": "pending"
     },
     {
+      "code": "579",
+      "run_at": "2027-01-16T20:00:00+02:00",
+      "file": "telegram/img/579.webp",
+      "caption": "#579 — بيجامة 3 قطع نسائية ستان، أحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية",
+      "status": "pending"
+    },
+    {
       "code": "12092-A",
       "run_at": "2027-01-17T11:00:00+02:00",
       "file": "telegram/img/12092-A.webp",
       "caption": "#12092-A — طقم شورت وكابري رجالية قطن، رمادي، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات_رجالي #جملة_ملابس",
+      "status": "pending"
+    },
+    {
+      "code": "7520-36",
+      "run_at": "2027-01-17T20:00:00+02:00",
+      "file": "telegram/img/7520-36.webp",
+      "caption": "#7520-36 — بيجامة شتوي نسائية ميلان، وردي، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
       "status": "pending"
     },
     {
@@ -384,10 +433,24 @@
       "status": "pending"
     },
     {
+      "code": "C932-011",
+      "run_at": "2027-01-19T11:00:00+02:00",
+      "file": "telegram/img/C932-011.webp",
+      "caption": "#C932-011 — جوارب رجالية بامبو وبولي أميد، أسود، أبيض، كحلي، رمادي، بيج، بني، فحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب #جملة_تركية",
+      "status": "pending"
+    },
+    {
       "code": "C932-004",
       "run_at": "2027-01-19T20:00:00+02:00",
       "file": "telegram/img/C932-004.webp",
       "caption": "#C932-004 — جوارب رجالية بامبو وبولي أميد، أسود، كحلي، رمادي، بيج، بني، فحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب #جملة_تركية",
+      "status": "pending"
+    },
+    {
+      "code": "1150-4",
+      "run_at": "2027-01-20T11:00:00+02:00",
+      "file": "telegram/img/1150-4.webp",
+      "caption": "#1150-4 — بيجامة شتوي نسائية سلانيك، زيتي، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
       "status": "pending"
     },
     {
@@ -426,6 +489,13 @@
       "status": "pending"
     },
     {
+      "code": "4220-17",
+      "run_at": "2027-01-23T11:00:00+02:00",
+      "file": "telegram/img/4220-17.webp",
+      "caption": "#4220-17 — بيجامة شتوي نسائية قطيفة فرنسية، كحلي، مقاسات 3XL-4XL-5XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
+      "status": "pending"
+    },
+    {
       "code": "C801-502",
       "run_at": "2027-01-23T20:00:00+02:00",
       "file": "telegram/img/C801-502.webp",
@@ -451,6 +521,13 @@
       "run_at": "2027-01-25T11:00:00+02:00",
       "file": "img/p/dr-11129.jpg",
       "caption": "#11129 — قميص نوم نسائية قطن ومودال، أبيض، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
+      "status": "pending"
+    },
+    {
+      "code": "732",
+      "run_at": "2027-01-25T20:00:00+02:00",
+      "file": "telegram/img/732.webp",
+      "caption": "#732 — قميص نوم طويل نسائية ستان، أبيض، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
       "status": "pending"
     },
     {
