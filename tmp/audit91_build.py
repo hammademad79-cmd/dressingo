@@ -19,7 +19,7 @@ def blob_info(blob):
         return 0, None
 
 def history(path):
-    out = sh('git log --format="%H|%ad|%s" --date=short -- "%s"' % path)
+    out = sh('git log --format="%%H|%%ad|%%s" --date=short -- "%s"' % path)
     res = []
     for l in [x for x in out.splitlines() if x.strip()]:
         parts = l.split('|', 2)
