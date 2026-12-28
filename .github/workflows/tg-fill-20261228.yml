@@ -1,0 +1,56 @@
+name: tg-fill-20261228
+on:
+  push:
+    paths:
+      - .github/workflows/tg-fill-20261228.yml
+permissions:
+  contents: write
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pillow
+        run: python3 -m pip install --quiet pillow
+      - name: Fill queue and images
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, io, os
+          from PIL import Image
+          ADDS = [["918", "2026-12-28T11:00:00+02:00", "طقم شورت — توب دانتيل وشورت مطبوع.\n#918 — أوف وايت وزهور حمراء، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_ستان #جملة_ملابس"], ["1150-1", "2026-12-30T11:00:00+02:00", "#1150-1 — بيجامة شتوي نسائية سلانيك، رمادي، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية"], ["086", "2027-01-03T20:00:00+02:00", "#086 — قميص نوم طويل نسائية ستان، أسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية"], ["5660-33", "2027-01-08T11:00:00+02:00", "#5660-33 — بيجامة شتوي نسائية سويت، أحمر، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية"], ["926", "2027-01-09T11:00:00+02:00", "#926 — بيجامة نسائية ستان، أسود، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية"], ["579", "2027-01-16T20:00:00+02:00", "#579 — بيجامة 3 قطع نسائية ستان، أحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_نسائية #جملة_تركية"], ["7520-36", "2027-01-17T20:00:00+02:00", "#7520-36 — بيجامة شتوي نسائية ميلان، وردي، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية"], ["C932-011", "2027-01-19T11:00:00+02:00", "#C932-011 — جوارب رجالية بامبو وبولي أميد، أسود، أبيض، كحلي، رمادي، بيج، بني، فحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب #جملة_تركية"], ["1150-4", "2027-01-20T11:00:00+02:00", "#1150-4 — بيجامة شتوي نسائية سلانيك، زيتي، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية"], ["4220-17", "2027-01-23T11:00:00+02:00", "#4220-17 — بيجامة شتوي نسائية قطيفة فرنسية، كحلي، مقاسات 3XL-4XL-5XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية"], ["732", "2027-01-25T20:00:00+02:00", "#732 — قميص نوم طويل نسائية ستان، أبيض، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية"]]
+          IMGS = {"1150-1": "img/p/w-1150-1-0.webp", "086": "img/p/l-086-0.webp", "5660-33": "img/p/w-5660-33-0.webp", "926": "img/p/s-926-0.webp", "579": "img/p/s-579-0.webp", "7520-36": "img/p/w-7520-36-0.webp", "C932-011": "img/p/s-c932-011-0.webp", "1150-4": "img/p/w-1150-4-0.webp", "4220-17": "img/p/w-4220-17-0.webp", "732": "img/p/l-732-0.webp"}
+          for code, src in IMGS.items():
+              url = 'https://raw.githubusercontent.com/hammademad79-cmd/dressingo/main/' + src
+              data = urllib.request.urlopen(url, timeout=90).read()
+              im = Image.open(io.BytesIO(data)).convert('RGB')
+              assert im.size == (1080, 1440), (code, im.size)
+              out = 'telegram/img/%s.webp' % code
+              im.save(out, 'WEBP', quality=82, method=6)
+              print('img', code, os.path.getsize(out))
+          q = json.load(open('telegram_queue.json', encoding='utf-8'))
+          have = {i.get('code') for i in q['items']}
+          runs = {i['run_at'] for i in q['items']}
+          added = 0
+          for code, run_at, caption in ADDS:
+              if code in have:
+                  print('skip existing', code)
+                  continue
+              assert run_at not in runs, run_at
+              q['items'].append({'code': code, 'run_at': run_at, 'file': 'telegram/img/%s.webp' % code, 'caption': caption, 'status': 'pending'})
+              have.add(code); runs.add(run_at); added += 1
+          q['items'].sort(key=lambda x: x['run_at'])
+          q['updated'] = '2026-12-28T11:40:00+02:00'
+          pend = sum(1 for i in q['items'] if i.get('status') == 'pending')
+          print('added', added, 'total', len(q['items']), 'pending', pend)
+          assert pend == 62, pend
+          open('telegram_queue.json', 'w', encoding='utf-8').write(json.dumps(q, ensure_ascii=False, indent=2) + '\n')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telegram_queue.json telegram/img
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m "تيليجرام: عبّ الطابور — 11 منشور + صور 10 موديلات"; git pull --rebase --autostash origin main || true; git push; fi
