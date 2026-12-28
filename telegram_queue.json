@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-28T11:38:58+02:00",
+  "updated": "2026-12-28T20:11:08+02:00",
   "items": [
     {
       "code": "529",
@@ -140,7 +140,11 @@
       "run_at": "2026-12-28T20:00:00+02:00",
       "file": "telegram/img/C940-106.webp",
       "caption": "طقم شورت وكابري رجالي مودال.\n#C940-106 — كحلي وخمري وأسود، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_شورت_رجالية #جملة_ملابس",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-28T20:11:08+02:00",
+      "message_id": 54617,
+      "post_url": "https://t.me/Dressingo_Toptan/54617"
     },
     {
       "code": "C840-923",
