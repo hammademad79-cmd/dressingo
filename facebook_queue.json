@@ -1,1 +1,218 @@
-{"page":"Dressingo Toptan","page_id":"102001679302800","timezone":"Asia/Jerusalem","updated":"2026-12-29T15:55:00+02:00","note":"خطة منشورات صفحة فيسبوك (3 يومياً: 10:00 · 15:00 · 20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى. كل تشغيل: اقرأ الملفات الأربعة بالترتيب (facebook_queue.json ثم _2 ثم _3 ثم _4)، خُذ أول عنصر pending مستحق (run_at <= الآن) من أول ملف فيه عنصر مستحق، انشره بـFACEBOOK_CREATE_PHOTO_POST على page_id (message=caption، photo=file)، ثم احذفه من ملفه/علّمه sent وسجّله في Dressingo_سجل_فيسبوك_2026-12.xlsx. الصور 1080×1350 (أو 800×800) بملف facebook/queue/.","part":1,"parts_total":4,"items":[{"code":"8945-7","run_at":"2026-12-29T20:00:00+02:00","slot":"20:00","kind":"photo","file":"facebook/queue/8945-7.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#8945-7 — بيجامة شتوي نسائية وافل، أسود، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#بيجامات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan #ملابس_نسائية","status":"pending"},{"code":"4101","run_at":"2026-12-30T10:00:00+02:00","slot":"10:00","kind":"photo","file":"facebook/queue/4101.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#4101 — طقم جارتير (لانجري) نسائية، كريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"4210-2","run_at":"2026-12-30T15:00:00+02:00","slot":"15:00","kind":"photo","file":"facebook/queue/4210-2.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#4210-2 — بيجامة شتوي نسائية قطيفة فرنسية، خمري، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#بيجامات_شتوي #بيجامات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"021","run_at":"2026-12-30T20:00:00+02:00","slot":"20:00","kind":"photo","file":"facebook/queue/021.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#021 — بيجامة نسائية، فيروزي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"940","run_at":"2026-12-31T10:00:00+02:00","slot":"10:00","kind":"photo","file":"facebook/queue/940.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#940 — توب بأربطة + شورت مطبوع زهور زرقاء، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"C901-001","run_at":"2026-12-31T15:00:00+02:00","slot":"15:00","kind":"photo","file":"facebook/queue/C901-001.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C901-001 — تيشيرت داخلي رجالي مودال، أبيض وكحلي وأسود، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#تيشيرت_داخلي_رجالي #ملابس_رجالية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"354","run_at":"2026-12-31T20:00:00+02:00","slot":"20:00","kind":"photo","file":"facebook/queue/354.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#354 — طقم جارتير أحمر دانتيل + جوارب طويلة، أحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"2078","run_at":"2027-01-01T10:00:00+02:00","slot":"10:00","kind":"photo","file":"facebook/queue/2078.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#2078 — روب + قميص نوم طويل أحمر بدانتيل، أحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"C832-021","run_at":"2027-01-01T15:00:00+02:00","slot":"15:00","kind":"photo","file":"facebook/queue/C832-021.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C832-021 — جوارب نسائية قطن، أسود وأبيض ورمادي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#جوارب #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"901","run_at":"2027-01-01T20:00:00+02:00","slot":"20:00","kind":"photo","file":"facebook/queue/901.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#901 — قميص نوم قصير ساتان أوف وايت بطبعة زهور بنفسجي، أوف وايت وبنفسجي، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"532","run_at":"2027-01-02T10:00:00+02:00","slot":"10:00","kind":"photo","file":"facebook/queue/532.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#532 — بيجامة قميص + بنطال ساتان برتقالي/كريمي، برتقالي وكريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"C932-003","run_at":"2027-01-02T15:00:00+02:00","slot":"15:00","kind":"photo","file":"facebook/queue/C932-003.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C932-003 — جوارب رجالية بامبو، أسود وأبيض وكحلي ورمادي وبيج وبني وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#جوارب_رجالية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"942","run_at":"2027-01-02T20:00:00+02:00","slot":"20:00","kind":"photo","file":"facebook/queue/942.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#942 — توب + شورت مطبوع زهور صفراء، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"529","run_at":"2027-01-03T10:00:00+02:00","slot":"10:00","kind":"photo","file":"facebook/queue/529.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#529 — بيجامة ساتان أبيض بشرائط دانتيل (فيروزي/أصفر/زهري)، أبيض، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"2053-A","run_at":"2027-01-03T15:00:00+02:00","slot":"15:00","kind":"photo","file":"facebook/queue/2053-A.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#2053-A — فانيلة / تيشيرت داخلي نسائي قطن، أسود وأبيض، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#تيشيرت_داخلي #فانيلات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan #ملابس_نسائية","status":"pending"},{"code":"918","run_at":"2027-01-03T20:00:00+02:00","slot":"20:00","kind":"photo","file":"facebook/queue/918.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#918 — توب دانتيل + شورت مطبوع زهور حمراء، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"574","run_at":"2027-01-04T10:00:00+02:00","slot":"10:00","kind":"photo","file":"facebook/queue/574.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#574 — قميص نوم قصير ساتان (أسود أو أزرق فاتح) بدانتيل، أسود وأزرق، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"NY2027","run_at":"2027-01-04T15:00:00+02:00","slot":"15:00","kind":"photo","file":"facebook/queue/ny2027.jpg","caption":"كل عام وأنتم بخير\nسنة جديدة مليئة بالنجاح والبركة.\n\nDressingo Toptan: شبكة مصانع تركية بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\nأكثر من 1,000 موديل: بيجامات وملابس بيت، لانجري وستان، أطقم وفساتين، داخلي نسائي ورجالي، وجوارب.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#رأس_السنة #جملة_ملابس #Dressingo","status":"pending"},{"code":"929","run_at":"2027-01-04T20:00:00+02:00","slot":"20:00","kind":"photo","file":"facebook/queue/929.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#929 — روب + قميص نوم قصير مطبوع زهور برتقالية، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"346","run_at":"2027-01-05T10:00:00+02:00","slot":"10:00","kind":"photo","file":"facebook/queue/346.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#346 — قميص نوم قصير ساتان أسود، أسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"C832-026","run_at":"2027-01-05T15:00:00+02:00","slot":"15:00","kind":"photo","file":"facebook/queue/C832-026.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C832-026 — جوارب نسائية قطن وبولي أميد، أسود، أبيض، رمادي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#جوارب #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"340","run_at":"2027-01-05T20:00:00+02:00","slot":"20:00","kind":"photo","file":"facebook/queue/340.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#340 — قميص نوم قصير ساتان وردي بنقاط سوداء + دانتيل أسود، زهري وأسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"205","run_at":"2027-01-06T10:00:00+02:00","slot":"10:00","kind":"photo","file":"facebook/queue/205.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#205 — قميص نوم قصير مطبوع بنقاط + دانتيل أسود، أحمر وأسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan","status":"pending"},{"code":"1740-2","run_at":"2027-01-06T15:00:00+02:00","slot":"15:00","kind":"photo","file":"facebook/queue/1740-2.jpg","caption":"شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#1740-2 — بيجامة شتوي نسائية قطيفة فرنسية، أزرق، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#بيجامات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan #ملابس_نسائية","status":"pending"}]}
+{
+ "page": "Dressingo Toptan",
+ "page_id": "102001679302800",
+ "timezone": "Asia/Jerusalem",
+ "updated": "2026-12-29T20:05:00+02:00",
+ "note": "خطة منشورات صفحة فيسبوك (3 يومياً: 10:00 · 15:00 · 20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى. كل تشغيل: اقرأ الملفات الأربعة بالترتيب (facebook_queue.json ثم _2 ثم _3 ثم _4)، خُذ أول عنصر pending مستحق (run_at <= الآن) من أول ملف فيه عنصر مستحق، انشره بـFACEBOOK_CREATE_PHOTO_POST على page_id (message=caption، photo=file)، ثم احذفه من ملفه/علّمه sent وسجّله في Dressingo_سجل_فيسبوك_2026-12.xlsx. الصور 1080×1350 (أو 800×800) بملف facebook/queue/.",
+ "part": 1,
+ "parts_total": 4,
+ "items": [
+  {
+   "code": "4101",
+   "run_at": "2026-12-30T10:00:00+02:00",
+   "slot": "10:00",
+   "kind": "photo",
+   "file": "facebook/queue/4101.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#4101 — طقم جارتير (لانجري) نسائية، كريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "4210-2",
+   "run_at": "2026-12-30T15:00:00+02:00",
+   "slot": "15:00",
+   "kind": "photo",
+   "file": "facebook/queue/4210-2.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#4210-2 — بيجامة شتوي نسائية قطيفة فرنسية، خمري، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#بيجامات_شتوي #بيجامات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "021",
+   "run_at": "2026-12-30T20:00:00+02:00",
+   "slot": "20:00",
+   "kind": "photo",
+   "file": "facebook/queue/021.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#021 — بيجامة نسائية، فيروزي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "940",
+   "run_at": "2026-12-31T10:00:00+02:00",
+   "slot": "10:00",
+   "kind": "photo",
+   "file": "facebook/queue/940.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#940 — توب بأربطة + شورت مطبوع زهور زرقاء، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "C901-001",
+   "run_at": "2026-12-31T15:00:00+02:00",
+   "slot": "15:00",
+   "kind": "photo",
+   "file": "facebook/queue/C901-001.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C901-001 — تيشيرت داخلي رجالي مودال، أبيض وكحلي وأسود، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#تيشيرت_داخلي_رجالي #ملابس_رجالية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "354",
+   "run_at": "2026-12-31T20:00:00+02:00",
+   "slot": "20:00",
+   "kind": "photo",
+   "file": "facebook/queue/354.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#354 — طقم جارتير أحمر دانتيل + جوارب طويلة، أحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "2078",
+   "run_at": "2027-01-01T10:00:00+02:00",
+   "slot": "10:00",
+   "kind": "photo",
+   "file": "facebook/queue/2078.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#2078 — روب + قميص نوم طويل أحمر بدانتيل، أحمر، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "C832-021",
+   "run_at": "2027-01-01T15:00:00+02:00",
+   "slot": "15:00",
+   "kind": "photo",
+   "file": "facebook/queue/C832-021.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C832-021 — جوارب نسائية قطن، أسود وأبيض ورمادي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#جوارب #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "901",
+   "run_at": "2027-01-01T20:00:00+02:00",
+   "slot": "20:00",
+   "kind": "photo",
+   "file": "facebook/queue/901.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#901 — قميص نوم قصير ساتان أوف وايت بطبعة زهور بنفسجي، أوف وايت وبنفسجي، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "532",
+   "run_at": "2027-01-02T10:00:00+02:00",
+   "slot": "10:00",
+   "kind": "photo",
+   "file": "facebook/queue/532.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#532 — بيجامة قميص + بنطال ساتان برتقالي/كريمي، برتقالي وكريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "C932-003",
+   "run_at": "2027-01-02T15:00:00+02:00",
+   "slot": "15:00",
+   "kind": "photo",
+   "file": "facebook/queue/C932-003.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C932-003 — جوارب رجالية بامبو، أسود وأبيض وكحلي ورمادي وبيج وبني وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#جوارب_رجالية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "942",
+   "run_at": "2027-01-02T20:00:00+02:00",
+   "slot": "20:00",
+   "kind": "photo",
+   "file": "facebook/queue/942.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#942 — توب + شورت مطبوع زهور صفراء، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "529",
+   "run_at": "2027-01-03T10:00:00+02:00",
+   "slot": "10:00",
+   "kind": "photo",
+   "file": "facebook/queue/529.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#529 — بيجامة ساتان أبيض بشرائط دانتيل (فيروزي/أصفر/زهري)، أبيض، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#أطقم_نسائية #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "2053-A",
+   "run_at": "2027-01-03T15:00:00+02:00",
+   "slot": "15:00",
+   "kind": "photo",
+   "file": "facebook/queue/2053-A.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#2053-A — فانيلة / تيشيرت داخلي نسائي قطن، أسود وأبيض، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#تيشيرت_داخلي #فانيلات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan #ملابس_نسائية",
+   "status": "pending"
+  },
+  {
+   "code": "918",
+   "run_at": "2027-01-03T20:00:00+02:00",
+   "slot": "20:00",
+   "kind": "photo",
+   "file": "facebook/queue/918.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#918 — توب دانتيل + شورت مطبوع زهور حمراء، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "574",
+   "run_at": "2027-01-04T10:00:00+02:00",
+   "slot": "10:00",
+   "kind": "photo",
+   "file": "facebook/queue/574.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#574 — قميص نوم قصير ساتان (أسود أو أزرق فاتح) بدانتيل، أسود وأزرق، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "NY2027",
+   "run_at": "2027-01-04T15:00:00+02:00",
+   "slot": "15:00",
+   "kind": "photo",
+   "file": "facebook/queue/ny2027.jpg",
+   "caption": "كل عام وأنتم بخير\nسنة جديدة مليئة بالنجاح والبركة.\n\nDressingo Toptan: شبكة مصانع تركية بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\nأكثر من 1,000 موديل: بيجامات وملابس بيت، لانجري وستان، أطقم وفساتين، داخلي نسائي ورجالي، وجوارب.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#رأس_السنة #جملة_ملابس #Dressingo",
+   "status": "pending"
+  },
+  {
+   "code": "929",
+   "run_at": "2027-01-04T20:00:00+02:00",
+   "slot": "20:00",
+   "kind": "photo",
+   "file": "facebook/queue/929.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#929 — روب + قميص نوم قصير مطبوع زهور برتقالية، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "346",
+   "run_at": "2027-01-05T10:00:00+02:00",
+   "slot": "10:00",
+   "kind": "photo",
+   "file": "facebook/queue/346.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#346 — قميص نوم قصير ساتان أسود، أسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "C832-026",
+   "run_at": "2027-01-05T15:00:00+02:00",
+   "slot": "15:00",
+   "kind": "photo",
+   "file": "facebook/queue/C832-026.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#C832-026 — جوارب نسائية قطن وبولي أميد، أسود، أبيض، رمادي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#جوارب #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "340",
+   "run_at": "2027-01-05T20:00:00+02:00",
+   "slot": "20:00",
+   "kind": "photo",
+   "file": "facebook/queue/340.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#340 — قميص نوم قصير ساتان وردي بنقاط سوداء + دانتيل أسود، زهري وأسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "205",
+   "run_at": "2027-01-06T10:00:00+02:00",
+   "slot": "10:00",
+   "kind": "photo",
+   "file": "facebook/queue/205.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#205 — قميص نوم قصير مطبوع بنقاط + دانتيل أسود، أحمر وأسود، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#قمصان_نوم #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
+   "status": "pending"
+  },
+  {
+   "code": "1740-2",
+   "run_at": "2027-01-06T15:00:00+02:00",
+   "slot": "15:00",
+   "kind": "photo",
+   "file": "facebook/queue/1740-2.jpg",
+   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#1740-2 — بيجامة شتوي نسائية قطيفة فرنسية، أزرق، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#بيجامات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan #ملابس_نسائية",
+   "status": "pending"
+  }
+ ]
+}
