@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-28T20:11:08+02:00",
+  "updated": "2026-12-29T12:36:55+02:00",
   "items": [
     {
       "code": "529",
@@ -151,7 +151,11 @@
       "run_at": "2026-12-29T11:00:00+02:00",
       "file": "telegram/img/C840-923.webp",
       "caption": "بيجامة منزلية نسائية قطن — توب وبنطال.\n#C840-923 — بودرة ورمادي، مقاسات M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-29T12:36:55+02:00",
+      "message_id": 54618,
+      "post_url": "https://t.me/Dressingo_Toptan/54618"
     },
     {
       "code": "C932-017",
