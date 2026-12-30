@@ -96,22 +96,22 @@ details.svc-x[open] .svc-arr{transform:rotate(180deg)}
 
   var DRIVE = 'https://drive.google.com/file/d/';
   var FULL_CAT = '16oxm4HDiIEJ3PBWC22Dq0vjMv5Ri-hDx';
-  var FULL_PRICES = '1WTXizkPBtqXpX5_yVQqjWW-IIvontwSd';
+  var FULL_PRICES = '1jgTvgl59J50rF9i6Msns8WSRINMY0FvF';
   var CATS = [
     {n:'بيجامات نسائي', c:'139', pdf:'1hl5Zd4l4pb8pFtuXlEhT8dEFrS09J-we', xls:'1njxyS6qnIM0JMrpIf7nHZtnb-tY_8m7K'},
     {n:'بيجامات رجالي', c:'58', pdf:'1gG7gd_aMbE1Ma1XzJkL0C2sz0hcJkwlg', xls:'1nao3uG5MqqQdgajQeIXwcMX7RO8WBdJR'},
     {n:'أطقم نوم وروبات ستان', c:'61', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
     {n:'أطقم ستان', c:'145', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
     {n:'لانجري', c:'54', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO', sp:1, sx:1},
-    {n:'جوارب', c:'48', pdf:'1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN', xls:'1rgcqfCy0rgU0c4gSWnnfldMCBp0t69h5', sp:1},
+    {n:'جوارب', c:'48', pdf:'1hnINLQsyvi5B-RM_4niZp3ofLXnUW0dW', xls:'1rgcqfCy0rgU0c4gSWnnfldMCBp0t69h5'},
     {n:'داخلي نسائي', c:'220', pdf:'1Na9h0JeyymGgwWaOgLBA1MOossbEysk3', xls:'1MIJLctElNULgrAxSSFg_OeRebnXUfQhl'},
     {n:'داخلي رجالي', c:'113', pdf:'1bRNeX2mUxscWa0aM1YoBc78ujlLq2bzO', xls:'1EGK38rVx1xJFfAjiEjQFRB59Vcdm0_kb'},
     {n:'أطفال حراري', c:'2', pdf:'1fTgAnoAAs6rCum2Qj51XoJkaoQLhlobr', xls:'1nMdl3i10kWr-DDsqjIB5-8qH--CAALQX'}
   ];
   function opts(kind) {
     var MERGED = {
-      pdf: { '1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN': { n: 'اللانجري والستان والجوارب', c: '339' } },
-      xls: { '1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO': { n: 'اللانجري والستان', c: '308' } }
+      pdf: { '1UXbk7cbWekNai4AbEWYOvOUS6fc5mfeN': { n: 'اللانجري والستان', c: '260' } },
+      xls: { '1AZng6As90CWGefTwg8nhVpB8W0Vz_MTO': { n: 'اللانجري والستان', c: '260' } }
     };
     var seen = {};
     var rows = [];
