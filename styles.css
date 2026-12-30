@@ -3104,3 +3104,15 @@ main .prose p,main .prose li,main article.legal p,main article.legal li{font-siz
  .cg-head{background:#f4efe4!important;color:#000!important}
  .cg-head *{color:#000!important}
 }
+
+
+/* ---------- v55 (30 Dec 2026): home «الأكثر طلباً» ---------- */
+#popular{padding-top:34px}
+#popular>h2{margin-bottom:0}
+#popular>h2::after{display:none}
+#popular .pop-all{display:flex;width:fit-content;margin-inline-start:auto;margin-top:0;align-items:center;gap:4px;min-height:32px;padding:0 4px;font-size:14px;font-weight:800;color:var(--gd-ink);text-decoration:none;white-space:nowrap;line-height:1.2}
+#popular .pop-all:hover{text-decoration:underline}
+#popular .pop-all .nh-ic{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#popular .pop-sub{text-align:center;margin:0 auto;max-width:440px;font-size:14.5px;line-height:1.7;color:#675f52}
+#popular .pop-sub::before{content:"";display:block;width:42px;height:2.5px;border-radius:999px;background:linear-gradient(90deg,transparent,#c89f54,transparent);margin:8px auto 9px}
+#popular .grid{margin-top:22px}
