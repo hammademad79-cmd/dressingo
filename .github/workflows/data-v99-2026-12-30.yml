@@ -1,0 +1,94 @@
+name: data v99 (temp one-shot)
+on:
+  push:
+    paths:
+      - '.github/workflows/data-v99-2026-12-30.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply data edits and bump cache to dg-v99
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          WF = '.github/workflows/data-v99-2026-12-30.yml'
+          if not os.path.exists(WF):
+              print('already applied'); sys.exit(0)
+
+          # 1) data/catalog.json
+          p = 'data/catalog.json'
+          s = open(p, encoding='utf-8').read()
+          old500 = '{"id":"u-c801-500","c":"C801-500","cat":"women_underwear","g":"\u062c\u064a\u0628\u0648\u0646 \u0648\u062a\u0646\u0648\u0631\u0629 \u062f\u0627\u062e\u0644\u064a\u0629","img":["img/p/u-c801-500-0.webp"],"w":480,"h":640,"sizes":"S-M","fabric":"\u0645\u0648\u062f\u0627\u0644 45% \u00b7 \u0642\u0637\u0646 45% \u00b7 \u0625\u064a\u0644\u0627\u0633\u062a\u064a\u0646 10%","colors":"\u0623\u0633\u0648\u062f\u060c \u0623\u0628\u064a\u0636","p":5.71,"u":"\u0644\u0644\u0642\u0637\u0639\u0629","n":2}'
+          new500 = old500.replace('"sizes":"S-M"', '"sizes":"S-M-L-XL-2XL-3XL"').replace('"colors":"\u0623\u0633\u0648\u062f\u060c \u0623\u0628\u064a\u0636"', '"colors":"\u0623\u0633\u0648\u062f\u060c \u0623\u0628\u064a\u0636\u060c \u0639\u0627\u062c\u064a"')
+          old501 = '{"id":"u-c801-501","c":"C801-501","cat":"women_underwear","g":"\u062c\u064a\u0628\u0648\u0646 \u0648\u062a\u0646\u0648\u0631\u0629 \u062f\u0627\u062e\u0644\u064a\u0629","img":["img/p/u-c801-501-0.webp"],"w":1080,"h":1440,"sizes":"S-M","fabric":"\u0645\u0648\u062f\u0627\u0644 45% \u00b7 \u0642\u0637\u0646 45% \u00b7 \u0625\u064a\u0644\u0627\u0633\u062a\u064a\u0646 10%","colors":"\u0623\u0633\u0648\u062f","p":7.01,"u":"\u0644\u0644\u0642\u0637\u0639\u0629","n":2}'
+          new501 = old501.replace('"sizes":"S-M"', '"sizes":"S-M-L-XL-2XL-3XL"').replace('"colors":"\u0623\u0633\u0648\u062f"', '"colors":"\u0623\u0633\u0648\u062f\u060c \u0639\u0627\u062c\u064a"')
+          old2335 = '"n":4,"colors":"\u0623\u0632\u0631\u0642\u060c \u0639\u0627\u062c\u064a"'
+          new2335 = '"n":4,"colors":"\u0639\u0627\u062c\u064a"'
+          for o, n in [(old500, new500), (old501, new501), (old2335, new2335)]:
+              assert s.count(o) == 1, ('catalog match count', s.count(o), o[:50])
+              s = s.replace(o, n)
+          d = json.loads(s)
+          by = {m['c']: m for m in d['models']}
+          assert by['C801-500']['sizes'] == 'S-M-L-XL-2XL-3XL' and by['C801-500']['colors'] == '\u0623\u0633\u0648\u062f\u060c \u0623\u0628\u064a\u0636\u060c \u0639\u0627\u062c\u064a'
+          assert by['C801-501']['sizes'] == 'S-M-L-XL-2XL-3XL' and by['C801-501']['colors'] == '\u0623\u0633\u0648\u062f\u060c \u0639\u0627\u062c\u064a'
+          assert by['2335']['colors'] == '\u0639\u0627\u062c\u064a'
+          open(p, 'w', encoding='utf-8').write(s)
+          print('catalog.json ok')
+
+          def edit(path, pairs):
+              t = open(path, encoding='utf-8').read()
+              for a, b, n in pairs:
+                  c = t.count(a)
+                  assert c == n, (path, c, n, a[:60])
+                  t = t.replace(a, b)
+              open(path, 'w', encoding='utf-8').write(t)
+              print(path, 'ok')
+
+          # 2) model/c801-501.html
+          edit('model/c801-501.html', [
+              ('\u0627\u0644\u0645\u0642\u0627\u0633\u0627\u062a: S-M.', '\u0627\u0644\u0645\u0642\u0627\u0633\u0627\u062a: S-M-L-XL-2XL-3XL.', 4),
+              ('\u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0623\u0633\u0648\u062f.', '\u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0623\u0633\u0648\u062f\u060c \u0639\u0627\u062c\u064a.', 2),
+              ('<span class="notranslate" translate="no">S-M</span>', '<span class="notranslate" translate="no">S-M-L-XL-2XL-3XL</span>', 1),
+              ('<dt>\u0627\u0644\u0623\u0644\u0648\u0627\u0646</dt> <dd>\u0623\u0633\u0648\u062f</dd>', '<dt>\u0627\u0644\u0623\u0644\u0648\u0627\u0646</dt> <dd>\u0623\u0633\u0648\u062f\u060c \u0639\u0627\u062c\u064a</dd>', 1),
+          ])
+
+          # 3) model/c801-500.html
+          edit('model/c801-500.html', [
+              ('\u0627\u0644\u0645\u0642\u0627\u0633\u0627\u062a: S-M.', '\u0627\u0644\u0645\u0642\u0627\u0633\u0627\u062a: S-M-L-XL-2XL-3XL.', 4),
+              ('\u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0623\u0633\u0648\u062f\u060c \u0623\u0628\u064a\u0636.', '\u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0623\u0633\u0648\u062f\u060c \u0623\u0628\u064a\u0636\u060c \u0639\u0627\u062c\u064a.', 2),
+              ('<span class="notranslate" translate="no">S-M</span>', '<span class="notranslate" translate="no">S-M-L-XL-2XL-3XL</span>', 1),
+              ('<dt>\u0627\u0644\u0623\u0644\u0648\u0627\u0646</dt> <dd>\u0623\u0633\u0648\u062f\u060c \u0623\u0628\u064a\u0636</dd>', '<dt>\u0627\u0644\u0623\u0644\u0648\u0627\u0646</dt> <dd>\u0623\u0633\u0648\u062f\u060c \u0623\u0628\u064a\u0636\u060c \u0639\u0627\u062c\u064a</dd>', 1),
+          ])
+
+          # 4) model/2335.html
+          edit('model/2335.html', [
+              ('\u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0623\u0632\u0631\u0642\u060c \u0639\u0627\u062c\u064a.', '\u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0639\u0627\u062c\u064a.', 2),
+              ('<dt>\u0627\u0644\u0623\u0644\u0648\u0627\u0646</dt> <dd>\u0623\u0632\u0631\u0642\u060c \u0639\u0627\u062c\u064a</dd>', '<dt>\u0627\u0644\u0623\u0644\u0648\u0627\u0646</dt> <dd>\u0639\u0627\u062c\u064a</dd>', 1),
+          ])
+
+          # 5) sw.js -> dg-v99
+          t = open('sw.js', encoding='utf-8').read()
+          assert t.count("var V = 'dg-v98';") == 1
+          t = t.replace("var V = 'dg-v98';", "var V = 'dg-v99';")
+          open('sw.js', 'w', encoding='utf-8').write(t)
+          print('sw.js dg-v99 ok')
+
+          os.remove(WF)
+          print('deleted temp workflow')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Data edits (dg-v99): C801-500/501 colors+sizes, 2335 color ivory"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
