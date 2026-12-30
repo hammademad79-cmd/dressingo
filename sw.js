@@ -1,11 +1,11 @@
 /* Dressingo — service worker (PWA): يخزّن هيكل الموقع وقت التثبيت — الصفحات، CSS، JS، الكتالوج، الخط —
    عشان الكتالوج يفتح بلا نت. الصور ما بتنخزن إلا لما الزائر يفتح صفحتها (on demand) وبحد أقصى 450 صورة. */
-var V = 'dg-v94';
+var V = 'dg-v95';
 var CORE = [
   './', './index.html', './all.html', './new.html', './catalog-prices.html',
   './women.html', './men.html', './sets.html', './shorts.html',
   './lingerie.html', './women_underwear.html', './men_underwear.html', './socks.html',
-  './model.html', './quote.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
+  './sizes.html', './faq.html', './model.html', './quote.html', './cart.html', './shipping.html', './about.html', './privacy.html', './terms.html', './returns.html',
   './blog/', './blog/index.html', './blog/blog.css?v=3', './blog/blog.js?v=1',
   './blog/dressingo-complete-guide.html', './blog/avoid-wholesale-scams-turkey.html',
   './blog/profit-margin-pricing-turkish-clothes.html', './blog/start-clothing-shop-small-budget.html',
