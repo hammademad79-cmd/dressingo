@@ -1,0 +1,79 @@
+name: Fix 354 + 765 images and dims (dg-v98)
+on:
+  push:
+    paths:
+      - '.github/workflows/l354-765-v98.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply fix
+        run: |
+          python3 - <<'PY'
+          import subprocess, pathlib, hashlib
+
+          # 1) restore the verified 3522a4b Dressingo cards (480x640) for 354 and 765
+          for f, md5 in [('img/p/l-354-0.webp', '6978bc59b8061706b7fa9a51e791c22c'),
+                         ('img/p/l-765-0.webp', '484d7fc25da42b1b18a15048119dcb6b')]:
+              data = subprocess.check_output(['git', 'show', '3522a4b:' + f])
+              assert hashlib.md5(data).hexdigest() == md5, (f, hashlib.md5(data).hexdigest())
+              pathlib.Path(f).write_bytes(data)
+
+          # 2) catalog.json dims
+          s = open('data/catalog.json', encoding='utf-8').read()
+          for mid in ('l-354', 'l-765'):
+              i = s.find('"id":"%s"' % mid)
+              assert i >= 0, mid
+              j = s.find('"w":1080,"h":1440', i)
+              assert 0 <= j - i < 200, (mid, j - i)
+              s = s[:j] + '"w":480,"h":640' + s[j + len('"w":1080,"h":1440'):]
+          open('data/catalog.json', 'w', encoding='utf-8').write(s)
+
+          # 3) model pages: og dims + main image dims
+          for code in ('354', '765'):
+              p = 'model/%s.html' % code
+              h = open(p, encoding='utf-8').read()
+              assert '<meta property="og:image:width" content="1080">' in h
+              h = h.replace('<meta property="og:image:width" content="1080">', '<meta property="og:image:width" content="480">', 1)
+              h = h.replace('<meta property="og:image:height" content="1440">', '<meta property="og:image:height" content="640">', 1)
+              needle = '<img src="img/p/l-%s-0.webp"' % code
+              i = h.find(needle)
+              assert i >= 0
+              j = h.find('>', i)
+              seg = h[i:j]
+              assert 'width="1080" height="1440"' in seg
+              h = h[:i] + seg.replace('width="1080" height="1440"', 'width="480" height="640"') + h[j:]
+              open(p, 'w', encoding='utf-8').write(h)
+
+          # 4) cache bump
+          sw = open('sw.js', encoding='utf-8').read()
+          assert "var V = 'dg-v97';" in sw
+          sw = sw.replace("var V = 'dg-v97';", "var V = 'dg-v98';", 1)
+          open('sw.js', 'w', encoding='utf-8').write(sw)
+
+          import json
+          d = json.loads(open('data/catalog.json', encoding='utf-8').read())
+          got = {m['c']: (m['w'], m['h']) for m in d['models'] if m['c'] in ('354', '765')}
+          assert got == {'354': (480, 640), '765': (480, 640)}, got
+          print('APPLIED OK', got)
+          PY
+          rm .github/workflows/l354-765-v98.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "354 + 765: صور البطاقات الصح من 3522a4b (480×640) + أبعاد catalog وصفحات الموديل + كاش dg-v98"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
