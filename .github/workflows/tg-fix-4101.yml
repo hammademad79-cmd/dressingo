@@ -10,19 +10,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fix 4101 image and self-remove
+        with:
+          fetch-depth: 0
+      - name: Restore 4101 image from history and self-remove
         run: |
           python3 - <<'PY'
-          import json, shutil, os
-          src = 'instagram/_tools/src/4101.webp'
+          import json, os, subprocess
           dst = 'telegram/img/4101.webp'
           os.makedirs('telegram/img', exist_ok=True)
-          shutil.copyfile(src, dst)
+          data = subprocess.check_output(['git', 'show', '3522a4b:img/p/l-4101-0.webp'])
+          open(dst, 'wb').write(data)
+          print('restored bytes:', len(data))
           q = json.load(open('telegram_queue.json', encoding='utf-8'))
           for it in q['items']:
               if str(it.get('code')) == '4101':
                   it['file'] = dst
-          q['updated'] = '2026-12-30T11:20:00+02:00'
+          q['updated'] = '2026-12-30T11:25:00+02:00'
           json.dump(q, open('telegram_queue.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
           os.remove('.github/workflows/tg-fix-4101.yml')
           PY
