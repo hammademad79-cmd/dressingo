@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-30T11:25:00+02:00",
+  "updated": "2026-12-30T11:16:12+02:00",
   "note": "طابور قناة تيليجرام (11:00 و20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى من 29/12 20:00. كل تشغيل: خُذ أول عنصر pending مستحق (run_at <= الآن)، انشر الصورة file مع caption، وعلّمه sent مع message_id وpost_url وسجّله في Dressingo_Telegram_سجل_النشر_2026-12.xlsx.",
   "items": [
     {
@@ -164,7 +164,11 @@
       "run_at": "2026-12-30T11:00:00+02:00",
       "file": "telegram/img/4101.webp",
       "caption": "#4101 — طقم جارتير (لانجري) نسائية، كريمي، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-30T11:16:12+02:00",
+      "message_id": 54620,
+      "post_url": "https://t.me/Dressingo_Toptan/54620"
     },
     {
       "code": "C940-106",
