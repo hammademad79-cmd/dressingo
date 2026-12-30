@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-30T00:31:38+02:00",
+  "updated": "2026-12-30T08:18:21+02:00",
   "note": "طابور قناة تيليجرام (11:00 و20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى من 29/12 20:00. كل تشغيل: خُذ أول عنصر pending مستحق (run_at <= الآن)، انشر الصورة file مع caption، وعلّمه sent مع message_id وpost_url وسجّله في Dressingo_Telegram_سجل_النشر_2026-12.xlsx.",
   "items": [
     {
@@ -152,8 +152,12 @@
       "run_at": "2026-12-29T20:00:00+02:00",
       "file": "img/p/w-8945-7-0.webp",
       "caption": "#8945-7 — بيجامة شتوي نسائية وافل، أسود، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#بيجامات #جملة_تركية",
-      "status": "missed",
-      "missed_at": "2026-12-30T00:31:38+02:00"
+      "status": "sent",
+      "missed_at": "2026-12-30T00:31:38+02:00",
+      "attempts": 1,
+      "sent_at": "2026-12-30T08:18:21+02:00",
+      "message_id": 54619,
+      "post_url": "https://t.me/Dressingo_Toptan/54619"
     },
     {
       "code": "4101",
