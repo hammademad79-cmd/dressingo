@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-30T11:16:12+02:00",
+  "updated": "2026-12-30T20:32:42+02:00",
   "note": "طابور قناة تيليجرام (11:00 و20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى من 29/12 20:00. كل تشغيل: خُذ أول عنصر pending مستحق (run_at <= الآن)، انشر الصورة file مع caption، وعلّمه sent مع message_id وpost_url وسجّله في Dressingo_Telegram_سجل_النشر_2026-12.xlsx.",
   "items": [
     {
@@ -175,8 +175,12 @@
       "run_at": "2026-12-30T20:00:00+02:00",
       "file": "img/p/m-c940-106-3.webp",
       "caption": "طقم شورت وكابري رجالي مودال.\n#C940-106 — كحلي وخمري وأسود، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_شورت_رجالية #جملة_ملابس",
-      "status": "pending",
-      "note": "original queue image (telegram/img batch) had logo-removal smudge; replaced with clean site card img/p/m-c940-106-3.webp (same photo + Dressingo sidebar/code/sizes) - eye check 30/12 20:10"
+      "status": "sent",
+      "note": "original queue image (telegram/img batch) had logo-removal smudge; replaced with clean site card img/p/m-c940-106-3.webp (same photo + Dressingo sidebar/code/sizes) - eye check 30/12 20:10",
+      "attempts": 1,
+      "sent_at": "2026-12-30T20:32:42+02:00",
+      "message_id": 54621,
+      "post_url": "https://t.me/Dressingo_Toptan/54621"
     },
     {
       "code": "021",
