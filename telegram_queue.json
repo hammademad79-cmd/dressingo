@@ -173,9 +173,10 @@
     {
       "code": "C940-106",
       "run_at": "2026-12-30T20:00:00+02:00",
-      "file": "telegram/img/C940-106.webp",
+      "file": "img/p/m-c940-106-3.webp",
       "caption": "طقم شورت وكابري رجالي مودال.\n#C940-106 — كحلي وخمري وأسود، مقاسات S-M-L-XL-XXL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#أطقم_شورت_رجالية #جملة_ملابس",
-      "status": "pending"
+      "status": "pending",
+      "note": "original queue image (telegram/img batch) had logo-removal smudge; replaced with clean site card img/p/m-c940-106-3.webp (same photo + Dressingo sidebar/code/sizes) - eye check 30/12 20:10"
     },
     {
       "code": "021",
