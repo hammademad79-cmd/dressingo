@@ -1,0 +1,179 @@
+name: Home popular section v96
+on:
+  push:
+    paths:
+      - '.github/workflows/pop-v96-2026-12-30.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Add popular section + CSS + dg-v96
+        run: |
+          python3 - <<'PY'
+          # -*- coding: utf-8 -*-
+          import json, re, html, io, os
+
+          def load(p): return io.open(p, encoding='utf-8').read()
+          def save(p, s): io.open(p, 'w', encoding='utf-8').write(s)
+
+          d = json.load(io.open('data/catalog.json', encoding='utf-8'))
+          cats = {c['key']: c for c in d['cats']}
+          ms = {m['c']: m for m in d['models']}
+
+          js = load('script.js')
+          seg = js.split('var FITP={', 1)[1].split('};', 1)[0]
+          fitp = set(re.findall(r'"(img/p/[^"]+)":\[', seg))
+
+          def esc(s):
+              return html.escape(str(s if s is not None else ''), quote=True).replace('&#x27;', "'")
+
+          def serN(m):
+              if not m.get('sizes'): return 0
+              return len([x for x in re.split(r'[-–/,\s]+', str(m['sizes'])) if x])
+
+          def serTxt(m):
+              if m['cat'] == 'socks': return 'دزينة (12 زوج)'
+              n = serN(m)
+              if not n: return ''
+              return 'قطعة واحدة' if n == 1 else 'قطعتين' if n == 2 else f'{n} قطع'
+
+          def serLine(m):
+              t = serTxt(m)
+              return f'<li><span>السيري</span> <b>{t}</b></li>' if t else ''
+
+          def fmtP(v):
+              return f"{round(float(v)*100)/100:.2f}$"
+
+          def unitNote(m):
+              u = m.get('u') or 'للقطعة'
+              if u == 'للطقم': return 'للطقم'
+              return u
+
+          def priceBit(m):
+              if m.get('p') is None:
+                  return '<div class="cp"><span class="cpask">استفسار حسب المواصفات</span></div>'
+              n = serN(m)
+              s = '<div class="cp"><div class="cp-main"><b dir="ltr">' + fmtP(m['p']) + '</b><i>' + esc(unitNote(m)) + '</i></div>'
+              if m.get('u') != 'للدزينة' and n > 1:
+                  s += '<div class="cp-ser"><span>سعر السيري</span><b dir="ltr">' + fmtP(m['p'] * n) + '</b></div>'
+              return s + '</div>'
+
+          def colSummary(c):
+              if not c: return ''
+              a = [x.strip() for x in re.split(r'[،,]', str(c)) if x.strip()]
+              if not a: return ''
+              if len(a) <= 2: return '، '.join(a)
+              return a[0] + f' +{len(a) - 1} ألوان'
+
+          def fab(m):
+              f = re.split(r'·', str(m.get('fabric', '')))[0]
+              f = re.sub(r'\d+\s*%', '', f)
+              f = re.sub(r'\s+', ' ', f).strip()
+              return '' if re.match(r'^(إيلاستين|طقم)', f) else f
+
+          def mUrl(m):
+              return 'model/' + m['c'].lower() + '.html'
+
+          def card(m):
+              c = esc(m['c'])
+              t = cats[m['cat']]['title']
+              sub = m.get('g', '')
+              tt = esc(t)
+              lb = esc(sub or t)
+              w = m.get('w') or 480
+              h = m.get('h') or 600
+              im = m.get('img', [])
+              me = serLine(m)
+              if m.get('sizes'):
+                  me += '<li><span>المقاسات</span> <b dir="ltr">' + esc(m['sizes']) + '</b></li>'
+              elif m['cat'] != 'socks':
+                  me += '<li><span>المقاسات</span> <b>اسأل على واتساب</b></li>'
+              cf = ''
+              if m.get('fabric'): cf += '<span>' + esc(fab(m) or m['fabric']) + '</span>'
+              if m.get('colors'): cf += '<span>' + esc(colSummary(m['colors'])) + '</span>'
+              fit = ' class="fit" style="..."' if im and im[0] in fitp else ''
+              media = im[0] if im else ''
+              out = ('<article class="card" data-code="' + c + '" data-cat="' + tt + '" data-line="' + esc(sub) + '" data-fab="' + esc(fab(m)) + '">\n'
+                     ' <a class="ph" href="' + mUrl(m) + '" aria-label="صور وتفاصيل الكود ' + c + '">'
+                     + ('<img src="' + esc(media) + '"' + fit + ' alt="موديل ' + c + ' — ' + tt + '" loading="lazy" decoding="async" width="' + str(w) + '" height="' + str(h) + '">' if im else '')
+                     + '</a>\n <div class="cb">\n'
+                     '  <p class="code"><a href="' + mUrl(m) + '">كود <b dir="ltr">' + c + '</b></a></p>\n'
+                     '  ' + ('<p class="cat-l">' + lb + '</p>\n  ' if lb else '')
+                     + ('<div class="cf">' + cf + '</div>\n  ' if cf else '')
+                     + priceBit(m) + '\n  '
+                     + '<ul class="meta">' + me + '</ul>\n  '
+                     + '<button type="button" class="cart-add" data-id="' + esc(m.get('id', '')) + '" data-code="' + c + '" data-cat="' + tt + '" aria-pressed="false">+ أضف للسلة</button>\n </div>\n</article>')
+              return out
+
+          codes = ["5660-12", "8910-1", "8910-10", "8910-12", "8940-5", "8940-6", "8940-7", "5660-14", "5660-20", "8910-15", "4210-2", "6400-12"]
+          missing = [c for c in codes if c not in ms]
+          assert not missing, missing
+          cards = ''.join(card(ms[c]) for c in codes)
+
+          idx = load('index.html')
+          if 'id="popular"' not in idx:
+              marker = '</section>\n<section class="feat" aria-labelledby="feat-h">'
+              assert idx.count(marker) == 1, idx.count(marker)
+              sec = ('<section class="cats pop" id="popular" aria-labelledby="pop-h">\n'
+                     '<h2 id="pop-h">الأكثر طلباً</h2>\n'
+                     '<a class="pop-all" href="all.html">شوف كل الموديلات <svg class="nh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>\n'
+                     '<p class="muted pop-sub">12 موديل مختارين من آخر طلبات الزباين.</p>\n'
+                     '<div class="grid">' + cards + '</div></section>\n')
+              idx = idx.replace(marker, '</section>\n' + sec + '<section class="feat" aria-labelledby="feat-h">')
+              save('index.html', idx)
+              print('index.html: added #popular with', len(codes), 'cards')
+          else:
+              print('index.html: #popular already present')
+
+          css = load('styles.css')
+          if 'v55 (30 Dec 2026): home «الأكثر طلباً»' not in css:
+              css += '''
+
+          /* ---------- v55 (30 Dec 2026): home «الأكثر طلباً» ---------- */
+          #popular{padding-top:34px}
+          #popular>h2{margin-bottom:0}
+          #popular>h2::after{display:none}
+          #popular .pop-all{display:flex;width:fit-content;margin-inline-start:auto;margin-top:0;align-items:center;gap:4px;min-height:32px;padding:0 4px;font-size:14px;font-weight:800;color:var(--gd-ink);text-decoration:none;white-space:nowrap;line-height:1.2}
+          #popular .pop-all:hover{text-decoration:underline}
+          #popular .pop-all .nh-ic{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+          #popular .pop-sub{text-align:center;margin:0 auto;max-width:440px;font-size:14.5px;line-height:1.7;color:#675f52}
+          #popular .pop-sub::before{content:"";display:block;width:42px;height:2.5px;border-radius:999px;background:linear-gradient(90deg,transparent,#c89f54,transparent);margin:8px auto 9px}
+          #popular .grid{margin-top:22px}
+          '''
+              save('styles.css', css)
+              print('styles.css: appended v55 block')
+          else:
+              print('styles.css: v55 block already present')
+
+          sw = load('sw.js')
+          if "var V = 'dg-v95';" in sw:
+              save('sw.js', sw.replace("var V = 'dg-v95';", "var V = 'dg-v96';"))
+              print('sw.js: dg-v95 -> dg-v96')
+          elif "var V = 'dg-v96';" in sw:
+              print('sw.js: already dg-v96')
+          else:
+              raise SystemExit('sw.js: unexpected V')
+
+          wf = '.github/workflows/pop-v96-2026-12-30.yml'
+          if os.path.exists(wf):
+              os.remove(wf)
+              print('workflow file removed from tree')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "dg-v96: قسم «الأكثر طلباً» بالرئيسية (12 بطاقة) + CSS رابط العنوان"
+            git push
+          fi
