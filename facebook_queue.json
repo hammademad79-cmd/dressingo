@@ -2,20 +2,11 @@
  "page": "Dressingo Toptan",
  "page_id": "102001679302800",
  "timezone": "Asia/Jerusalem",
- "updated": "2026-12-30T10:07:00+02:00",
+ "updated": "2026-12-30T15:05:00+02:00",
  "note": "خطة منشورات صفحة فيسبوك (3 يومياً: 10:00 · 15:00 · 20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى. كل تشغيل: اقرأ الملفات الأربعة بالترتيب (facebook_queue.json ثم _2 ثم _3 ثم _4)، خُذ أول عنصر pending مستحق (run_at <= الآن) من أول ملف فيه عنصر مستحق، انشره بـFACEBOOK_CREATE_PHOTO_POST على page_id (message=caption، photo=file)، ثم احذفه من ملفه/علّمه sent وسجّله في Dressingo_سجل_فيسبوك_2026-12.xlsx. الصور 1080×1350 (أو 800×800) بملف facebook/queue/.",
  "part": 1,
  "parts_total": 4,
  "items": [
-  {
-   "code": "4210-2",
-   "run_at": "2026-12-30T15:00:00+02:00",
-   "slot": "15:00",
-   "kind": "photo",
-   "file": "facebook/queue/4210-2.jpg",
-   "caption": "شراكاتنا مع مصانع تركية مختارة بإسطنبول، وتوريد مباشر من المصنع بلا معارض.\n#4210-2 — بيجامة شتوي نسائية قطيفة فرنسية، خمري، مقاسات S/M-L-XL-XXL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingofb\n#بيجامات_شتوي #بيجامات #جملة #جملة_ملابس #istanbul #wholesale #DressingoToptan",
-   "status": "pending"
-  },
   {
    "code": "021",
    "run_at": "2026-12-30T20:00:00+02:00",
