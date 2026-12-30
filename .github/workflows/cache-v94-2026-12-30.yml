@@ -1,0 +1,28 @@
+name: dg-v94 cache bump (30/12)
+on:
+  push:
+    paths:
+      - '.github/workflows/cache-v94-2026-12-30.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump sw cache to dg-v94
+        run: |
+          sed -i "s/var V = 'dg-v93';/var V = 'dg-v94';/" sw.js
+          grep -q "var V = 'dg-v94';" sw.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f .github/workflows/cache-v94-2026-12-30.yml
+          git add sw.js
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "كاش dg-v94: رابط «الكتالوج الكامل PDF» صار يفتح نسخة 840 المعتمدة"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
