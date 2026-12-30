@@ -1,0 +1,79 @@
+name: 2335 v104 (temp one-shot)
+on:
+  push:
+    paths:
+      - '.github/workflows/2335-v104-2026-12-30.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 2335 two colors (عاجي + أزرق) + cache dg-v104
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+
+          WF = '.github/workflows/2335-v104-2026-12-30.yml'
+          if not os.path.exists(WF):
+              print('already applied'); sys.exit(0)
+
+          import hashlib
+          assert hashlib.md5(open('img/p/w-2335-1.webp', 'rb').read()).hexdigest() == '967a7e053b43a0d7f5346ec164aebc63', 'bad image hash'
+
+          p = 'data/catalog.json'
+          raw = open(p, encoding='utf-8').read()
+          old = '{"id":"w-2335","c":"2335","cat":"women","g":"ملابس حوامل ونفاس","img":["img/p/w-2335-0.webp"],"w":1080,"h":1440,"sizes":"M-L-XL-XXL","p":37,"u":"للطقم","n":4,"colors":"عاجي"}'
+          new = '{"id":"w-2335","c":"2335","cat":"women","g":"ملابس حوامل ونفاس","img":["img/p/w-2335-0.webp","img/p/w-2335-1.webp"],"w":1080,"h":1440,"sizes":"M-L-XL-XXL","p":37,"u":"للطقم","n":4,"colors":"ألوان مشكّلة"}'
+          assert raw.count(old) == 1, ('old obj count', raw.count(old))
+          raw2 = raw.replace(old, new)
+          d = json.loads(raw2)
+          by = {m['c']: m for m in d['models']}
+          m = by['2335']
+          assert m['img'] == ['img/p/w-2335-0.webp', 'img/p/w-2335-1.webp'], m['img']
+          assert m['colors'] == 'ألوان مشكّلة' and m['p'] == 37 and m['sizes'] == 'M-L-XL-XXL' and m['n'] == 4 and m['u'] == 'للطقم'
+          open(p, 'w', encoding='utf-8').write(raw2)
+          print('catalog.json ok:', m)
+
+          hp = 'model/2335.html'
+          t = open(hp, encoding='utf-8').read()
+          a = '<div class="mp-imgs"><img src="img/p/w-2335-0.webp" alt="موديل 2335 — ملابس حوامل ونفاس — صورة 1" width="1080" height="1440" loading="eager" decoding="async" fetchpriority="high"></div>'
+          b = '<div class="mp-imgs"><img src="img/p/w-2335-0.webp" alt="موديل 2335 — ملابس حوامل ونفاس — عاجي" width="1080" height="1440" loading="eager" decoding="async" fetchpriority="high"><img src="img/p/w-2335-1.webp" alt="موديل 2335 — ملابس حوامل ونفاس — أزرق" width="1080" height="1440" loading="lazy" decoding="async"></div>'
+          assert t.count(a) == 1, ('imgs count', t.count(a))
+          t = t.replace(a, b)
+          assert t.count('<dd>عاجي</dd>') == 1, ('dd count', t.count('<dd>عاجي</dd>'))
+          t = t.replace('<dd>عاجي</dd>', '<dd>ألوان مشكّلة</dd>')
+          c = t.count('الألوان: عاجي.')
+          assert c >= 1, ('desc count', c)
+          t = t.replace('الألوان: عاجي.', 'الألوان: ألوان مشكّلة.')
+          oldimg = '"image":["https://hammademad79-cmd.github.io/dressingo/img/p/w-2335-0.webp"]'
+          newimg = '"image":["https://hammademad79-cmd.github.io/dressingo/img/p/w-2335-0.webp","https://hammademad79-cmd.github.io/dressingo/img/p/w-2335-1.webp"]'
+          assert t.count(oldimg) == 1, ('jsonld img count', t.count(oldimg))
+          t = t.replace(oldimg, newimg)
+          open(hp, 'w', encoding='utf-8').write(t)
+          print('model/2335.html ok')
+
+          sp = 'sw.js'
+          s = open(sp, encoding='utf-8').read()
+          assert s.count("var V = 'dg-v103';") == 1, ('sw version count', s.count("var V = 'dg-v103';"))
+          s = s.replace("var V = 'dg-v103';", "var V = 'dg-v104';")
+          open(sp, 'w', encoding='utf-8').write(s)
+          print('sw.js dg-v104 ok')
+
+          os.remove(WF)
+          print('deleted temp workflow')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "2335: two colors (عاجي + أزرق) — catalog.json + model page + img/p/w-2335-1.webp; cache dg-v104"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
