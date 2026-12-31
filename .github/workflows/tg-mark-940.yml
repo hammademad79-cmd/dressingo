@@ -1,0 +1,43 @@
+name: TG mark 940 sent (31/12 20:14)
+on:
+  push:
+    paths:
+      - '.github/workflows/tg-mark-940.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark 940 sent
+        run: |
+          python3 - <<'PY'
+          import json
+          p = 'telegram_queue.json'
+          q = json.load(open(p, encoding='utf-8'))
+          for it in q['items']:
+              if str(it.get('code')) == '940':
+                  it['status'] = 'sent'
+                  it['attempts'] = int(it.get('attempts') or 0) + 1
+                  it['sent_at'] = '2026-12-31T20:14:00+02:00'
+                  it['message_id'] = 54624
+                  it['post_url'] = 'https://t.me/Dressingo_Toptan/54624'
+                  it['note'] = 'posted via browser task (18:00Z cron late) - eye-checked 31/12 20:05'
+          q['updated'] = '2026-12-31T20:16:00+02:00'
+          open(p, 'w', encoding='utf-8').write(json.dumps(q, ensure_ascii=False, indent=2) + '\n')
+          print('940 marked sent')
+          PY
+      - name: Commit queue state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telegram_queue.json
+          if git diff --cached --quiet; then
+            echo "No queue changes"
+          else
+            git commit -m "تيليجرام: 940 انبعت (54624)"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
