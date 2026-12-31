@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-31T14:06:50+02:00",
+  "updated": "2026-12-31T20:16:00+02:00",
   "note": "طابور قناة تيليجرام (11:00 و20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى من 29/12 20:00. كل تشغيل: خُذ أول عنصر pending مستحق (run_at <= الآن)، انشر الصورة file مع caption، وعلّمه sent مع message_id وpost_url وسجّله في Dressingo_Telegram_سجل_النشر_2026-12.xlsx.",
   "items": [
     {
@@ -198,7 +198,12 @@
       "run_at": "2026-12-31T20:00:00+02:00",
       "file": "img/p/x-940-0.webp",
       "caption": "#940 — توب بأربطة + شورت مطبوع زهور زرقاء، أوف وايت، مقاسات S-M-L-XL، للطقم.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-31T20:14:00+02:00",
+      "message_id": 54624,
+      "post_url": "https://t.me/Dressingo_Toptan/54624",
+      "note": "posted via browser task (18:00Z cron late) - eye-checked 31/12 20:05"
     },
     {
       "code": "C932-017",
