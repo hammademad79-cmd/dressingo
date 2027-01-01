@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2026-12-31T20:16:00+02:00",
+  "updated": "2027-01-01T11:26:03+02:00",
   "note": "طابور قناة تيليجرام (11:00 و20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى من 29/12 20:00. كل تشغيل: خُذ أول عنصر pending مستحق (run_at <= الآن)، انشر الصورة file مع caption، وعلّمه sent مع message_id وpost_url وسجّله في Dressingo_Telegram_سجل_النشر_2026-12.xlsx.",
   "items": [
     {
@@ -210,7 +210,11 @@
       "run_at": "2027-01-01T11:00:00+02:00",
       "file": "telegram/img/C932-017.webp",
       "caption": "جوارب رجالية قطن — ون سايز.\n#C932-017 — أسود وأبيض وكحلي ورمادي وبيج وفحمي، مقاسات ون سايز، للدزينة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#جوارب_رجالية #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2027-01-01T11:26:03+02:00",
+      "message_id": 54626,
+      "post_url": "https://t.me/Dressingo_Toptan/54626"
     },
     {
       "code": "354",
