@@ -1,7 +1,7 @@
 {
   "channel": "@Dressingo_Toptan",
   "timezone": "Asia/Jerusalem",
-  "updated": "2027-01-01T20:12:00+02:00",
+  "updated": "2027-01-02T11:18:00+02:00",
   "note": "طابور قناة تيليجرام (11:00 و20:00 بتوقيت القدس). الخلطة 2 جديد : 1 قديم — الجدد (new) بالصفوف الأولى من 29/12 20:00. كل تشغيل: خُذ أول عنصر pending مستحق (run_at <= الآن)، انشر الصورة file مع caption، وعلّمه sent مع message_id وpost_url وسجّله في Dressingo_Telegram_سجل_النشر_2026-12.xlsx.",
   "items": [
     {
@@ -233,7 +233,12 @@
       "run_at": "2027-01-02T11:00:00+02:00",
       "file": "img/p/x-901-0.webp",
       "caption": "#901 — قميص نوم قصير ساتان أوف وايت بطبعة زهور بنفسجي، أوف وايت وبنفسجي، مقاسات S-M-L-XL، للقطعة.\n\nالكتالوج كامل:\nhttps://tinyurl.com/dressingotg\n#قمصان_نوم #جملة_تركية",
-      "status": "pending"
+      "status": "sent",
+      "attempts": 1,
+      "sent_at": "2027-01-02T11:12:00+02:00",
+      "message_id": 54628,
+      "post_url": "https://t.me/Dressingo_Toptan/54628",
+      "note": "posted via browser task (cron late) - eye-checked 2/1 11:05"
     },
     {
       "code": "1150-1",
